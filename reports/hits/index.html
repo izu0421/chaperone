@@ -64,9 +64,11 @@ h2:first-child{margin-top:0}
 .t-ecd-candidate{background:#13351f;color:#7fd99f}
 .t-ecd-decoy{background:#3a1216;color:#f0a3ab}
 .t-protein-confirmed{background:#13351f;color:#7fd99f}
+.t-protein-tentative{background:#2a2420;color:#d8bd93}
 .t-protein-undecided{background:#2a2420;color:#d8bd93}
 .t-protein-rejected{background:#3a1216;color:#f0a3ab}
 .t-ligand-confirmed{background:#13351f;color:#7fd99f}
+.t-ligand-tentative{background:#2a2420;color:#d8bd93}
 .t-ligand-undecided{background:#2a2420;color:#d8bd93}
 .t-ligand-rejected{background:#3a1216;color:#f0a3ab}
 .t-recommended{background:#13351f;color:#7fd99f}
@@ -131,14 +133,18 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 // The groups are the argument. A candidate is only readable against a pose whose
 // answer is known, so the controls are on the same page and in the same viewer.
 const GROUPS = [
-  {role: "protein-confirmed", title: "Proteins \u2014 confirmed  (14)",
+  {role: "protein-confirmed", title: "Proteins \u2014 confirmed  (6)",
    note: "Two instruments, stated per entry. The chaperone agent returns CONFIRMED_NOVEL when six evidence databases find the pair genuinely unreported and nothing contradicts the fold. The construct arm confirms differently: the partner folded as the molecule the cell actually releases clears the gate across three seeds, beats its own precursor, and beats a decoy cut of identical length."},
+  {role: "protein-tentative", title: "Proteins \u2014 mid/low confidence  (8)",
+   note: "The agent calls these novel and nothing contradicts the fold, but it returns every one at low or medium confidence: the evidence databases are thin rather than silent, or the fold itself is marginal. They are hypotheses, kept apart from the construct arm's hits because that arm cleared three seeds against its own precursor and a length-matched decoy, which is a different quality of evidence."},
   {role: "protein-undecided", title: "Proteins \u2014 undecided  (2)",
    note: "Novel, and nothing independent supports or refutes them. The agent returns INSUFFICIENT_EVIDENCE when the databases are silent and the fold alone is carrying the claim. These are not weak hits; they are untested ones."},
   {role: "protein-rejected", title: "Proteins \u2014 rejected  (56)",
    note: "Rejected for a stated reason, not for a low score. Most are a post-translational modification or a glycan the fold could not know about, a subcomplex the partner belongs to, or a compartment the pair cannot share. The construct-arm retirements are different again: the real released molecule does worse than an arbitrary cut of the same size."},
-  {role: "ligand-confirmed", title: "Small molecules \u2014 confirmed  (6)",
+  {role: "ligand-confirmed", title: "Small molecules \u2014 confirmed  (4)",
    note: "Clears both calibrated gates: confidence (ipTM and ligand pLDDT) and pose (enclosure, no clash, no cytoplasmic contact). Both are fitted on 16 receptors whose ligand is known against 189 non-binding pairs, never on the orphans themselves."},
+  {role: "ligand-tentative", title: "Small molecules \u2014 mid/low confidence  (2)",
+   note: "These clear the sensitive operating point, which recovers 94% of the 16 known cognate ligands, but not the stricter one, which recovers 75% at higher precision. Their poses are clean and no deeper than a real ligand sits. They exist because the gate was opened to stop discarding a quarter of real ligands, and they carry the cost of that choice."},
   {role: "ligand-undecided", title: "Small molecules \u2014 undecided  (13)",
    note: "The metabolite sits in the pocket with clean geometry, but the confidence falls under the calibrated cut. Nothing here is refuted; the screen has simply not resolved them."},
   {role: "ligand-rejected", title: "Small molecules \u2014 rejected  (93)",

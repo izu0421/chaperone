@@ -1549,7 +1549,7 @@
  "GPR65__TNFRSF8": {
   "file": "s/GPR65__TNFRSF8.pdb",
   "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Only 41% of the 69 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.50 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (15 annotated extracellular, 39 transmembrane, 15 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.66). No prior record of this pair exists: STRING found nothing, CellPhoneDB found nothing, and PubMed co-occurrence returned 0 papers. Both are membrane receptors that can share a membrane (TNFRSF8/CD30 at the plasma membrane;",
+  "why": "<b>Vetoed on topology.</b> Only 41% of the 69 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.50 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (15 annotated extracellular, 39 transmembrane, 15 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as tentative: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.66). No prior record of this pair exists: STRING found nothing, CellPhoneDB found nothing, and PubMed co-occurrence returned 0 papers. Both are membrane receptors that can share a membrane (TNFRSF8/CD30 at the plasma membrane;",
   "stage": "verdict",
   "gwas": null,
   "label": "GPR65 + TNFRSF8",
@@ -1761,7 +1761,7 @@
  },
  "MRGPRX2__GNRH2": {
   "file": "s/MRGPRX2__GNRH2.pdb",
-  "role": "protein-confirmed",
+  "role": "protein-tentative",
   "why": "<b>chaperone agent: confirmed novel</b> (medium confidence, ipTM 0.65). GNRH2 (UniProt O43555, progonadoliberin-2) is HPA-classed \"Predicted secreted proteins\", secreted to blood, function \"hormone\"; MRGPRX2 (Q96LB1) is a plasma-membrane GPCR whose documented function is to be a promiscuous mast-cell receptor for BASIC secretagogue peptides (substance P, cortistatin-14, PAMP-12, LL-37, bet\u2026",
   "stage": "verdict",
   "gwas": "<b>MRGPRX2</b> no genome-wide association with any trait &nbsp;&middot;&nbsp; <b>GNRH2</b> no genome-wide disease association. Its 6 association(s) are molecular quantities, not illness",
@@ -1935,7 +1935,7 @@
  "GPR65__HCST": {
   "file": "s/GPR65__HCST.pdb",
   "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Only 30% of the 37 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.37 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (1 annotated extracellular, 25 transmembrane, 11 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.62). HCST (DAP10, UniProt Q9UBK5) and GPR65 (UniProt Q8IYL9) are both membrane proteins enhanced in the same tissues (bone marrow and lymphoid tissue) with overlapping vesicle/plasma-membrane compartments, and no database or literature records the pair (STRING not found, CellPhoneDB not found, PubMed co-occurrence 0).",
+  "why": "<b>Vetoed on topology.</b> Only 30% of the 37 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.37 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (1 annotated extracellular, 25 transmembrane, 11 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as tentative: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.62). HCST (DAP10, UniProt Q9UBK5) and GPR65 (UniProt Q8IYL9) are both membrane proteins enhanced in the same tissues (bone marrow and lymphoid tissue) with overlapping vesicle/plasma-membrane compartments, and no database or literature records the pair (STRING not found, CellPhoneDB not found, PubMed co-occurrence 0).",
   "stage": "verdict",
   "gwas": null,
   "label": "GPR65 + HCST",
@@ -2083,7 +2083,7 @@
  },
  "GPR83__SLITRK3": {
   "file": "s/GPR83__SLITRK3.pdb",
-  "role": "protein-confirmed",
+  "role": "protein-tentative",
   "why": "<b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.61). SLITRK3 (single-pass transmembrane LRR protein, UniProt O94933) and GPR83 (7-TM peptide GPCR, UniProt Q9NYM4) are both expressed in brain excitatory, inhibitory and other neurons per HPA, and no database or literature record of the pair exists (STRING not found, CellPhoneDB not found, PubMed co-occurrence 0).",
   "stage": "verdict",
   "gwas": "<b>GPR83</b> 2 genome-wide disease associations over 1 traits, best P 4e-10 (20 in all; 67% of mapped genes have fewer) \u2014 colorectal cancer &nbsp;&middot;&nbsp; <b>SLITRK3</b> no genome-wide disease association. Its 5 association(s) are molecular quantities, not illness",
@@ -2319,7 +2319,7 @@
  "GPR4__FLT1": {
   "file": "s/GPR4__FLT1.pdb",
   "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Only 49% of the 45 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.54 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (13 annotated extracellular, 15 transmembrane, 17 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.60). No database records this pair (STRING found nothing, CellPhoneDB found nothing, and the single PubMed co-mention is a VEGFA gene-network analysis, not a binding study), so the interaction is novel.",
+  "why": "<b>Vetoed on topology.</b> Only 49% of the 45 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.54 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (13 annotated extracellular, 15 transmembrane, 17 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as tentative: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.60). No database records this pair (STRING found nothing, CellPhoneDB found nothing, and the single PubMed co-mention is a VEGFA gene-network analysis, not a binding study), so the interaction is novel.",
   "stage": "verdict",
   "gwas": "<b>GPR4</b> no genome-wide association with any trait",
   "label": "GPR4 + FLT1",
@@ -2484,7 +2484,7 @@
  "GPR31__TDGF1": {
   "file": "s/GPR31__TDGF1.pdb",
   "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Only 20% of the 25 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.18 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (3 annotated extracellular, 6 transmembrane, 16 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.58). TDGF1 (Cripto, UniProt P13385) is a secreted/GPI-anchored growth factor that can be shed to act on other cells, and GPR31 (UniProt O00270) is a plasma-membrane GPCR, so an extracellular ligand-receptor contact is topologically plausible.",
+  "why": "<b>Vetoed on topology.</b> Only 20% of the 25 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.18 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (3 annotated extracellular, 6 transmembrane, 16 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as tentative: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.58). TDGF1 (Cripto, UniProt P13385) is a secreted/GPI-anchored growth factor that can be shed to act on other cells, and GPR31 (UniProt O00270) is a plasma-membrane GPCR, so an extracellular ligand-receptor contact is topologically plausible.",
   "stage": "verdict",
   "gwas": null,
   "label": "GPR31 + TDGF1",
@@ -2608,7 +2608,7 @@
  },
  "GPR132__CCL11": {
   "file": "s/GPR132__CCL11.pdb",
-  "role": "protein-confirmed",
+  "role": "protein-tentative",
   "why": "<b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.56). CCL11 (eotaxin, UniProt P51671) is a secreted chemokine and GPR132 (UniProt Q9UNW8) is a 7-transmembrane cell-membrane GPCR, so a secreted-ligand/membrane-receptor pairing is compartmentally plausible, and STRING, CellPhoneDB and PubMed co-occurrence all return nothing for this pair (0 PubMed hits), so it is novel.",
   "stage": "verdict",
   "gwas": "<b>GPR132</b> 1 genome-wide disease associations over 1 traits, best P 5e-24 (1 in all; 0% of mapped genes have fewer) \u2014 atopic eczema &nbsp;&middot;&nbsp; <b>CCL11</b> 5 genome-wide disease associations over 2 traits, best P 1e-26 (22 in all; 69% of mapped genes have fewer) \u2014 Crohn disease; inflammatory bowel disease",
@@ -2777,7 +2777,7 @@
  },
  "GPR158__NMS": {
   "file": "s/GPR158__NMS.pdb",
-  "role": "protein-confirmed",
+  "role": "protein-tentative",
   "why": "<b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.56). NMS is a secreted brain neuropeptide (HPA \"Predicted secreted proteins\", secretome_location \"Secreted in brain\", function \"regulation of circadian rhythms through autocrine and/or paracrine actions\") and GPR158 is a brain/retina-enriched plasma-membrane GPCR (\"Metabotropic glycine receptor\", Cell membrane/Postsynaptic\u2026",
   "stage": "verdict",
   "gwas": "<b>GPR158</b> 20 genome-wide disease associations over 8 traits, best P 1e-40 (30 in all; 75% of mapped genes have fewer) \u2014 body height; bone tissue density; central corneal thickness; corneal resistance factor; diverticular disease &nbsp;&middot;&nbsp; <b>NMS</b> 11 genome-wide disease associations over 6 traits, best P 2e-17 (12 in all; 55% of mapped genes have fewer) \u2014 educational attainment; household income; intelligence; mathematical ability; self reported educational attainment &nbsp;&middot;&nbsp; <b>Both</b> associated with intelligence, but trait-count-matched random pairs share one just as often (2.12 expected, 2 observed over 14 pairs, P = 0.71), so this is not evidence for the pair",
@@ -2964,7 +2964,7 @@
  },
  "GPR37__MST1": {
   "file": "s/GPR37__MST1.pdb",
-  "role": "protein-confirmed",
+  "role": "protein-tentative",
   "why": "<b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.52). No prior record of this pair exists: STRING found nothing, CellPhoneDB found nothing, and PubMed co-mention count is 0. The pairing is topologically plausible as a secreted ligand and a cell-surface GPCR: HPA classes MST1 (macrophage stimulating 1) as \"Secreted to blood\", and UniProt O15354 annotates GPR37 as a cell-me\u2026",
   "stage": "verdict",
   "gwas": "<b>GPR37</b> 10 genome-wide disease associations over 6 traits, best P 3e-28 (21 in all; 68% of mapped genes have fewer) \u2014 Abnormality of refraction; B-cell chronic lymphocytic leukemia; chromosome, telomeric region length; cutaneous melanoma; lung adenocarcinoma &nbsp;&middot;&nbsp; <b>MST1</b> 24 genome-wide disease associations over 11 traits, best P 3e-140 (67 in all; 88% of mapped genes have fewer) \u2014 Abnormality of refraction; Crohn disease; ankylosing spondylitis, psoriasis, ulcerative colitis, Crohn disease, sclerosing cholangitis; central corneal thickness; educational attainment &nbsp;&middot;&nbsp; <b>Both</b> associated with Abnormality of refraction, but trait-count-matched random pairs share one just as often (2.12 expected, 2 observed over 14 pairs, P = 0.71), so this is not evidence for the pair",
@@ -3075,7 +3075,7 @@
  },
  "GPR37__CADM4": {
   "file": "s/GPR37__CADM4.pdb",
-  "role": "protein-confirmed",
+  "role": "protein-tentative",
   "why": "<b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.47). CADM4 and GPR37 are both membrane proteins enriched in brain and in oligodendrocytes (HPA), and UniProt independently ties both to oligodendrocyte differentiation and CNS myelination, so a cis interaction on the same cell is biologically plausible.",
   "stage": "verdict",
   "gwas": "<b>GPR37</b> 10 genome-wide disease associations over 6 traits, best P 3e-28 (21 in all; 68% of mapped genes have fewer) \u2014 Abnormality of refraction; B-cell chronic lymphocytic leukemia; chromosome, telomeric region length; cutaneous melanoma; lung adenocarcinoma &nbsp;&middot;&nbsp; <b>CADM4</b> 2 genome-wide disease associations over 2 traits, best P 9e-09 (11 in all; 53% of mapped genes have fewer) \u2014 bacteroides seropositivity; body height",
@@ -3228,7 +3228,7 @@
  },
  "GPR83__GRIA4": {
   "file": "s/GPR83__GRIA4.pdb",
-  "role": "protein-confirmed",
+  "role": "protein-tentative",
   "why": "<b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.43). No database or literature source reports this pair (STRING not found, CellPhoneDB not found, PubMed co-occurrence 0), and both are plasma-membrane receptors enriched in brain and expressed in the same neuron classes, so a lateral in-membrane contact is physically possible.",
   "stage": "verdict",
   "gwas": "<b>GPR83</b> 2 genome-wide disease associations over 1 traits, best P 4e-10 (20 in all; 67% of mapped genes have fewer) \u2014 colorectal cancer &nbsp;&middot;&nbsp; <b>GRIA4</b> 22 genome-wide disease associations over 11 traits, best P 4e-39 (34 in all; 78% of mapped genes have fewer) \u2014 Abnormality of refraction; Myopia; educational attainment; glioma; intelligence",
@@ -3365,7 +3365,7 @@
  },
  "MRGPRX2__SPX": {
   "file": "s/MRGPRX2__SPX.pdb",
-  "role": "protein-confirmed",
+  "role": "protein-tentative",
   "why": "<b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.39). SPX (Q9BT56, spexin) is an HPA-annotated secreted blood hormone and MRGPRX2 (Q96LB1) is a mast-cell-specific plasma-membrane GPCR, so a secreted-peptide/receptor pairing is compartment-plausible and does not require same-cell coexpression;",
   "stage": "verdict",
   "gwas": "<b>MRGPRX2</b> no genome-wide association with any trait &nbsp;&middot;&nbsp; <b>SPX</b> no genome-wide disease association. Its 8 association(s) are molecular quantities, not illness",
@@ -4409,190 +4409,6 @@
    ]
   ]
  },
- "GPR87__SLC6A9": {
-  "file": "s/GPR87__SLC6A9.pdb",
-  "role": "ligand-confirmed",
-  "why": "<b>Clears both calibrated gates.</b> ipTM 0.89 (cut 0.89) and ligand pLDDT 77.7 (cut 71.80), with the ligand 0.93 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
-  "stage": "verdict",
-  "gwas": "<b>GPR87</b> no genome-wide disease association. Its 3 association(s) are molecular quantities, not illness",
-  "label": "GPR87 + Glycine",
-  "receptor": "GPR87",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   122,
-   126,
-   204,
-   208,
-   211,
-   268,
-   272
-  ],
-  "n_contacts": 7,
-  "spans": {
-   "TM": [
-    122,
-    126,
-    211,
-    268,
-    272
-   ],
-   "EXT": [
-    204,
-    208
-   ]
-  },
-  "tm_contacts": 5,
-  "cyt_contacts": 0,
-  "ext_contacts": 2,
-  "spans_both_faces": false,
-  "t_mean": 0.5790076327109126,
-  "frac_extracellular_half": 0.8571428571428571,
-  "is_ppi": false,
-  "partner_residues": 1,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    26.25,
-    8.49,
-    7.4
-   ],
-   "cyt": [
-    -27.05,
-    -1.02,
-    -6.75
-   ]
-  },
-  "tm_spans": [
-   [
-    48,
-    68
-   ],
-   [
-    76,
-    96
-   ],
-   [
-    117,
-    137
-   ],
-   [
-    160,
-    180
-   ],
-   [
-    209,
-    229
-   ],
-   [
-    257,
-    277
-   ],
-   [
-    298,
-    318
-   ]
-  ]
- },
- "GPR101__SLC1A2": {
-  "file": "s/GPR101__SLC1A2.pdb",
-  "role": "ligand-confirmed",
-  "why": "<b>Clears both calibrated gates.</b> ipTM 0.89 (cut 0.89) and ligand pLDDT 75.1 (cut 71.80), with the ligand 0.94 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
-  "stage": "verdict",
-  "gwas": "<b>GPR101</b> no genome-wide disease association. Its 4 association(s) are molecular quantities, not illness",
-  "label": "GPR101 + Glutamate",
-  "receptor": "GPR101",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   84,
-   88,
-   107,
-   108,
-   111,
-   112,
-   181,
-   182,
-   183,
-   184,
-   415,
-   443
-  ],
-  "n_contacts": 12,
-  "spans": {
-   "TM": [
-    84,
-    88,
-    107,
-    108,
-    111,
-    112,
-    415,
-    443
-   ],
-   "EXT": [
-    181,
-    182,
-    183,
-    184
-   ]
-  },
-  "tm_contacts": 8,
-  "cyt_contacts": 0,
-  "ext_contacts": 4,
-  "spans_both_faces": false,
-  "t_mean": 0.8238802599194347,
-  "frac_extracellular_half": 1.0,
-  "is_ppi": false,
-  "partner_residues": 1,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    20.52,
-    -22.05,
-    39.88
-   ],
-   "cyt": [
-    -10.85,
-    13.2,
-    -26.76
-   ]
-  },
-  "tm_spans": [
-   [
-    36,
-    56
-   ],
-   [
-    69,
-    89
-   ],
-   [
-    107,
-    127
-   ],
-   [
-    150,
-    170
-   ],
-   [
-    197,
-    217
-   ],
-   [
-    400,
-    420
-   ],
-   [
-    434,
-    454
-   ]
-  ]
- },
  "GPR150__GAD2": {
   "file": "s/GPR150__GAD2.pdb",
   "role": "ligand-rejected",
@@ -5207,6 +5023,190 @@
    [
     350,
     370
+   ]
+  ]
+ },
+ "GPR87__SLC6A9": {
+  "file": "s/GPR87__SLC6A9.pdb",
+  "role": "ligand-tentative",
+  "why": "<b>Clears the sensitive gate only.</b> ipTM 0.89 and ligand pLDDT 77.7 clear the operating point that recovers 94% of the 16 known cognate ligands, but not the stricter one (ipTM 0.91, pLDDT 77.0) that recovers 75% at higher precision. The pose is clean: 0.93 enclosed, no clash, no cytoplasmic contact, and no deeper than a real ligand sits. Real enough to test, not to assert.",
+  "stage": "verdict",
+  "gwas": "<b>GPR87</b> no genome-wide disease association. Its 3 association(s) are molecular quantities, not illness",
+  "label": "GPR87 + Glycine",
+  "receptor": "GPR87",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   122,
+   126,
+   204,
+   208,
+   211,
+   268,
+   272
+  ],
+  "n_contacts": 7,
+  "spans": {
+   "TM": [
+    122,
+    126,
+    211,
+    268,
+    272
+   ],
+   "EXT": [
+    204,
+    208
+   ]
+  },
+  "tm_contacts": 5,
+  "cyt_contacts": 0,
+  "ext_contacts": 2,
+  "spans_both_faces": false,
+  "t_mean": 0.5790076327109126,
+  "frac_extracellular_half": 0.8571428571428571,
+  "is_ppi": false,
+  "partner_residues": 1,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    26.25,
+    8.49,
+    7.4
+   ],
+   "cyt": [
+    -27.05,
+    -1.02,
+    -6.75
+   ]
+  },
+  "tm_spans": [
+   [
+    48,
+    68
+   ],
+   [
+    76,
+    96
+   ],
+   [
+    117,
+    137
+   ],
+   [
+    160,
+    180
+   ],
+   [
+    209,
+    229
+   ],
+   [
+    257,
+    277
+   ],
+   [
+    298,
+    318
+   ]
+  ]
+ },
+ "GPR101__SLC1A2": {
+  "file": "s/GPR101__SLC1A2.pdb",
+  "role": "ligand-tentative",
+  "why": "<b>Clears the sensitive gate only.</b> ipTM 0.89 and ligand pLDDT 75.1 clear the operating point that recovers 94% of the 16 known cognate ligands, but not the stricter one (ipTM 0.91, pLDDT 77.0) that recovers 75% at higher precision. The pose is clean: 0.94 enclosed, no clash, no cytoplasmic contact, and no deeper than a real ligand sits. Real enough to test, not to assert.",
+  "stage": "verdict",
+  "gwas": "<b>GPR101</b> no genome-wide disease association. Its 4 association(s) are molecular quantities, not illness",
+  "label": "GPR101 + Glutamate",
+  "receptor": "GPR101",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   84,
+   88,
+   107,
+   108,
+   111,
+   112,
+   181,
+   182,
+   183,
+   184,
+   415,
+   443
+  ],
+  "n_contacts": 12,
+  "spans": {
+   "TM": [
+    84,
+    88,
+    107,
+    108,
+    111,
+    112,
+    415,
+    443
+   ],
+   "EXT": [
+    181,
+    182,
+    183,
+    184
+   ]
+  },
+  "tm_contacts": 8,
+  "cyt_contacts": 0,
+  "ext_contacts": 4,
+  "spans_both_faces": false,
+  "t_mean": 0.8238802599194347,
+  "frac_extracellular_half": 1.0,
+  "is_ppi": false,
+  "partner_residues": 1,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    20.52,
+    -22.05,
+    39.88
+   ],
+   "cyt": [
+    -10.85,
+    13.2,
+    -26.76
+   ]
+  },
+  "tm_spans": [
+   [
+    36,
+    56
+   ],
+   [
+    69,
+    89
+   ],
+   [
+    107,
+    127
+   ],
+   [
+    150,
+    170
+   ],
+   [
+    197,
+    217
+   ],
+   [
+    400,
+    420
+   ],
+   [
+    434,
+    454
    ]
   ]
  },

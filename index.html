@@ -75,22 +75,33 @@ hypothesis it was given.</p>
 <div class="hit" style="margin:0">
   <h3 style="font-size:13px">Proteins</h3>
   <ul style="font-size:12px">
-  <li><b>14 confirmed</b> &mdash; 8 the agent calls novel with nothing contradicting the
-      fold, 6 held across three seeds against their own precursor and decoy</li>
+  <li><b>6 confirmed</b> &mdash; held across three seeds against their own precursor and a
+      length-matched decoy, and reach the receptor&rsquo;s extracellular face</li>
+  <li><b>8 mid/low confidence</b> &mdash; the agent calls them novel and nothing
+      contradicts the fold, but it returns <i>every</i> one of them at low or medium
+      confidence</li>
   <li><b>2 undecided</b> &mdash; novel, and the fold alone is carrying the claim</li>
-  <li><b>56 rejected</b> &mdash; a PTM or glycan the fold cannot know about, a subcomplex,
-      a compartment the pair cannot share, retired because the real released molecule did
-      worse than an arbitrary cut of the same size, or <b>vetoed on topology</b></li>
+  <li><b>56 rejected</b> &mdash; a PTM or glycan, a subcomplex, a compartment the pair
+      cannot share, retired against its own decoy, or vetoed on topology</li>
   </ul></div>
 <div class="hit" style="margin:0">
   <h3 style="font-size:13px">Small molecules</h3>
   <ul style="font-size:12px">
-  <li><b>6 confirmed</b> &mdash; clear both calibrated gates and sit no deeper than a real
-      ligand does</li>
+  <li><b>4 confirmed</b> &mdash; clear the stricter operating point and sit no deeper than
+      a real ligand does</li>
+  <li><b>2 mid/low confidence</b> &mdash; clear only the sensitive point, which recovers
+      94% of known ligands at lower precision</li>
   <li><b>13 undecided</b> &mdash; the pose is clean, the confidence falls under the cut</li>
   <li><b>93 rejected</b> &mdash; on geometry, with the failing measurement named</li>
   </ul></div>
 </div>
+
+<p class="note"><b>Confidence is separated from verdict.</b> The agent returns a confidence
+with each call, and every single one of its 19 CONFIRMED_NOVEL verdicts is low or medium
+&mdash; 18 low, 1 medium, none high. Holding those beside the construct arm&rsquo;s hits
+would put very different evidence under one heading, so they have their own section. The
+same split applies to metabolites: four clear the stricter gate, two exist only because it
+was opened to stop discarding a quarter of real ligands.</p>
 <a class="card" href="reports/protein_pae_2026-11-24_v2/report.html">
   <b>The agentic triage &rarr;</b>
   <span>What the evidence agent found for each candidate, the verdicts the deterministic
@@ -1208,7 +1219,7 @@ table was drawn from has moved.</p>
 the pipeline, the deterministic gate and its rules, and the tests.</p>
 
 <footer><span style="float:right;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums"
-  title="If this is older than you expect, your browser is serving a cached copy -- hard-reload">build 2026-11-30 13:05  ·  2e2211d</span>
+  title="If this is older than you expect, your browser is serving a cached copy -- hard-reload">build 2026-11-30 13:25  ·  pending</span>
 Part of the human spatial atlas work:
 <a href="https://www.yizhouyu.com/humanspatialatlas/">the Human Spatial Atlas</a>, its
 <a href="https://www.yizhouyu.com/humanspatialatlas/manuscript.html">figures</a>
