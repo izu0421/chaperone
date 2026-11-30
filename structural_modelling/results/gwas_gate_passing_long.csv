@@ -1,0 +1,485 @@
+trait,mapped_trait,is_disease,p,snp,study,pmid,gene
+Primary sclerosing cholangitis,sclerosing cholangitis,True,1.9999999999999998e-26,rs3197999,GCST006670,23603763,MST1
+Ulcerative colitis,ulcerative colitis,True,4e-09,rs3197999,GCST000624,20228799,MST1
+Feeling miserable,feeling miserable measurement,False,2e-08,rs7613360,GCST006943,29500382,MST1
+Regular attendance at a gym or sports club,social interaction measurement,False,6e-10,rs11712056,GCST006920,29970889,MST1
+Regular attendance at a religious group,social interaction measurement,False,3e-08,rs9837520,GCST006922,29970889,MST1
+Refractive error,Abnormality of refraction,True,4e-14,rs7634084,GCST010002,32231278,MST1
+"Chronic inflammatory diseases (ankylosing spondylitis, Crohn's disease, psoriasis, primary sclerosing cholangitis, ulcerative colitis) (pleiotropy)","ankylosing spondylitis, psoriasis, ulcerative colitis, Crohn disease, sclerosing cholangitis",True,7e-55,rs3197999,GCST005537,26974007,MST1
+Body mass index,body mass index,False,1e-08,rs7613875,GCST005951,26426971,MST1
+Primary sclerosing cholangitis,sclerosing cholangitis,True,4.9999999999999996e-26,rs3197999,GCST004030,27992413,MST1
+Crohn's disease,Crohn disease,True,3e-23,rs3197999,GCST004132,28067908,MST1
+Inflammatory bowel disease,inflammatory bowel disease,True,1e-33,rs3197999,GCST004131,28067908,MST1
+Ulcerative colitis,ulcerative colitis,True,8e-20,rs3197999,GCST004133,28067908,MST1
+Hepatocyte growth factor-like protein levels,protein measurement,False,0.0,rs3197999,GCST90426029,39528825,MST1
+DAG1/HBEGF protein level ratio,DAG1/HBEGF protein level ratio in blood,False,1.9999999999999998e-26,rs3197999,GCST90314376,38412862,MST1
+Serum levels of protein LHCGR,blood protein amount,False,1e-258,rs3197999,GCST90087893,35078996,MST1
+Serum levels of protein MST1,blood protein amount,False,9.999999999999999e-31,rs142690032,GCST90088680,35078996,MST1
+Serum levels of protein TXNDC12,blood protein amount,False,2e-11,rs3197999,GCST90088777,35078996,MST1
+Serum levels of protein TMPRSS11D,blood protein amount,False,2e-61,rs3197999,GCST90089489,35078996,MST1
+Ulcerative colitis,ulcerative colitis,True,7e-09,rs9858542,GCST000527,19915572,MST1
+Primary sclerosing cholangitis,sclerosing cholangitis,True,1e-16,rs3197999,GCST000915,21151127,MST1
+Crohn's disease,Crohn disease,True,4e-08,rs9858542,GCST000042,17554300,MST1
+Crohn's disease,Crohn disease,True,1e-12,rs3197999,GCST000207,18587394,MST1
+Ulcerative colitis,ulcerative colitis,True,2e-17,rs9822268,GCST000964,21297633,MST1
+Crohn's disease,Crohn disease,True,6e-17,rs3197999,GCST000879,21102463,MST1
+Crohn's disease,Crohn disease,True,5e-08,rs9858542,GCST000039,17554261,MST1
+Inflammatory bowel disease,inflammatory bowel disease,True,1e-47,rs3197999,GCST001725,23128233,MST1
+Brain morphology (MOSTest),"brain attribute, neuroimaging measurement",False,2e-13,rs6799186,GCST010703,32665545,MST1
+Subcortical volume (MOSTest),"brain volume, neuroimaging measurement",False,1e-10,rs42035,GCST010702,32665545,MST1
+Subcortical volume (min-P),"brain volume, neuroimaging measurement",False,3e-24,rs4843555,GCST010698,32665545,MST1
+Ulcerative colitis,ulcerative colitis,True,2e-37,rs3197999,GCST003045,26192919,MST1
+Crohn's disease,Crohn disease,True,2e-33,rs3197999,GCST003044,26192919,MST1
+Sleep duration (short sleep),sleep duration trait,False,3e-08,rs2014830,GCST007559,30846698,MST1
+Cortical surface area (MOSTest),"cerebral cortex area attribute, neuroimaging measurement",False,1e-16,rs13264586,GCST010701,32665545,MST1
+Brain morphology (min-P),"brain attribute, neuroimaging measurement",False,4e-08,rs1635550,GCST010699,32665545,MST1
+Extremely high intelligence,intelligence,True,4e-08,rs1987628,GCST007044,29520040,MST1
+Erythrocyte band 7 integral membrane protein levels,erythrocyte band 7 integral membrane protein measurement,False,4e-31,rs3197999,GCST90247498,34648354,MST1
+Tensin-2 levels,tensin-2 measurement,False,8.000000000000001e-49,rs3197999,GCST90249991,34648354,MST1
+FVC or inflammatory bowel disease (pleiotropy),"inflammatory bowel disease, vital capacity",True,2e-10,rs3197999,GCST90454177,38102678,MST1
+"Tumor necrosis factor ligand superfamily member 6, soluble form levels",tumor necrosis factor ligand superfamily member 6 isoform FasL soluble form amount,False,2e-21,rs3197999,GCST90161612,36168886,MST1
+Thioredoxin domain-containing protein 12 levels,thioredoxin domain-containing protein 12 measurement,False,2e-79,rs142690032,GCST90162152,36168886,MST1
+Hepatocyte growth factor-like protein levels,hepatocyte growth factor-like protein  level,False,4e-303,rs3197999,GCST90162064,36168886,MST1
+Central corneal thickness (MTAG),central corneal thickness,True,1e-08,rs62262683,GCST90102518,35446358,MST1
+Alcohol dehydrogenase 1B levels (ADH1B.9834.62.3),alcohol dehydrogenase 1B measurement,False,3e-59,rs13085791,GCST90240222,29875488,MST1
+Beta-crystallin B2 levels (CRYBB2.10000.28.3),beta-crystallin B2 measurement,False,2e-13,rs3197999,GCST90240409,29875488,MST1
+Dedicator of cytokinesis protein 9 levels (DOCK9.14002.18.3),dedicator of cytokinesis protein 9 measurement,False,1.0000000000000001e-28,rs3197999,GCST90240879,29875488,MST1
+R-spondin-3 levels,r-spondin-3 measurement,False,5e-15,rs13085791,GCST90249393,34648354,MST1
+Serine protease inhibitor Kazal-type 13 levels,serine protease inhibitor Kazal-type 13 measurement,False,7e-15,rs3197999,GCST90249631,34648354,MST1
+Leukocyte cell-derived chemotaxin 1 levels,leukocyte cell-derived chemotaxin 1 measurement,False,3.0000000000000005e-131,rs3197999,GCST90248270,34648354,MST1
+Transmembrane protease serine 11D levels,transmembrane protease serine 11D measurement,False,1e-297,rs9837520,GCST90249901,34648354,MST1
+Galectin-7 levels,galectin-7 measurement,False,3e-14,rs3197999,GCST90247674,34648354,MST1
+"Indoleamine 2,3-dioxygenase 1 levels","indoleamine 2,3-dioxygenase 1 measurement",False,1e-155,rs3197999,GCST90247978,34648354,MST1
+Interleukin-23 receptor levels,interleukin-23 receptor measurement,False,5e-90,rs3197999,GCST90248062,34648354,MST1
+Primary sclerosing cholangitis (MTAG),sclerosing cholangitis,True,4e-18,rs3197999,GCST90271580,36828809,MST1
+Regenerating islet-derived protein 3-alpha protein levels (SomaScan ID:4407-10),level of regenerating islet-derived protein 3-alpha in blood serum,False,3e-46,rs3197999,GCST90443079,40883583,MST1
+Thioredoxin domain-containing protein 12 levels (TXNDC12.4815.25.3),thioredoxin domain-containing protein 12 measurement,False,7e-38,rs147997200,GCST90243001,29875488,MST1
+Tensin-2 levels (TNS2.11667.29.3),tensin-2 measurement,False,4e-48,rs3197999,GCST90242983,29875488,MST1
+Transmembrane protease serine 11D levels (TMPRSS11D.6547.83.3),transmembrane protease serine 11D measurement,False,2.9999999999999997e-96,rs3197999,GCST90243085,29875488,MST1
+FEV1 or inflammatory bowel disease (pleiotropy),"inflammatory bowel disease, forced expiratory volume",False,2e-11,rs3197999,GCST90454173,38102678,MST1
+Cystatin C levels in bottom 99% of individuals by creatinine levels,cystatin C measurement,False,2e-13,rs3197999,GCST90566734,39927731,MST1
+Estimated glomerular filtration rate based on creatinine and cystatin C in bottom 99% of individuals by creatinine levels,glomerular filtration rate,True,2e-21,rs3197999,GCST90566737,39927731,MST1
+AHSP protein levels,level of alpha-hemoglobin-stabilizing protein in blood,False,1e-18,rs9837520,GCST90468264,39789286,MST1
+Blood cell traits latent factor 22 (white cell),hematological measurement,False,6e-09,rs147997200,GCST90559264,40220762,MST1
+Educational attainment,educational attainment,True,2.9999999999999997e-140,rs9837520,GCST90105038,35361970,MST1
+G3XAK1 protein level (protein group normalized intensity),hepatocyte growth factor-like protein  level,False,2e-119,rs3197999,GCST90570719,41310232,MST1
+Aorta MST1 levels,protein measurement,False,1e-08,rs3197999,GCST90799366,41456820,MST1
+Thioredoxin domain-containing protein 9 protein levels (SomaScan ID:24256-7),level of thioredoxin domain-containing protein 9 in blood,False,8e-17,rs13085791,GCST90437422,40883583,MST1
+SCAN domain-containing protein 1 protein levels (SomaScan ID:21940-12),level of SCAN domain-containing protein 1 in blood serum,False,4.9999999999999996e-26,rs3197999,GCST90441800,40883583,MST1
+Metabolite levels,coronary artery calcification,True,3e-10,rs16850360,GCST001639,22916037,PF4
+Serum metabolite levels (CMS),serum metabolite level,False,2e-14,rs11574452,GCST009240,31636271,PF4
+Serum metabolite levels,serum metabolite level,False,2e-10,rs11574452,GCST009242,31636271,PF4
+CXCL1/CXCL3 protein level ratio,CXCL1/CXCL3 protein level ratio in blood,False,0.0,rs74499711,GCST90314342,38412862,PF4
+Serum levels of protein NLGN3,blood protein amount,False,2e-12,rs1435520,GCST90090393,35078996,PF4
+Serum levels of protein RRBP1,blood protein amount,False,2e-13,rs3756074,GCST90090717,35078996,PF4
+Serum levels of protein RSRP1,blood protein amount,False,8e-14,rs3756074,GCST90090472,35078996,PF4
+Serum levels of protein FAM174B,blood protein amount,False,1e-21,rs3756074,GCST90090475,35078996,PF4
+Serum levels of protein ARSA,blood protein amount,False,4e-13,rs3756074,GCST90088442,35078996,PF4
+Serum levels of protein BMP10,bone morphogenetic protein 10 measurement,False,1e-13,rs11574452,GCST90088444,35078996,PF4
+Serum levels of protein BMP4,blood protein amount,False,9.000000000000001e-23,rs3756074,GCST90089352,35078996,PF4
+Serum levels of protein C19orf18,blood protein amount,False,5e-18,rs11574452,GCST90090694,35078996,PF4
+Serum levels of protein CASP2,blood protein amount,False,2e-19,rs11574452,GCST90088800,35078996,PF4
+Serum levels of protein CA2,blood protein amount,False,2e-14,rs11574452,GCST90088835,35078996,PF4
+Serum levels of protein CD4,blood protein amount,False,4e-12,rs11574452,GCST90088235,35078996,PF4
+Serum levels of protein CD5,CD5 measurement,False,5e-13,rs11574452,GCST90087753,35078996,PF4
+Serum levels of protein CD70,blood protein amount,False,7e-13,rs11574452,GCST90090280,35078996,PF4
+Serum levels of protein CDK2AP1,blood protein amount,False,3e-13,rs11574452,GCST90090696,35078996,PF4
+Serum levels of protein IL7,interleukin 7 measurement,False,4e-13,rs3756074,GCST90088598,35078996,PF4
+Serum levels of protein INPP5E,blood protein amount,False,2e-13,rs11574452,GCST90086712,35078996,PF4
+Serum levels of protein CETN2,blood protein amount,False,3e-12,rs3756074,GCST90087361,35078996,PF4
+Serum levels of protein CEP57,blood protein amount,False,9e-15,rs3756074,GCST90090900,35078996,PF4
+Serum levels of protein LAIR2,blood protein amount,False,2e-12,rs3756074,GCST90089678,35078996,PF4
+Serum levels of protein KLHL12,blood protein amount,False,2e-12,rs3756074,GCST90087161,35078996,PF4
+Serum levels of protein CLEC2L,blood protein amount,False,2e-15,rs3756074,GCST90090072,35078996,PF4
+Serum levels of protein COL20A1,blood protein amount,False,2e-12,rs3756074,GCST90090308,35078996,PF4
+Serum levels of protein COL26A1,blood protein amount,False,2e-15,rs3756074,GCST90090743,35078996,PF4
+Serum levels of protein COLEC12,blood protein amount,False,1e-12,rs11574452,GCST90090823,35078996,PF4
+Serum levels of protein COLQ,blood protein amount,False,7e-13,rs11574452,GCST90090726,35078996,PF4
+Serum levels of protein CPQ,blood protein amount,False,5e-15,rs3756074,GCST90090681,35078996,PF4
+Serum levels of protein CRAT,blood protein amount,False,3e-12,rs3756074,GCST90087117,35078996,PF4
+Serum levels of protein CRIM1,blood protein amount,False,7e-13,rs11574452,GCST90090266,35078996,PF4
+Serum levels of protein CXADR,blood protein amount,False,4e-13,rs3756074,GCST90086608,35078996,PF4
+Serum levels of protein LRRC4B,blood protein amount,False,7e-12,rs11574452,GCST90086882,35078996,PF4
+Serum levels of protein MAPKAPK5,blood protein amount,False,3e-12,rs3756074,GCST90088530,35078996,PF4
+Serum levels of protein GABBR1,blood protein amount,False,4e-13,rs11574452,GCST90086657,35078996,PF4
+Serum levels of protein DEFB119,blood protein amount,False,7e-13,rs3756074,GCST90090123,35078996,PF4
+Serum levels of protein MBD4,blood protein amount,False,3e-15,rs11574452,GCST90088569,35078996,PF4
+Serum levels of protein POMC,blood protein amount,False,6e-18,rs3756074,GCST90088796,35078996,PF4
+Serum levels of protein PPARA,blood protein amount,False,3e-16,rs3756074,GCST90087318,35078996,PF4
+Serum levels of protein PROC,blood protein amount,False,1e-13,rs3756074,GCST90088507,35078996,PF4
+Serum levels of protein DNAJC15,blood protein amount,False,1e-12,rs11574452,GCST90089728,35078996,PF4
+Serum levels of protein DRAXIN,blood protein amount,False,2e-13,rs11574452,GCST90089651,35078996,PF4
+Serum levels of protein DNAJB2,blood protein amount,False,3e-12,rs3756074,GCST90086745,35078996,PF4
+Serum levels of protein HIF1A,blood protein amount,False,6e-13,rs3756074,GCST90087366,35078996,PF4
+Serum levels of protein HNF1A,blood protein amount,False,1e-12,rs3756074,GCST90086600,35078996,PF4
+Serum levels of protein HSP90AA1;HSP90AB1,blood protein amount,False,2e-13,rs3756074,GCST90087989,35078996,PF4
+Serum levels of protein PSMD7,blood protein amount,False,2e-15,rs3756074,GCST90088576,35078996,PF4
+Serum levels of protein PSME3,blood protein amount,False,5e-19,rs11574452,GCST90088960,35078996,PF4
+Serum levels of protein PTK6,blood protein amount,False,4e-15,rs3756074,GCST90088537,35078996,PF4
+Serum levels of protein HMP19,blood protein amount,False,7.999999999999999e-26,rs3756074,GCST90087426,35078996,PF4
+Serum levels of protein ADAMDEC1,blood protein amount,False,2e-13,rs11574452,GCST90090517,35078996,PF4
+Serum levels of protein MYZAP,blood protein amount,False,2e-15,rs3756074,GCST90090476,35078996,PF4
+Serum levels of protein NDUFAF8,blood protein amount,False,2e-12,rs3756074,GCST90090460,35078996,PF4
+Serum levels of protein NFU1,blood protein amount,False,5e-15,rs3756074,GCST90089821,35078996,PF4
+Serum levels of protein NAB2,blood protein amount,False,1e-22,rs11574452,GCST90087604,35078996,PF4
+Serum levels of protein EDDM3B,blood protein amount,False,7e-15,rs11574452,GCST90089828,35078996,PF4
+Serum levels of protein MYC,blood protein amount,False,6e-12,rs3756074,GCST90086240,35078996,PF4
+Serum levels of protein HAT1,blood protein amount,False,4e-16,rs11574452,GCST90088109,35078996,PF4
+Serum levels of protein SCARF2,blood protein amount,False,6e-12,rs3756074,GCST90088946,35078996,PF4
+Serum levels of protein SETD2,blood protein amount,False,1e-21,rs3756074,GCST90087122,35078996,PF4
+Serum levels of protein SERPINA1,blood protein amount,False,3e-12,rs11574452,GCST90088440,35078996,PF4
+Serum levels of protein SYT17,blood protein amount,False,7e-14,rs11574452,GCST90090514,35078996,PF4
+Serum levels of protein STAT3,blood protein amount,False,1e-15,rs11574452,GCST90086236,35078996,PF4
+Serum levels of protein TRAT1,blood protein amount,False,4e-18,rs3756074,GCST90089747,35078996,PF4
+Serum levels of protein VAPB,blood protein amount,False,3e-13,rs11574452,GCST90089712,35078996,PF4
+Serum levels of protein VCAN,blood protein amount,False,3e-12,rs3756074,GCST90090752,35078996,PF4
+Serum levels of protein WNT7A,blood protein amount,False,5e-13,rs3756074,GCST90088795,35078996,PF4
+Serum levels of protein ZBTB33,blood protein amount,False,5e-12,rs11574452,GCST90087225,35078996,PF4
+Serum levels of protein ZNRF4,blood protein amount,False,2e-14,rs3756074,GCST90090705,35078996,PF4
+Inflammatory bowel disease,inflammatory bowel disease,True,3e-08,rs2472649,GCST001725,23128233,PF4
+WAP four-disulfide core domain protein 13 levels,WAP four-disulfide core domain protein 13 measurement,False,3e-13,rs11574452,GCST90250204,34648354,PF4
+Tetratricopeptide repeat protein 17 levels,tetratricopeptide repeat protein 17 measurement,False,7e-12,rs3756074,GCST90250000,34648354,PF4
+Opiorphin prepropeptide levels,protein measurement,False,2e-13,rs3756074,GCST90248786,34648354,PF4
+Chymotrypsin-C levels,chymotrypsin-C measurement,False,6e-20,rs3756074,GCST90247186,34648354,PF4
+Endothelin-converting enzyme-like 1 levels,protein measurement,False,7e-15,rs11574452,GCST90247385,34648354,PF4
+CXCL5 protein levels,C-X-C motif chemokine 5 measurement,False,5e-11,rs1156553,GCST90277770,38565889,PF4
+Albumin levels,serum albumin amount,False,1e-36,rs184650103,GCST90132699,27005778,PF4
+Growth-regulated alpha protein levels,growth-regulated alpha protein measurement,False,2e-15,rs442155,GCST90161572,36168886,PF4
+Growth-regulated alpha protein levels,growth-regulated alpha protein measurement,False,5e-17,rs351996,GCST90161572,36168886,PF4
+CXCL1 protein levels,growth-regulated alpha protein measurement,False,6e-20,rs569108954,GCST90468930,39789286,PF4
+CXCL1 protein levels,growth-regulated alpha protein measurement,False,1e-101,rs614822,GCST90468930,39789286,PF4
+CXCL1 protein levels,growth-regulated alpha protein measurement,False,6e-18,rs75050408,GCST90468930,39789286,PF4
+CXCL1 protein levels,growth-regulated alpha protein measurement,False,4e-18,rs75971653,GCST90468930,39789286,PF4
+CXCL1 protein levels,growth-regulated alpha protein measurement,False,1e-20,rs115869035,GCST90468930,39789286,PF4
+CXCL1 protein levels,growth-regulated alpha protein measurement,False,9e-39,rs138657097,GCST90468930,39789286,PF4
+CXCL1 protein levels,growth-regulated alpha protein measurement,False,1e-14,rs144714538,GCST90468930,39789286,PF4
+CXCL6 protein levels,C-X-C motif chemokine 6 level,False,7e-19,rs79371536,GCST90468933,39789286,PF4
+CXCL6 protein levels,C-X-C motif chemokine 6 level,False,3e-35,rs140407406,GCST90468933,39789286,PF4
+Beta-defensin 119 levels,beta-defensin 119 measurement,False,1e-14,rs11574452,GCST90246675,34648354,PF4
+Bone morphogenetic protein 4 levels,protein measurement,False,7e-12,rs11574452,GCST90246719,34648354,PF4
+Retinol dehydrogenase 16 levels,retinol dehydrogenase 16 measurement,False,6e-12,rs3756074,GCST90249269,34648354,PF4
+Growth-regulated alpha protein levels,growth-regulated alpha protein measurement,False,0.0,rs11574450,GCST90247816,34648354,PF4
+Leucine-rich repeat-containing protein 4B levels,leucine-rich repeat-containing protein 4B measurement,False,7e-14,rs34989669,GCST90248320,34648354,PF4
+Transcription factor SOX-2 levels,protein measurement,False,1e-16,rs3756074,GCST90249850,34648354,PF4
+T-cell receptor-associated transmembrane adapter 1 levels,t-cell receptor-associated transmembrane adapter 1 measurement,False,1e-14,rs11574452,GCST90249963,34648354,PF4
+Platelet factor 4 levels,protein measurement,False,7e-18,rs11574452,GCST90248966,34648354,PF4
+Gastrin-releasing peptide levels,gastrin-releasing peptide measurement,False,6e-19,rs3756074,GCST90247688,34648354,PF4
+Annexin A6 levels,annexin A6 measurement,False,1.0000000000000001e-24,rs3756074,GCST90246525,34648354,PF4
+72 kDa inositol polyphosphate 5-phosphatase levels,72 kDa inositol polyphosphate 5-phosphatase measurement,False,1e-15,rs3756074,GCST90248097,34648354,PF4
+Interferon alpha-4 levels,interferon alpha-4 measurement,False,2e-16,rs11574452,GCST90247994,34648354,PF4
+Histone-lysine N-methyltransferase SETD2 levels,histone-lysine N-methyltransferase SETD2 measurement,False,2e-14,rs3756074,GCST90249507,34648354,PF4
+Corticotropin levels,corticotropin level,False,3e-12,rs11574450,GCST90247135,34648354,PF4
+BGN protein levels,biglycan measurement,False,2e-22,rs3756074,GCST90468441,39789286,PF4
+AFP protein levels,alpha-fetoprotein level,False,1e-11,rs143804116,GCST90468250,39789286,PF4
+PF4 protein levels,platelet factor 4 level,False,1.0000000000000001e-28,rs11574450,GCST90470211,39789286,PF4
+CXCL1 levels,CXCL1 measurement,False,4e-232,rs2367442,GCST90428404,39794498,PF4
+Hematological traits (multi-trait analysis),hematological measurement,False,3e-09,rs75985950,GCST90838669,38627641,PF4
+Autism spectrum disorder or schizophrenia,"schizophrenia, autism spectrum disorder",True,2e-08,rs9879311,GCST004521,28540026,GHRL
+ghrelin levels,ghrelin measurement,False,3e-08,rs143729751,GCST012316,33852427,GHRL
+GHRL protein levels,appetite-regulating hormone measurement,False,1.9999999999999999e-290,rs34911341,GCST90469341,39789286,GHRL
+GHRL protein levels,appetite-regulating hormone measurement,False,6e-127,rs4684677,GCST90469341,39789286,GHRL
+ghrelin levels,ghrelin measurement,False,9.999999999999999e-143,rs34911341,GCST90428897,37791980,GHRL
+ghrelin levels,ghrelin measurement,False,5e-126,rs143729751,GCST90428897,37791980,GHRL
+ghrelin levels,ghrelin measurement,False,5.9999999999999996e-36,rs4684677,GCST90428897,37791980,GHRL
+ghrelin levels,ghrelin measurement,False,7.000000000000001e-24,rs55821288,GCST90428897,37791980,GHRL
+ghrelin levels,ghrelin measurement,False,5e-17,rs35682,GCST90428897,37791980,GHRL
+ghrelin levels,ghrelin measurement,False,1e-16,rs35680,GCST90428897,37791980,GHRL
+ghrelin levels,ghrelin measurement,False,1e-16,rs35683,GCST90428897,37791980,GHRL
+ghrelin levels,ghrelin measurement,False,4e-16,rs35681,GCST90428897,37791980,GHRL
+Motion sickness,motion sickness,True,1e-21,rs705145,GCST002759,25628336,GPR26
+Body mass index,body mass index,False,3e-08,rs7090367,GCST004904,28892062,GPR26
+Body mass index,body mass index,False,2e-12,rs1568079,GCST004904,28892062,GPR26
+Intelligence,intelligence,True,7e-10,rs35608616,GCST006250,29942086,GPR26
+Core binding factor acute myeloid leukemia,acute myeloid leukemia,True,7e-18,rs4980201; rs2362672; rs1896383; rs11248237; rs4980199; rs4980200; rs10902976; rs12414023; rs1219824; rs7907303; rs17608508; rs1219822; rs10794629; rs1991395; rs1878166; rs7084727,GCST008413,27903959,GPR26
+Alcohol consumption (drinks per week) (MTAG),alcohol consumption quality,True,4e-08,rs61861298,GCST007472,30643251,GPR26
+Self-reported math ability,mathematical ability,True,1e-09,rs3808964,GCST006573,30038396,GPR26
+Self-reported math ability (MTAG),mathematical ability,True,4e-10,rs3808964,GCST006569,30038396,GPR26
+Adult body size,body height,True,4e-10,rs845084,GCST010988,32376654,GPR26
+Chronotype,chronotype measurement,False,1e-08,rs3808964,GCST007576,30696823,GPR26
+Drinks per week,alcohol consumption quality,True,2e-10,rs11248625,GCST90243984,36477530,GPR26
+Non-alcoholic fatty liver disease or type 2 diabetes,"metabolic dysfunction-associated steatotic liver disease, type 2 diabetes mellitus",True,1e-08,rs1008720,GCST90272881,37033223,GPR26
+Cognitive processing speed,cognitive function measurement,False,1e-11,rs1878167,GCST90446168,39242605,GPR26
+Attention deficit hyperactivity disorder or autism spectrum disorder or intelligence (pleiotropy),"attention deficit-hyperactivity disorder, intelligence, autism spectrum disorder",True,2e-09,rs35608616,GCST90134330,35764056,GPR26
+Leisure screen time,physical activity measurement,False,1e-09,rs841020,GCST90104339,36071172,GPR26
+Smoking initiation,smoking initiation,True,4e-09,rs7069641,GCST90243968,36477530,GPR26
+Smoking initiation,smoking initiation,True,1e-09,rs11248633,GCST90243985,36477530,GPR26
+Personality traits or cognitive traits (multivariate analysis),"neuroticism measurement, cognitive function measurement",False,8e-10,rs1878167,GCST90270074,37365406,GPR26
+Graves' disease (PheCode 242.1),Graves disease,True,1e-11,rs187196172,GCST90479863,39024449,GPR26
+Intelligence (MTAG),intelligence,True,4e-08,rs13416322,GCST005316,29326435,NMS
+Intelligence (MTAG),intelligence,True,5e-10,rs9646954,GCST005316,29326435,NMS
+Regular attendance at a religious group,social interaction measurement,False,3e-11,rs1160543,GCST006922,29970889,NMS
+Household income (MTAG),household income,True,2e-08,rs13424410,GCST009524,31844048,NMS
+Educational attainment (MTAG),self reported educational attainment,True,2e-17,rs10164820,GCST006571,30038396,NMS
+Highest math class taken (MTAG),mathematical ability,True,2e-09,rs10164820,GCST006568,30038396,NMS
+Household income,household income,True,2e-08,rs187848990,GCST007155,27818178,NMS
+ISEI occupational score (MTAG),socioeconomic status,True,3e-14,rs1837140,GCST90492677,39715877,NMS
+Educational attainment,educational attainment,True,6e-10,rs11690621,GCST90105038,35361970,NMS
+Educational attainment,educational attainment,True,5e-16,rs4851317,GCST90105038,35361970,NMS
+SIOPS occupational score (MTAG),socioeconomic status,True,3e-14,rs1837140,GCST90492679,39715877,NMS
+CAMSIS occupational score (MTAG),socioeconomic status,True,1e-14,rs1837140,GCST90492678,39715877,NMS
+Intelligence (MTAG),intelligence,True,9e-09,rs1360123,GCST005316,29326435,GPR158
+Intraocular pressure,intraocular pressure measurement,False,5e-08,rs11014632,GCST005170,29235454,GPR158
+Gut microbiota (beta diversity),gut microbiome measurement,False,3e-13,rs71495423,GCST008901,31519223,GPR158
+Central corneal thickness,central corneal thickness,True,1e-08,rs4623781,GCST90000654,32528159,GPR158
+Intraocular pressure,intraocular pressure measurement,False,5e-09,rs10508700,GCST005580,29617998,GPR158
+HDL x anxiety interaction (2df test),"anxiety measurement, non-high density lipoprotein cholesterol measurement",False,2e-09,rs11014479,GCST90570695,40537477,GPR158
+Intraocular pressure,intraocular pressure measurement,False,5e-11,rs4749043,GCST005580,29617998,GPR158
+Immune response to smallpox vaccine (IL-6),response to vaccine,True,4e-09,rs12775535,GCST001491,22542470,GPR158
+Verbal-numerical reasoning,verbal-numerical reasoning measurement,False,2e-08,rs17527895,GCST90011298,32895543,GPR158
+Red cell distribution width,Red cell distribution width,False,2e-09,rs4097490,GCST007074,30595370,GPR158
+Diverticular disease,diverticular disease,True,5e-16,rs7086249,GCST006479,30177863,GPR158
+Diverticular disease,diverticular disease,True,2e-22,rs7077800,GCST008105,30661054,GPR158
+Height (baseline),body height,True,5e-08,rs72792070,GCST90565843,40374629,GPR158
+Corneal resistance factor,corneal resistance factor,True,6e-16,rs10764556,GCST90308682,33311554,GPR158
+Corneal resistance factor,corneal resistance factor,True,6e-18,rs10764556,GCST90100568,33311554,GPR158
+Visceral adipose tissue volumes (adjusted for BMI and height),visceral adipose tissue quantity,True,1e-08,rs1329254,GCST90205203,35773277,GPR158
+Corneal resistance factor (MTAG),corneal resistance factor,True,3e-21,rs11014595,GCST90102517,35446358,GPR158
+Free Cholesterol to Cholesteryl Esters in Large HDL ratio,free cholesterol measurement,False,1.0000000000000001e-23,rs139074922,GCST90827800,39091897,GPR158
+Central corneal thickness (MTAG),central corneal thickness,True,8e-15,rs10828817,GCST90102518,35446358,GPR158
+GPR158 protein levels,blood protein amount,False,5e-18,rs6482479,GCST90469395,39789286,GPR158
+Gut microbial network clusters (Purple (at 1 year) x Household furry pet cat (1 Year) interaction,"gut microbiome measurement, allergen exposure measurement",False,4e-08,rs1773634,GCST90569374,40187613,GPR158
+Diverticular disease,diverticular disease,True,2e-22,rs12764415,GCST90301393,37492107,GPR158
+Diverticular disease,diverticular disease,True,1e-38,rs943985,GCST90301393,37492107,GPR158
+Bone mineral density mean,bone tissue density,True,2e-09,rs77121745,GCST90321120,37500982,GPR158
+Diverticulosis (PheCode 562.1),diverticular disease,True,2e-35,rs7086249,GCST90476076,39024449,GPR158
+Diverticulosis and diverticulitis (PheCode 562),diverticular disease,True,1e-40,rs7086249,GCST90476073,39024449,GPR158
+Diverticulosis and diverticulitis (PheCode 562),diverticular disease,True,7e-37,rs7086249,GCST90480330,39024449,GPR158
+Diverticulosis (PheCode 562.1),diverticular disease,True,4e-31,rs7086249,GCST90480328,39024449,GPR158
+Height,body height,True,9.999999999999999e-31,rs7920241,GCST90245848,36224396,GPR158
+Height,body height,True,2e-15,rs2480345,GCST90245848,36224396,GPR158
+Body mass index,body mass index,False,1e-08,rs1190736,GCST004904,28892062,GPR101
+Sleep medication purchases,drug use measurement,False,4e-09,rs1190736,GCST90449362,37982563,GPR101
+Body mass index,body mass index,False,1e-14,rs1190736,GCST90018947,34594039,GPR101
+Body mass index,body mass index,False,5e-08,rs1190736,GCST90278622,38116116,GPR101
+Serum albumin levels,serum albumin amount,False,6e-09,rs1449727,GCST005988,29403010,VEGFC
+Serum total protein levels,blood protein amount,False,4e-09,rs447324,GCST005989,29403010,VEGFC
+Waist-hip ratio,waist-hip ratio,False,5e-08,rs2333496,GCST008734,30575882,VEGFC
+Waist-to-hip ratio adjusted for BMI,BMI-adjusted waist-hip ratio,False,8e-11,rs2333496,GCST008733,30575882,VEGFC
+Hematocrit,hematocrit,True,3e-10,rs1485768,GCST90002308,32888493,VEGFC
+Blood protein levels,blood protein amount,False,1e-117,rs112782083,GCST006585,30072576,VEGFC
+Intraocular pressure,intraocular pressure measurement,False,6e-09,rs437376,GCST006412,29785010,VEGFC
+Chin dimples,chin morphology trait,False,3e-15,rs12509218,GCST003989,27182965,VEGFC
+DKK1/VEGFC protein level ratio,DKK1/VEGFC protein level ratio in blood,False,1e-27,rs10020321,GCST90314484,38412862,VEGFC
+Appendicular lean mass,appendicular lean mass,False,7e-18,rs6552198,GCST90000025,33097823,VEGFC
+Serum levels of protein VEGFC,vascular endothelial growth factor C  level,False,5e-240,rs41278571,GCST90088234,35078996,VEGFC
+Thyroid stimulating hormone levels,Thyroid stimulating hormone level,False,3e-09,rs4571283,GCST010653,32769997,VEGFC
+Lung function (FEV1/FVC),FEV/FVC ratio,False,3e-12,rs62328297,GCST007080,30595370,VEGFC
+Total testosterone levels,testosterone measurement,False,6e-15,rs371162363,GCST90012112,32042192,VEGFC
+Total testosterone levels,testosterone measurement,False,4e-08,rs371162363,GCST90239820,36653534,VEGFC
+Thyroid stimulating hormone levels,Thyroid stimulating hormone level,False,3e-09,rs4571283,GCST90319321,39067062,VEGFC
+Red blood cell count,erythrocyte count,False,2e-08,rs12500029,GCST90018971,34594039,VEGFC
+Thyroid stimulating hormone levels,Thyroid stimulating hormone level,False,2e-12,rs3755972,GCST90296333,37872160,VEGFC
+Chronic obstructive pulmonary disease liability (machine learning-based score),chronic obstructive pulmonary disease,True,4e-08,rs113990608,GCST90244098,37069358,VEGFC
+Vertex-wise sulcal depth,brain attribute,True,4e-09,rs72715833,GCST90095129,34910505,VEGFC
+Hematocrit,hematocrit,True,4e-08,rs6820170,GCST90018960,34594039,VEGFC
+VEGFC protein levels,amount of vascular endothelial growth factor C (human) in blood,False,5e-15,rs13107976,GCST90471036,39789286,VEGFC
+VEGFC protein levels,amount of vascular endothelial growth factor C (human) in blood,False,6e-89,rs35029317,GCST90471036,39789286,VEGFC
+Testosterone levels,testosterone measurement,False,1e-08,rs371162363,GCST90104272,35192695,VEGFC
+Testosterone levels,testosterone measurement,False,1e-08,rs371162363,GCST90104296,35192695,VEGFC
+Vascular endothelial growth factor C levels (VEGFC.3132.1.1),vascular endothelial growth factor C  level,False,1e-46,rs41278571,GCST90243320,29875488,VEGFC
+Vascular endothelial growth factor C levels,vascular endothelial growth factor C  level,False,1e-17,rs112793547,GCST90250161,34648354,VEGFC
+Lung function (FEV1/FVC),FEV/FVC ratio,False,2e-09,rs1874540,GCST90244094,36914875,VEGFC
+Thyroid stimulating hormone levels,Thyroid stimulating hormone level,False,2.0000000000000002e-24,rs4571283,GCST90572789,41238958,VEGFC
+Hypothyroidism,hypothyroidism,True,4e-14,rs716712,GCST90572791,41238958,VEGFC
+Hypothyroidism (PheCode 244),hypothyroidism,True,2e-22,rs4690362,GCST90475647,39024449,VEGFC
+Hypothyroidism NOS (PheCode 244.4),hypothyroidism,True,4e-21,rs4690362,GCST90475653,39024449,VEGFC
+FEV1/FVC ratio,FEV/FVC ratio,False,7e-10,rs1874540,GCST90705072,41565855,VEGFC
+Hypothyroidism,hypothyroidism,True,3e-22,rs4690362,GCST90627749,41644669,VEGFC
+Hypothyroidism (PheCode 244),hypothyroidism,True,1e-16,rs4690362,GCST90479870,39024449,VEGFC
+Hypothyroidism NOS (PheCode 244.4),hypothyroidism,True,6e-16,rs4690362,GCST90479869,39024449,VEGFC
+Hypothyroidism,hypothyroidism,True,3e-18,rs12507361,GCST90627750,41644669,VEGFC
+Abdominal size (multivariate analysis),abdominal adipose tissue measurement,False,4e-08,rs1485762,GCST90624103,40796553,VEGFC
+Alzheimer's disease or family history of Alzheimer's disease,"Alzheimer disease, family history of Alzheimer’s disease",True,1e-09,rs866049921,GCST90624094,39998322,VEGFC
+Hemoglobin levels,hemoglobin measurement,False,3e-14,rs580893,GCST90662903,40436827,VEGFC
+Hematocrit,hematocrit,True,8e-15,rs6820170,GCST90662904,40436827,VEGFC
+Red blood cell count,erythrocyte count,False,2e-14,rs6552191,GCST90662905,40436827,VEGFC
+Age at first sexual intercourse,age at first sexual intercourse measurement,False,1e-09,rs140976226,GCST007335,27089180,GRIA4
+Spherical equivalent,refractive error,True,3e-09,rs10895869,GCST006289,29808027,GRIA4
+Spherical equivalent,refractive error,True,1e-08,rs3170,GCST006289,29808027,GRIA4
+Spherical equivalent or myopia (age of diagnosis),"refractive error, age at onset, Myopia",False,5e-17,rs1954761,GCST006291,29808027,GRIA4
+Intelligence,intelligence,True,3e-08,rs7116046,GCST006250,29942086,GRIA4
+Refractive error,Abnormality of refraction,True,4.0000000000000004e-39,rs10895869,GCST010002,32231278,GRIA4
+Spherical equivalent,refractive error,True,2e-16,rs1002191,GCST010378,32352494,GRIA4
+Myopia,Myopia,True,1e-11,rs71041628,GCST003997,27182965,GRIA4
+Educational attainment (MTAG),self reported educational attainment,True,1e-10,rs1939800,GCST006571,30038396,GRIA4
+Cognitive performance (MTAG),cognitive function measurement,False,1e-11,rs641574,GCST006570,30038396,GRIA4
+Refractive error,Abnormality of refraction,True,6e-09,rs11601239,GCST001858,23396134,GRIA4
+Highest math class taken,mathematical ability,True,4e-08,rs592656,GCST006574,30038396,GRIA4
+Highest math class taken (MTAG),mathematical ability,True,3e-13,rs1939800,GCST006568,30038396,GRIA4
+Self-reported math ability (MTAG),mathematical ability,True,2e-11,rs1939800,GCST006569,30038396,GRIA4
+Externalizing behaviour (multivariate analysis),"social inhibition quality, attention deficit-hyperactivity disorder, substance abuse",True,3e-10,rs590414,GCST90061435,34446935,GRIA4
+Nicotine dependence and major depression (severity of comorbidity),"nicotine dependence symptom count, depressive symptom measurement",False,2e-08,rs68081839,GCST006631,30287806,GRIA4
+Myopia,Myopia,True,2e-10,rs12363110,GCST90134549,35841873,GRIA4
+Peptococcia abundance in stool,gut microbiome measurement,False,4e-08,rs77498389,GCST90032507,35115689,GRIA4
+An7 abundance in stool,gut microbiome measurement,False,4e-08,rs145171932,GCST90032190,35115689,GRIA4
+Smoking initiation,smoking initiation,True,3e-17,rs1939153,GCST90243968,36477530,GRIA4
+Age when finished full-time education (standard GWA),self reported educational attainment,True,5e-08,rs589104,GCST90267280,37106081,GRIA4
+MMP-12 levels,matrix metalloproteinase 12 measurement,False,2e-09,rs148697518,GCST90274905,28915241,GRIA4
+Glioma,glioma,True,5e-19,rs1938964,GCST90020047,34319593,GRIA4
+Age at first sexual intercourse,age at first sexual intercourse measurement,False,2e-10,rs590414,GCST90000047,34211149,GRIA4
+Smoking initiation,smoking initiation,True,2e-18,rs590414,GCST90243985,36477530,GRIA4
+Smoking initiation,smoking initiation,True,6e-18,rs1939153,GCST90243985,36477530,GRIA4
+Educational attainment,educational attainment,True,1e-08,rs12363110,GCST90105038,35361970,GRIA4
+Educational attainment,educational attainment,True,2e-14,rs1939800,GCST90105038,35361970,GRIA4
+Educational attainment,educational attainment,True,2e-08,rs72981935,GCST90105038,35361970,GRIA4
+Gut microbial network clusters (Salmon (at 1 year) x Any Breastfeeding (3 Months) interaction,"gut microbiome measurement, breastfeeding duration",False,2e-08,rs2846216,GCST90569450,40187613,GRIA4
+Gut microbial network clusters (Salmon (at 1 year) x Any Breastfeeding (3 Months) interaction,"gut microbiome measurement, breastfeeding duration",False,9e-09,rs73542812,GCST90569450,40187613,GRIA4
+Primary angle-closure glaucoma (MTAG),primary angle-closure glaucoma,True,1e-09,rs11226856,GCST90832185,41238566,GRIA4
+Body mass index,body mass index,False,2e-09,rs620797,GCST90662912,40436827,GRIA4
+"Sodium (mean, inv-norm transformed)",sodium measurement,False,1e-12,rs55969381,GCST90480703,39024449,GRIA4
+Blood protein levels,blood protein amount,False,4e-19,rs62282371,GCST006585,30072576,SLITRK3
+Serum levels of protein SLITRK3,blood protein amount,False,4e-31,rs62282368,GCST90086345,35078996,SLITRK3
+SLIT and NTRK-like protein 3 levels,SLIT and NTRK-like protein 3 measurement,False,3e-143,rs62282371,GCST90249567,34648354,SLITRK3
+Eukaryotic translation initiation factor 2 subunit 2 protein levels (SomaScan ID:10565-19),level of eukaryotic translation initiation factor 2 subunit 2 in blood serum,False,6e-10,rs62282368,GCST90442203,40883583,SLITRK3
+SLIT and NTRK-like protein 3 levels (SLITRK3.10565.19.3),SLIT and NTRK-like protein 3 measurement,False,2.0000000000000003e-49,rs398062996,GCST90242836,29875488,SLITRK3
+Blood protein levels,blood protein amount,False,1.9999999999999998e-30,rs2215184,GCST010104,27532455,CCL11
+Crohn's disease,Crohn disease,True,2e-17,rs3091316,GCST004132,28067908,CCL11
+Inflammatory bowel disease,inflammatory bowel disease,True,1e-12,rs3091316,GCST004131,28067908,CCL11
+C-C motif chemokine 2 levels,protein measurement,False,2e-13,rs112062237,GCST90425339,39528825,CCL11
+CCL13/CCL8 protein level ratio,CCL13/CCL8 protein level ratio in blood,False,0.0,rs11652256,GCST90313676,38412862,CCL11
+Crohn's disease,Crohn disease,True,4e-08,rs3091316,GCST001438,22412388,CCL11
+Inflammatory bowel disease,inflammatory bowel disease,True,9.999999999999999e-27,rs3091316,GCST001725,23128233,CCL11
+CCL8 protein levels,C-C motif chemokine 8 level,False,4e-08,rs2041190,GCST90277778,38565889,CCL11
+Eotaxin levels,eotaxin measurement,False,8e-15,rs79722574,GCST90274764,37563310,CCL11
+C-C motif chemokine 7 levels,C-C motif chemokine 7 level,False,3e-24,rs16969454,GCST90162169,36168886,CCL11
+C-C motif chemokine 8 levels,C-C motif chemokine 8 level,False,4e-14,rs16969454,GCST90161480,36168886,CCL11
+CCL13 protein levels,C-C motif chemokine 13 level,False,7e-95,rs1233650,GCST90468565,39789286,CCL11
+CCL7 protein levels,C-C motif chemokine 7 level,False,4e-16,rs2041190,GCST90468585,39789286,CCL11
+CCL8 protein levels,C-C motif chemokine 8 level,False,9e-27,rs117649509,GCST90468586,39789286,CCL11
+CCL8 protein levels,C-C motif chemokine 8 level,False,1e-17,rs150780135,GCST90468586,39789286,CCL11
+CCL8 protein levels,C-C motif chemokine 8 level,False,3e-13,rs183201264,GCST90468586,39789286,CCL11
+CCL8 protein levels,C-C motif chemokine 8 level,False,9e-49,rs183823727,GCST90468586,39789286,CCL11
+CCL8 protein levels,C-C motif chemokine 8 level,False,1.0000000000000001e-66,rs184953165,GCST90468586,39789286,CCL11
+CCL8 protein levels,C-C motif chemokine 8 level,False,1e-11,rs190727658,GCST90468586,39789286,CCL11
+CCL7 protein levels,C-C motif chemokine 7 level,False,2e-22,rs1233653,GCST90428425,39794498,CCL11
+Inflammatory bowel disease (MTAG),inflammatory bowel disease,True,3e-08,rs12602782,GCST90503485,39792054,CCL11
+MCP2 levels,monocyte chemotactic protein-2 measurement,False,2e-10,rs2041190,GCST90503449,38326779,CCL11
+High light scatter reticulocyte count,reticulocyte count,False,4e-09,rs11603763,GCST90002385,32888494,MRGPRF
+High density lipoprotein cholesterol levels,high density lipoprotein cholesterol measurement,False,3e-09,rs10896390,GCST90019510,33462484,MRGPRF
+"Hair colour (natural, before greying): Blonde (UKB data field 1747_1)",strand of hair color,True,2e-10,rs181421375,GCST90041836,34737426,MRGPRF
+Body size (confirmatory factor analysis Factor 21),size,False,6e-12,rs7932947,GCST90309355,38965376,MRGPRF
+Triglyceride levels in VLDL,"triglyceride measurement, blood VLDL cholesterol amount",False,9e-10,rs2846205,GCST90302125,38448586,MRGPRF
+Physical function (baseline),health trait,False,2e-14,rs7932947,GCST90565837,40374629,MRGPRF
+Elevated alanine aminotransferase and aspartate aminotransferase levels in acute lymphoblastic leukemia,"aspartate aminotransferase measurement, serum alanine aminotransferase amount",False,9e-10,rs12283870,GCST90245886,36580335,MRGPRF
+Calcium levels,calcium measurement,False,1e-12,rs10896390,GCST90019500,33462484,MRGPRF
+Type 2 diabetes,type 2 diabetes mellitus,True,3e-09,rs7932947,GCST90693212,38685053,MRGPRF
+Docosahexaenoic acid levels,docosahexaenoic acid measurement,False,6e-10,rs2602825,GCST90502254,40545721,MRGPRF
+Multi-trait sex score,sexual dimorphism measurement,False,2e-09,rs2602823,GCST90270118,37277458,MRGPRF
+Gut microbial network clusters (Salmon (at 1 year) x Household furry pet dog (3 Months) interaction,"gut microbiome measurement, allergen exposure measurement",False,8e-10,rs3019742,GCST90569455,40187613,MRGPRF
+Docosahexaenoic acid to total fatty acids percentage,docosahexaenoic acid to total fatty acids percentage ,True,4e-09,rs73514446,GCST90501991,40545721,MRGPRF
+Docosahexaenoic acid levels,docosahexaenoic acid measurement,False,5e-09,rs11228437,GCST90501978,40545721,MRGPRF
+Omega-3 fatty acid levels,omega-3 polyunsaturated fatty acid measurement,False,1e-08,rs11228437,GCST90502056,40545721,MRGPRF
+Omega-3 fatty acids to total fatty acids percentage,fatty acid amount,False,2e-08,rs73514446,GCST90502088,40545721,MRGPRF
+Omega-3 fatty acids to total fatty acids percentage,fatty acid amount,False,2e-09,rs73514446,GCST90502082,40545721,MRGPRF
+Degree of unsaturation,degree of unsaturation measurement ,False,2e-08,rs4930257,GCST90502225,40545721,MRGPRF
+Degree of unsaturation,degree of unsaturation measurement ,False,2e-10,rs73514446,GCST90502225,40545721,MRGPRF
+Degree of unsaturation,degree of unsaturation measurement ,False,5e-08,rs4930257,GCST90502231,40545721,MRGPRF
+Degree of unsaturation,degree of unsaturation measurement ,False,2e-08,rs4930257,GCST90502233,40545721,MRGPRF
+Omega-3 fatty acids to Omega-6 fatty acids ratio,fatty acid amount,False,1e-11,rs11603763,GCST90502399,40545721,MRGPRF
+Omega-3 fatty acid levels,omega-3 polyunsaturated fatty acid measurement,False,1e-08,rs11603763,GCST90502437,40545721,MRGPRF
+Omega-3 fatty acid levels,omega-3 polyunsaturated fatty acid measurement,False,3e-10,rs11603763,GCST90502425,40545721,MRGPRF
+Omega-3 fatty acids to Omega-6 fatty acids ratio,fatty acid amount,False,4e-10,rs11603763,GCST90502411,40545721,MRGPRF
+Hematological traits (multi-trait analysis),hematological measurement,False,8e-09,rs4930635,GCST90838669,38627641,MRGPRF
+Forced expiratory volume (baseline),forced expiratory volume,False,2e-09,rs7932947,GCST90565844,40374629,MRGPRF
+Height,body height,True,2e-16,rs12420399,GCST90245848,36224396,MRGPRF
+Height,body height,True,7e-38,rs11600377,GCST90245848,36224396,MRGPRF
+Lymphocyte count,lymphocyte count,False,5e-24,rs1463727,GCST90002320,32888493,GPR87
+Lymphocyte count,lymphocyte count,False,2e-17,rs1463727,GCST90018962,34594039,GPR87
+Lymphocyte count (UKB data field 30120),lymphocyte count,False,4e-17,rs1463727,GCST90468082,39789286,GPR87
+Mean corpuscular hemoglobin,mean corpuscular hemoglobin concentration,False,3e-63,rs1638556,GCST90002322,32888493,GPR152
+Mean corpuscular volume,erythrocyte volume,False,8e-11,rs79731748,GCST90002335,32888493,GPR152
+Refractive error,Abnormality of refraction,True,3e-13,rs2276118,GCST010002,32231278,GPR152
+"mean corpuscular hemoglobin (MCH, minimum, inv-norm transformed)",mean corpuscular hemoglobin concentration,False,8e-21,rs7479801,GCST90479674,39024449,GPR152
+"mean corpuscular volume (MCV, minimum, inv-norm transformed)",erythrocyte volume,False,2.0000000000000002e-23,rs7479801,GCST90479677,39024449,GPR152
+Hematological traits (multi-trait analysis),hematological measurement,False,1e-08,rs1638556,GCST90838663,38627641,GPR152
+Refractive error,Abnormality of refraction,True,4e-08,rs148101639,GCST010002,32231278,GPR37
+Nevus count or cutaneous melanoma,"cutaneous melanoma, nevus count",False,2e-15,rs113394869,GCST010303,32341527,GPR37
+Cutaneous malignant melanoma,cutaneous melanoma,True,2e-15,rs4731207,GCST010304,32341527,GPR37
+Chronic lymphocytic leukemia,B-cell chronic lymphocytic leukemia,True,9e-09,rs2267708,GCST004146,28165464,GPR37
+Neurofibrillary tangles (SNP x SNP interaction),neurofibrillary tangles measurement,False,1e-08,rs16975259 x rs13239353,GCST010343,32450446,GPR37
+Protein quantitative trait loci (liver),protein measurement,False,2e-09,rs149031046,GCST011427,32778093,GPR37
+Mean corpuscular volume (UKB data field 30040),erythrocyte volume,False,2e-13,rs989177,GCST90468086,39789286,GPR37
+Cutaneous melanoma (MTAG),cutaneous melanoma,True,3e-08,rs4731207,GCST90103971,34813871,GPR37
+Free Cholesterol to Cholesteryl Esters in Small HDL ratio,free cholesterol measurement,False,2e-12,rs118108824,GCST90827928,39091897,GPR37
+Gut microbiome abundance (class Flavonifractor sp. (at 3 months) x Summer Birth (Jun-Aug) interaction,"gut microbiome measurement, environmental exposure measurement",False,4e-08,rs7809737,GCST90568705,40187613,GPR37
+GPR37 protein levels,level of prosaposin receptor GPR37 in blood,False,2e-15,rs117087034,GCST90469397,39789286,GPR37
+GPR37 protein levels,level of prosaposin receptor GPR37 in blood,False,1.0000000000000001e-34,rs182860349,GCST90469397,39789286,GPR37
+GPR37 protein levels,level of prosaposin receptor GPR37 in blood,False,3e-13,rs748476794,GCST90469397,39789286,GPR37
+Hematological traits (multi-trait analysis),hematological measurement,False,1e-08,rs2284214,GCST90838669,38627641,GPR37
+Lung adenocarcinoma,lung adenocarcinoma,True,7e-10,rs4268071,GCST90297562,37236969,GPR37
+Prostate-specific antigen levels,prostate specific antigen amount,False,9e-14,rs4731207,GCST90461907,39930085,GPR37
+Telomere length (principal component 1),"chromosome, telomeric region length",True,3e-28,rs191495185,GCST90435144,39192095,GPR37
+Leukocyte telomere length,"chromosome, telomeric region length",True,1e-08,rs978544,GCST90709782,38837026,GPR37
+Leukocyte telomere length,"chromosome, telomeric region length",True,2e-08,rs191495185,GCST90709782,38837026,GPR37
+Thyroid cancer,thyroid gland carcinoma,True,1e-08,rs4731207,GCST90627763,41644669,GPR37
+Thyroid cancer,thyroid gland carcinoma,True,3e-09,rs4731207,GCST90627764,41644669,GPR37
+Progonadoliberin-2 levels,protein measurement,False,2e-134,rs8184100,GCST90421204,39528825,GNRH2
+Serum levels of protein OXT,blood protein amount,False,2.0000000000000002e-28,rs6115763,GCST90090149,35078996,GNRH2
+Oxytocin-neurophysin 1 levels,oxytocin-neurophysin 1 measurement,False,2e-17,rs6084240,GCST90248810,34648354,GNRH2
+Progonadoliberin-2 levels,progonadoliberin-2 measurement,False,2.0000000000000002e-81,rs3761244,GCST90248984,34648354,GNRH2
+Body mass index,body mass index,False,3e-12,rs676749,GCST90255621,36581621,GNRH2
+OXT protein levels,oxytocin-neurophysin 1 measurement,False,8e-132,rs6115764,GCST90470139,39789286,GNRH2
+Mean platelet volume,platelet volume,False,3e-11,rs10770822,GCST90002395,32888494,SPX
+Direct bilirubin levels,bilirubin measurement,False,2e-16,rs10743417,GCST90019505,33462484,SPX
+Total bilirubin levels,bilirubin measurement,False,3e-27,rs10743417,GCST90019521,33462484,SPX
+Glycochenodeoxycholate glucuronide (1) levels,glycochenodeoxycholate glucuronide (1) measurement,False,5e-15,rs4140763,GCST90102994,35050183,SPX
+GLIPR1 protein levels,glioma pathogenesis-related protein 1 measurement,False,2e-18,rs190251825,GCST90469357,39789286,SPX
+Phospholipids in HDL,phospholipids in HDL measurement ,False,8e-11,rs10431252,GCST90501117,41044249,SPX
+Cholesterol in Medium HDL,cholesterol in medium HDL measurement ,False,1e-10,rs10431252,GCST90501182,41044249,SPX
+Cholesteryl Esters in Medium HDL,cholesteryl esters in medium HDL measurement,False,1e-10,rs10431252,GCST90501184,41044249,SPX
+Neurofibrillary tangles (SNP x SNP interaction),neurofibrillary tangles measurement,False,3e-08,rs1030373 x rs4760760,GCST010343,32450446,SST
+Menarche (age at onset),age at menarche,False,2e-08,rs1452201,GCST007078,30595370,SST
+Free Cholesterol to Cholesteryl Esters in Medium VLDL ratio,free cholesterol measurement,False,9e-15,rs116787285,GCST90827895,39091897,SST
+Height,body height,True,6e-50,rs1839952,GCST90245848,36224396,SST
+Acute pancreatitis,acute pancreatitis,True,8e-09,rs35471107,GCST90623819,38491158,SST
+Disorders of sweat glands (PheCode 705),sweat gland disorder,True,8e-09,rs79326172,GCST90651439,40465716,SST
+Localized adiposity (PheCode 278.3),obesity disorder,True,2e-12,rs371539146,GCST90479953,39024449,SST
+Postmenopausal breast cancer,breast cancer,True,1e-08,rs78374001,GCST90428116,38538606,SST
+Height (baseline),body height,True,7e-10,rs3864101,GCST90565843,40374629,SST
+Height,body height,True,1e-09,rs17728084,GCST90245848,36224396,SST
+Menarche (age at onset),age at menarche,False,2e-11,rs545075,GCST007078,30595370,GPR83
+Bioavailable testosterone levels,testosterone measurement,False,7e-46,rs12796488,GCST90012103,32042192,GPR83
+Obstructive sleep apnea trait (apnea hypopnea index),"obstructive sleep apnea syndrome, sleep apnea measurement",False,2e-08,rs116791765,GCST003674,26977737,GPR83
+Total testosterone levels,testosterone measurement,False,1.9999999999999998e-26,rs12796488,GCST90012113,32042192,GPR83
+Total testosterone levels,testosterone measurement,False,1e-08,rs12796488,GCST90012114,32042192,GPR83
+Bioavailable testosterone levels,testosterone measurement,False,4e-21,rs12796488,GCST90012104,32042192,GPR83
+Total testosterone levels,testosterone measurement,False,9.999999999999999e-27,rs12796488,GCST90239819,36653534,GPR83
+Free testosterone levels,testosterone measurement,False,5e-43,rs12796488,GCST90239825,36653534,GPR83
+Free androgen index,free androgen index,False,3.9999999999999996e-30,rs12796488,GCST90239823,36653534,GPR83
+Total testosterone levels,testosterone measurement,False,3e-15,rs12796488,GCST90027095,34321204,GPR83
+Bioavailable testosterone levels,testosterone measurement,False,1e-19,rs12796488,GCST90027083,34321204,GPR83
+Free testosterone levels,testosterone measurement,False,3e-20,rs12796488,GCST90027087,34321204,GPR83
+IGF 1 (UKB data field 30770),IGF-1 measurement,False,2e-12,rs71477696,GCST90468078,39789286,GPR83
+N-acetylaspartate (naa) levels,N-acetylaspartate (NAA) measurement,False,4e-08,rs549332295,GCST90245315,36357675,GPR83
+Testosterone levels (UKB data field 30850),testosterone measurement,False,1e-11,rs12796488,GCST90468103,39789286,GPR83
+Alanine aminotransferase levels,serum alanine aminotransferase amount,False,3e-11,rs117809089,GCST90019492,33462484,GPR83
+Colorectal cancer,colorectal cancer,True,4e-10,rs146812962,GCST90428118,38538606,GPR83
+Colorectal cancer,colorectal cancer,True,2e-09,rs80081514,GCST90428118,38538606,GPR83
+Testosterone levels,testosterone measurement,False,1e-19,rs12796488,GCST90483487,40229599,GPR83
+Testosterone levels,testosterone measurement,False,4e-19,rs12796488,GCST90483498,40229599,GPR83
+Triglycerides,triglyceride measurement,False,2e-08,rs2255811,GCST002897,25961943,GPR85
+Total PHF-tau (SNP x SNP interaction),PHF-tau measurement,False,7e-12,rs6578856 x rs2253486,GCST010340,32450446,GPR85
+Smoking initiation,smoking initiation,True,1e-10,rs2396597,GCST90243968,36477530,GPR85
+Smoking initiation,smoking initiation,True,1e-11,rs2396597,GCST90243985,36477530,GPR85
+Cholelithiasis (UKB data field 20002_1162),cholelithiasis,True,3e-08,rs7793339,GCST90432140,37965154,GPR85
+Peptic ulcer disease,peptic ulcer disease,True,3e-10,rs34074411,GCST011504,33608531,GAST
+Peptic ulcer disease,peptic ulcer disease,True,7e-14,rs34074411,GCST90270926,38036781,GAST
+Duodenal ulcer,duodenal ulcer,True,2e-12,rs34074411,GCST90270928,38036781,GAST
+Duodenal ulcer,duodenal ulcer,True,1e-15,rs34074411,GCST90270932,38036781,GAST
+Peptic ulcer disease,peptic ulcer disease,True,1e-22,rs34074411,GCST90270930,38036781,GAST
+Peptic ulcer (excl. esophageal) (PheCode 531),peptic ulcer disease,True,2e-11,rs116427074,GCST90480299,39024449,GAST
+Seropositivity for bacteroides fragilis YCH46 peptide (agilent_43878),bacteroides seropositivity,True,9e-09,rs433226,GCST90293390,37164013,CADM4
+Physical function (baseline),health trait,False,4e-08,rs10402946,GCST90565837,40374629,CADM4
+TNFRSF10C protein levels,level of tumor necrosis factor receptor superfamily member 10C in blood,False,2.0000000000000002e-28,rs62114101,GCST90470901,39789286,CADM4
+TNFRSF10C protein levels,level of tumor necrosis factor receptor superfamily member 10C in blood,False,9.999999999999999e-26,rs76003987,GCST90470901,39789286,CADM4
+TNFRSF10C protein levels,level of tumor necrosis factor receptor superfamily member 10C in blood,False,1e-55,rs141624779,GCST90470901,39789286,CADM4
+TNFRSF10C protein levels,level of tumor necrosis factor receptor superfamily member 10C in blood,False,3e-41,rs142181423,GCST90470901,39789286,CADM4
+TNFSF10 protein levels,tumor necrosis factor ligand superfamily member 10 amount,False,4e-12,rs141624779,GCST90470917,39789286,CADM4
+CD177 protein levels,cD177 antigen measurement,False,7e-16,rs141656481,GCST90468603,39789286,CADM4
+PINLYP protein levels,level of phospholipase A2 inhibitor and Ly6/PLAUR domain-containing protein in blood,False,3e-25,rs144007933,GCST90470238,39789286,CADM4
+Blood cell traits latent factor 1 (white cell),hematological measurement,False,3e-08,rs7251275,GCST90559243,40220762,CADM4
+Height (baseline),body height,True,3e-08,rs10402946,GCST90565843,40374629,CADM4
+TPSAB1 protein levels,level of tryptase alpha/beta-1 in blood,False,3e-12,rs144673701,GCST90470951,39789286,CTSG
+GZMB protein levels,granzyme b measurement,False,2e-15,rs570484308,GCST90469424,39789286,CTSG
+Stem Cell Growth Factor-beta levels,C-type lectin domain family 11 member A level,False,4e-10,rs12878578,GCST90428433,39794498,CTSG
+Atopic dermatitis,atopic eczema,True,5e-24,rs7147439,GCST90244787,37794016,GPR132

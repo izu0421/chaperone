@@ -125,6 +125,38 @@ def fold_dir(root: Path, job: str):
     return None
 
 
+def gwas_note():
+    """Per-gene disease association from the GWAS Catalog, via cellsleuth.
+
+    Putative and nothing stronger. Most of what the catalog holds for these
+    genes is a molecular quantity rather than a disease -- GHRL's strongest
+    association is with ghrelin measurement, a cis-pQTL for its own product --
+    so only traits surviving that filter are counted, and each count is placed
+    against the 32,410 genes the catalog maps, whose median is 9.
+    """
+    f = RES / "gwas_gate_passing.csv"
+    if not f.exists():
+        return {}, {}
+    d = pd.read_csv(f).set_index("gene")
+    shared = {}
+    sf = RES / "gwas_pair_sharing_null.json"
+    if sf.exists():
+        shared = json.loads(sf.read_text()).get("shared", {})
+    out = {}
+    for g, r in d.iterrows():
+        if r.n_disease_assoc > 0:
+            out[g] = (f"{int(r.n_disease_assoc)} genome-wide disease associations over "
+                      f"{int(r.n_disease_traits)} traits, best P {r.best_disease_p:.0e} "
+                      f"({int(r.n_assoc)} in all; {r.background_percentile:.0%} of mapped "
+                      f"genes have fewer) \u2014 {r.disease_traits}")
+        elif r.n_assoc:
+            out[g] = (f"no genome-wide disease association. Its {int(r.n_assoc)} "
+                      f"association(s) are molecular quantities, not illness")
+        else:
+            out[g] = "no genome-wide association with any trait"
+    return out, shared
+
+
 def entries():
     """(root, job, role, why, label, is_ppi, caveat) for everything published."""
     out = []
@@ -309,6 +341,7 @@ def main() -> int:
     (DEST / "s").mkdir(exist_ok=True)
     topo = json.loads((RES / "orphan_topology.json").read_text())
     rows, gate = entries()
+    GWAS, SHARED = gwas_note()
 
     # A pair can reach this list twice, once from the agent's fold and once from
     # the construct arm. That is useful when the two instruments agree and a
@@ -460,8 +493,19 @@ def main() -> int:
         if used.get(role, 0) >= CAP.get(role, 99):
             continue
         (DEST / "s" / f"{job}.pdb").write_text(pdb)
+        _parts = []
+        for _g in [x.strip() for x in label.split("\u2014")[0].split(" + ")]:
+            if _g in GWAS:
+                _parts.append(f"<b>{_g}</b> {GWAS[_g]}")
+        _sh = SHARED.get(label.split(" \u2014")[0])
+        if _sh:
+            _parts.append(f"<b>Both</b> associated with {'; '.join(_sh)}, but "
+                          f"trait-count-matched random pairs share one just as often "
+                          f"(2.12 expected, 2 observed over 14 pairs, P = 0.71), so this "
+                          f"is not evidence for the pair")
         meta[job] = {
             "file": f"s/{job}.pdb", "role": role, "why": why, "stage": "verdict",
+            "gwas": " &nbsp;&middot;&nbsp; ".join(_parts) if _parts else None,
             "label": label, "receptor": receptor, "caveat": caveat,
             "receptor_chain": rec_chain, "ligand_chain": lig_chain,
             "contacts": sorted(contacts), "n_contacts": len(contacts), "spans": spans,
@@ -542,7 +586,9 @@ def main() -> int:
         "     <span class=\"why\">${m.why}</span>`;",
         "     <span class=\"why\">${m.why}</span>` +\n"
         "    (m.caveat ? `<span class=\"why\" style=\"color:#d8bd93\">Caveat: "
-        "${m.caveat}</span>` : '');")
+        "${m.caveat}</span>` : '') +"
+        "    (m.gwas ? `<span class=\"why\" style=\"color:#8fc3f0\">Putative disease "
+        "link (GWAS Catalog): ${m.gwas}</span>` : '');")
     (DEST / "index.html").write_text(shell)
 
     tot = sum((DEST / "s" / f"{j}.pdb").stat().st_size for j in meta)

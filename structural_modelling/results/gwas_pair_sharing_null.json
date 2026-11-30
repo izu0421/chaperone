@@ -1,0 +1,16 @@
+{
+ "observed_shared": 2,
+ "n_pairs": 14,
+ "n_testable": 8,
+ "shared": {
+  "GPR158 + NMS": [
+   "intelligence"
+  ],
+  "GPR37 + MST1": [
+   "Abnormality of refraction"
+  ]
+ },
+ "null_mean": 2.1155,
+ "null_p": 0.7085,
+ "n_genes_with_disease_assoc": 26672
+}
