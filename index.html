@@ -75,22 +75,20 @@ hypothesis it was given.</p>
 <div class="hit" style="margin:0">
   <h3 style="font-size:13px">Proteins</h3>
   <ul style="font-size:12px">
-  <li><b>22 confirmed</b> &mdash; 16 the agent calls novel with nothing contradicting the
-      fold, 6 held across three seeds against their own precursor and decoy, and reach the receptor&rsquo;s extracellular face</li>
-  <li><b>15 undecided</b> &mdash; novel, and the fold alone is carrying the claim</li>
-  <li><b>38 rejected</b> &mdash; a PTM or glycan the fold cannot know about, a subcomplex,
+  <li><b>14 confirmed</b> &mdash; 8 the agent calls novel with nothing contradicting the
+      fold, 6 held across three seeds against their own precursor and decoy</li>
+  <li><b>2 undecided</b> &mdash; novel, and the fold alone is carrying the claim</li>
+  <li><b>56 rejected</b> &mdash; a PTM or glycan the fold cannot know about, a subcomplex,
       a compartment the pair cannot share, retired because the real released molecule did
       worse than an arbitrary cut of the same size, or <b>vetoed on topology</b></li>
   </ul></div>
 <div class="hit" style="margin:0">
   <h3 style="font-size:13px">Small molecules</h3>
   <ul style="font-size:12px">
-  <li><b>5 confirmed</b> &mdash; clear both calibrated gates, ligand enclosed in the
-      pocket with no cytoplasmic contact</li>
-  <li><b>20 undecided</b> &mdash; the pose is clean, the confidence falls under the cut</li>
-  <li><b>87 rejected</b> &mdash; on geometry, with the failing measurement named; most
-      dock against the cytoplasmic face, where no cognate pair in the calibration set
-      sits and 38% of known non-binders do</li>
+  <li><b>4 confirmed</b> &mdash; clear both calibrated gates and sit in the top of the
+      helix bundle</li>
+  <li><b>16 undecided</b> &mdash; the pose is clean, the confidence falls under the cut</li>
+  <li><b>92 rejected</b> &mdash; on geometry, with the failing measurement named</li>
   </ul></div>
 </div>
 <a class="card" href="reports/protein_pae_2026-11-24_v2/report.html">
@@ -104,23 +102,35 @@ hypothesis it was given.</p>
   whether the pair can happen is a question about tissue, and the atlas is the other half of
   that argument.</span></a>
 
-<p class="note"><b>One veto overrides every confirmation.</b> A pair is rejected whatever
-it scores unless its interface reaches the receptor&rsquo;s extracellular face. Two
-independent readings have to agree: no contact residue annotated Extracellular, and no
-contact in the outer half of the membrane, measured by projecting every contact onto the
-axis from the cytoplasmic centroid to the extracellular one. On this arm they agree on
-every pair, with no borderline case &mdash; the six that survive average 0.71 to 1.05 on
-that axis, the five vetoed average 0.04 to 0.21.</p>
+<p class="note"><b>One veto overrides every confirmation.</b> A pair is rejected unless
+the <i>bulk</i> of its interface reaches the receptor&rsquo;s extracellular face. Every
+contact is projected onto the membrane normal, running 0 at the cytoplasmic centroid to 1
+at the extracellular one, and more than half of them have to land in the outer half. Each
+entry carries its own number.</p>
+
+<p class="note"><b>Measuring beats annotating, and it reads both ways.</b> A residue label
+cannot place a contact inside a helix: a transmembrane residue can sit at the top of the
+bundle, which is the orthosteric pocket, or at the bottom, which is the G-protein cavity.
+MRGPRX2 + gastrin-6 has <i>no</i> annotated extracellular contact and is kept, because all
+nineteen of its contacts sit at 0.71. GPR153 + noradrenaline has no annotated
+<i>cytoplasmic</i> contact and is rejected, because its thirteen sit at 0.42. An earlier
+rule that asked only for one extracellular contact passed eight poses whose interface was
+mostly on the inner face &mdash; GPR31 + TDGF1 at 0.18, GPR82 + OLR1 at 0.21, GPR65 +
+TNFRSF13B at 0.34.</p>
 
 <p class="note"><b>It cost four of the ten construct hits.</b> GPR39 with fibrinopeptides A
 and B, GPR45 with cholecystokinin-8 and GPR65 with CCL23 all beat their own precursor and
-their own length-matched decoy, so the molecule test passed &mdash; but every contact sits
-on the cytoplasmic side. GPR39 + fibrinopeptide A touches residues 62&ndash;72, 133&ndash;144,
-273&ndash;284 and 347&ndash;353, which UniProt labels ICL1, ICL2, ICL3 and the C-terminal
-tail. That is the G-protein cavity. The arm gated on interface PAE alone and never asked
-where the interface was, so nothing it ran could have caught this. A stray cytoplasmic
-contact beside real extracellular ones is not vetoed: MRGPRX2 + gastrin-6 is kept on
-transmembrane contacts alone, because all nineteen sit in the top of the helix bundle.</p>
+their own length-matched decoy, so the molecule test passed &mdash; but none has a single
+contact in the outer half of the membrane. GPR39 + fibrinopeptide A touches residues
+62&ndash;72, 133&ndash;144, 273&ndash;284 and 347&ndash;353, which UniProt labels ICL1, ICL2,
+ICL3 and the C-terminal tail. That is where the G protein binds. The arm gated on interface
+PAE alone and never asked where the interface was.</p>
+
+<p class="note"><b>Where two instruments disagree, the stricter one wins.</b> A pair can be
+judged twice, once by the agent and once by the construct arm. A rejection is a refutation
+and outranks a confirmation, so MAS1L + CALCB is rejected although the agent called it
+novel. A silent database is not a refutation and does not outrank one, so MRGPRX2 +
+somatostatin-14 stays confirmed although six databases have nothing on it.</p>
 
 <h2>What the screen found</h2>
 <p style="margin:0 0 10px">68 candidates across both arms: 62 protein pairs, and the 6
@@ -1104,7 +1114,7 @@ table was drawn from has moved.</p>
 the pipeline, the deterministic gate and its rules, and the tests.</p>
 
 <footer><span style="float:right;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums"
-  title="If this is older than you expect, your browser is serving a cached copy -- hard-reload">build 2026-11-30 11:53  ·  f96f9b7</span>
+  title="If this is older than you expect, your browser is serving a cached copy -- hard-reload">build 2026-11-30 12:20  ·  pending</span>
 Part of the human spatial atlas work:
 <a href="https://www.yizhouyu.com/humanspatialatlas/">the Human Spatial Atlas</a>, its
 <a href="https://www.yizhouyu.com/humanspatialatlas/manuscript.html">figures</a>
