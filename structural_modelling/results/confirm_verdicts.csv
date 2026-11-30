@@ -1,12 +1,12 @@
-receptor,partner,product,seed1,seeds23,all3,precursor_all3,decoy_all3,verdict,why
-MRGPRX2,GAST,Gastrin-6,3.44,3.42,3.42,5.1,10.33,CONFIRMED,
-MRGPRX2,SST,Somatostatin-14,3.38,3.08,3.08,3.93,10.04,CONFIRMED,
-GPR45,CCK,Cholecystokinin-8,2.96,5.44,2.96,4.96,7.07,CONFIRMED,
-GPR65,CCL23,CCL23(27-99),3.16,2.62,2.62,3.6,10.95,CONFIRMED,
-MRGPRF,VEGFC,Vascular endothelial growth factor C,3.53,1.95,1.95,2.31,12.34,CONFIRMED,
-GPR33,CFC1,Cryptic protein,3.72,3.79,3.72,3.62,5.48,lost,precursor now better
-GPR39,FGB,Fibrinopeptide B,2.93,2.93,2.93,5.02,18.16,CONFIRMED,
-GPR39,FGA,Fibrinopeptide A,2.42,2.37,2.37,16.63,22.24,CONFIRMED,
-GPR152,GHRL,Obestatin,3.38,3.78,3.38,3.77,4.26,CONFIRMED,
-GPR152,PF4,"Platelet factor 4, short form",3.39,3.54,3.39,3.77,4.32,CONFIRMED,
-GPR4,CTSG,"Cathepsin G, C-terminal truncated form",3.27,3.24,3.24,3.95,7.17,CONFIRMED,
+receptor,partner,product,seed1,seeds23,all3,precursor_all3,decoy_all3,verdict,why,measurable,n_contacts,ext,tm,cyt,t_min,t_mean,t_max,frac_extracellular_half,topology_veto,reaches_extracellular
+MRGPRX2,GAST,Gastrin-6,3.44,3.42,3.42,5.1,10.33,CONFIRMED,,True,19,0,19,0,0.5908274071798466,0.7073869652707288,0.8303315633802169,1.0,False,True
+MRGPRX2,SST,Somatostatin-14,3.38,3.08,3.08,3.93,10.04,CONFIRMED,,True,23,4,19,0,0.6496659179287554,0.7523109996536974,0.8718533960718916,1.0,False,True
+GPR45,CCK,Cholecystokinin-8,2.96,5.44,2.96,4.96,7.07,VETOED_TOPOLOGY,interface never reaches the extracellular face,True,23,0,2,21,0.01446954508785281,0.20761383820876647,0.3445030817569544,0.0,True,False
+GPR65,CCL23,CCL23(27-99),3.16,2.62,2.62,3.6,10.95,VETOED_TOPOLOGY,interface never reaches the extracellular face,True,18,0,9,9,0.0731692039664777,0.1892171732955942,0.28108674073402073,0.0,True,False
+MRGPRF,VEGFC,Vascular endothelial growth factor C,3.53,1.95,1.95,2.31,12.34,CONFIRMED,,True,40,25,15,0,0.5594406518644234,0.7942623719329327,1.2492958733237511,1.0,False,True
+GPR33,CFC1,Cryptic protein,3.72,3.79,3.72,3.62,5.48,lost,precursor now better,True,19,0,3,16,-0.10332068398822254,0.035314836042391384,0.21340019125300466,0.0,True,False
+GPR39,FGB,Fibrinopeptide B,2.93,2.93,2.93,5.02,18.16,VETOED_TOPOLOGY,interface never reaches the extracellular face,True,22,0,5,17,0.06248357093040833,0.20081145333267764,0.3240957681514434,0.0,True,False
+GPR39,FGA,Fibrinopeptide A,2.42,2.37,2.37,16.63,22.24,VETOED_TOPOLOGY,interface never reaches the extracellular face,True,24,0,2,22,0.04965263808594058,0.1726428621852288,0.3066032693374701,0.0,True,False
+GPR152,GHRL,Obestatin,3.38,3.78,3.38,3.77,4.26,CONFIRMED,,True,32,18,13,1,0.48119783285246687,0.7505130982741492,1.3178930728709706,0.9375,False,True
+GPR152,PF4,"Platelet factor 4, short form",3.39,3.54,3.39,3.77,4.32,CONFIRMED,,True,36,26,10,0,0.524416698987188,0.969143936905669,1.5540549099276542,1.0,False,True
+GPR4,CTSG,"Cathepsin G, C-terminal truncated form",3.27,3.24,3.24,3.95,7.17,CONFIRMED,,True,19,17,2,0,0.7996485497872117,1.0511527338116404,1.1755463480136161,1.0,False,True

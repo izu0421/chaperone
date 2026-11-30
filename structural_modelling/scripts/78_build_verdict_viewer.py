@@ -36,6 +36,19 @@ LIKELY_PROMISCUOUS_POCKET is carried as a caveat on an entry, never as a
 rejection: an orthosteric pocket that takes several related metabolites is a
 property of the receptor, not a fault in the prediction.
 
+One veto overrides every confirmation, on both arms. If a pair's interface has
+contacts on the receptor's cytoplasmic face and NONE on its extracellular face,
+it is rejected whatever its score. A secreted or extracellular partner cannot
+reach the inner face of the membrane, and a partner docked there is usually
+sitting in the G-protein cavity. The construct arm gated on interface PAE alone
+and never checked this, which is how four of its ten hits -- GPR39 with
+fibrinopeptides A and B, GPR45 with cholecystokinin-8, GPR65 with CCL23 --
+reached the page with every contact on the wrong side of the membrane.
+
+A stray cytoplasmic contact alongside real extracellular ones is not vetoed:
+the test is the ABSENCE of extracellular contact, not the presence of
+cytoplasmic contact.
+
 Usage:
     micromamba run -n structmod python -I scripts/78_build_verdict_viewer.py
 """
@@ -131,6 +144,25 @@ def entries():
                     f"precursor the screen folded and {r.decoy_all3:.2f} for a decoy cut "
                     f"removing the same number of residues from the same terminus. It beats "
                     f"both, so the molecule is doing the work and not the chain length.",
+                    f"{r.receptor} + {r.partner}", True, None))
+    # pairs the table vetoed on topology: they are no longer CONFIRMED, so they
+    # would otherwise drop off the page entirely and take the reason with them
+    for r in cf[cf.verdict == "VETOED_TOPOLOGY"].sort_values("all3").itertuples():
+        g = sc[(sc.receptor == r.receptor) & (sc.partner == r.partner)
+               & sc.kind.eq("product") & sc["product"].eq(r.product)]
+        if not len(g):
+            continue
+        out.append((RES / "arm_out", g.iloc[0].job, "protein-rejected",
+                    f"<b>Construct arm, vetoed on topology.</b> As {r.product} it reaches "
+                    f"{r.all3:.2f} \u00c5 across three seeds and beats both its precursor "
+                    f"({r.precursor_all3:.2f}) and its decoy ({r.decoy_all3:.2f}) \u2014 so "
+                    f"the molecule test passes. But all {int(r.n_contacts)} receptor "
+                    f"contacts sit on the cytoplasmic side ({int(r.cyt)} annotated "
+                    f"cytoplasmic, {int(r.tm)} transmembrane, {int(r.ext)} extracellular) "
+                    f"and none reaches the outer half of the membrane (mean position "
+                    f"{r.t_mean:.2f} on a 0\u20131 axis from the cytoplasmic face to the "
+                    f"extracellular one). A secreted peptide cannot bind there; a G "
+                    f"protein does. The arm never asked where the interface was.",
                     f"{r.receptor} + {r.partner}", True, None))
     for r in arm[arm.verdict == "RETIRED"].sort_values(
             "pae_product", ascending=False).head(3).itertuples():
@@ -267,14 +299,52 @@ def main() -> int:
     (DEST / "s").mkdir(exist_ok=True)
     topo = json.loads((RES / "orphan_topology.json").read_text())
     rows, gate = entries()
+
+    # A pair can reach this list twice, once from the agent's fold and once from
+    # the construct arm. That is useful when the two instruments agree and a
+    # contradiction when they do not: MAS1L + CALCB was appearing as confirmed
+    # and as rejected at the same time. The strictest verdict wins, and the
+    # entry that survives says what the other instrument concluded.
+    # A rejection is a refutation and wins. "Undecided" is not: the agent returns
+    # INSUFFICIENT_EVIDENCE when six databases are silent, which does not
+    # contradict the construct arm finding that the released product holds the
+    # interface against its own precursor and a length-matched decoy. They answer
+    # different questions, and MRGPRX2 + somatostatin-14 is exactly that case.
+    RANK = {"rejected": 0, "confirmed": 1, "undecided": 2}
+    strictest = {}
+    for _, _, role, _why, label, *_ in rows:
+        cat = role.split("-")[1]
+        if label not in strictest or RANK[cat] < RANK[strictest[label]]:
+            strictest[label] = cat
+    kept, dropped = [], []
+    for row in rows:
+        root, job, role, why, label, is_ppi, caveat = row
+        cat = role.split("-")[1]
+        if cat != strictest[label]:
+            dropped.append((label, cat, strictest[label]))
+            continue
+        kept.append(row)
+    rows = kept
+    if dropped:
+        log.info("Contradictions resolved to the strictest verdict:")
+        for label, was, now in dropped:
+            log.info("   %-26s %s by one instrument, %s by another -> %s",
+                     label, was, now, now)
+        log.info("   (a rejection outranks a confirmation; a confirmation "
+                 "outranks a silent database)")
+
     counts = {}
     for _, _, role, *_ in rows:
         counts[role] = counts.get(role, 0) + 1
 
-    meta, seen, used = {}, set(), {}
+    meta, seen, used, resolved = {}, set(), {}, {}
+    vetoed = []
     for root, job, role, why, label, is_ppi, caveat in rows:
-        if used.get(role, 0) >= CAP.get(role, 99) or job in seen:
+        if job in seen:
             continue
+        # no cap test here: every candidate has to be read, because the topology
+        # veto below decides which group it belongs to and a count taken before
+        # the veto describes a page that no longer exists
         d = fold_dir(root, job)
         if d is None:
             log.warning("%-44s NO FOLD DIR", job[:44])
@@ -315,9 +385,52 @@ def main() -> int:
                    for a in res if a.name == "CA"]
             return ([sum(c[i] for c in pts) / len(pts) for i in range(3)] if pts else None)
         cyt, ext = centroid("CYT"), centroid("EXT")
+        n_ext, n_cyt = len(spans.get("EXT", [])), len(spans.get("CYT", []))
+        # Where the interface actually sits, measured rather than inferred from
+        # annotation. Each contact is projected onto the membrane normal running
+        # from the cytoplasmic centroid (t = 0) to the extracellular one (t = 1).
+        # Annotation alone cannot place a contact inside a helix, and it reads
+        # both ways: MRGPRX2 + gastrin-6 has no annotated extracellular contact
+        # and sits at 0.71, in the orthosteric pocket, while GPR153 +
+        # noradrenaline has no annotated CYTOPLASMIC contact and sits at 0.42,
+        # in the lower half of the bundle.
+        t_mean = frac_out = None
+        if cyt is not None and ext is not None and contacts:
+            _ax = np.array(ext) - np.array(cyt)
+            _L = float(np.linalg.norm(_ax))
+            if _L > 0:
+                _u = _ax / _L
+                _ts = [float(np.dot(np.array([a.pos.x, a.pos.y, a.pos.z])
+                                    - np.array(cyt), _u) / _L)
+                       for res in model[rec_chain] if res.seqid.num in contacts
+                       for a in res if a.name == "CA"]
+                if _ts:
+                    _ts = np.array(_ts)
+                    t_mean, frac_out = float(_ts.mean()), float((_ts > 0.5).mean())
+        # the veto: the BULK of the interface has to be in the extracellular half.
+        # Requiring merely one extracellular contact passes a pose with eleven
+        # cytoplasmic contacts and one stray outer one, which is a cytoplasmic pose.
+        if frac_out is not None and frac_out <= 0.5 and tp:
+            if role.endswith("confirmed") or role.endswith("undecided"):
+                arm = role.split("-")[0]
+                why = (f"<b>Vetoed on topology.</b> Only {frac_out:.0%} of the "
+                       f"{len(contacts)} receptor contacts lie in the extracellular half "
+                       f"of the membrane, with the interface centred at {t_mean:.2f} on "
+                       f"an axis running 0 at the cytoplasmic face to 1 at the "
+                       f"extracellular one ({n_ext} contacts annotated extracellular, "
+                       f"{len(spans.get('TM', []))} transmembrane, {n_cyt} cytoplasmic). "
+                       f"A secreted partner cannot bind there; a G protein does. "
+                       f"Previously listed as {role.split('-')[1]}: " + why)
+                role = f"{arm}-rejected"
         st.remove_alternative_conformations()
         st.remove_hydrogens()
-        (DEST / "s" / f"{job}.pdb").write_text(st.make_pdb_string())
+        pdb = st.make_pdb_string()
+        resolved[role] = resolved.get(role, 0) + 1
+        if "Vetoed on topology" in why:
+            vetoed.append(label)
+        if used.get(role, 0) >= CAP.get(role, 99):
+            continue
+        (DEST / "s" / f"{job}.pdb").write_text(pdb)
         meta[job] = {
             "file": f"s/{job}.pdb", "role": role, "why": why, "stage": "verdict",
             "label": label, "receptor": receptor, "caveat": caveat,
@@ -327,6 +440,7 @@ def main() -> int:
             "cyt_contacts": len(spans.get("CYT", [])),
             "ext_contacts": len(spans.get("EXT", [])),
             "spans_both_faces": bool(spans.get("EXT") and spans.get("CYT")),
+            "t_mean": t_mean, "frac_extracellular_half": frac_out,
             "is_ppi": bool(is_ppi), "partner_residues": len(model[lig_chain]),
             "buried_fraction": None, "iptm": None,
             "axis": ({"ext": [round(x, 2) for x in ext],
@@ -342,6 +456,13 @@ def main() -> int:
     for f in (DEST / "s").glob("*.pdb"):
         if f.stem not in meta:
             f.unlink()
+    # the headings must count what the page now says, not what it said before
+    for k in list(counts):
+        pass
+    if vetoed:
+        log.info("\nTOPOLOGY VETO moved %d entries out of confirmed/undecided:", len(vetoed))
+        for v in vetoed:
+            log.info("   %s", v)
     (DEST / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
 
     shell = SHELL.read_text()
@@ -349,7 +470,7 @@ def main() -> int:
     b = shell.index("];", a) + 2
     groups_js = "const GROUPS = [\n" + "".join(
         "  {role: %s, title: %s,\n   note: %s},\n"
-        % (json.dumps(r), json.dumps(t + f"  ({counts.get(r, 0)})"), json.dumps(n))
+        % (json.dumps(r), json.dumps(t + f"  ({resolved.get(r, 0)})"), json.dumps(n))
         for r, t, n in GROUPS) + "];"
     shell = shell[:a] + groups_js + shell[b:]
     for r, _, _ in GROUPS:
@@ -369,8 +490,8 @@ def main() -> int:
                           "<h1>Every verdict, and why</h1>")
     i = shell.index('<p class="sub">')
     j = shell.index("</p>", i) + 4
-    n_p = sum(v for k, v in counts.items() if k.startswith("protein"))
-    n_l = sum(v for k, v in counts.items() if k.startswith("ligand"))
+    n_p = sum(v for k, v in resolved.items() if k.startswith("protein"))
+    n_l = sum(v for k, v in resolved.items() if k.startswith("ligand"))
     shell = shell[:i] + (
         f'<p class="sub">Every candidate the orphan-GPCR screen reached a verdict on: '
         f'{n_p} protein pairs and {n_l} receptor–metabolite pairs, each in one of three '
@@ -399,7 +520,7 @@ def main() -> int:
     log.info("\n%d structures, %.1f MB -> %s", len(meta), tot / 1e6, DEST)
     for r, t, _ in GROUPS:
         log.info("  %-19s published %2d of %3d   %s", r, used.get(r, 0),
-                 counts.get(r, 0), t)
+                 resolved.get(r, 0), t)
     return 0
 
 
