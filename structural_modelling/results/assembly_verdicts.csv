@@ -1,0 +1,106 @@
+receptor,partner,oligomer_class,v2_pae,pae_with_subunit,shift,overlap_frac,overlap_enrich,control_paired,verdict
+GPR45,GABRG2,hetero-oligomer (>=4),1.77,7.04,5.27,0.0,0.0,True,suspect -- PAE +5.3 A but the footprint does not overlap
+GPR45,GABRG2,hetero-oligomer (>=4),1.77,6.87,5.1,0.18518518518518517,0.8093278463648834,True,suspect -- PAE +5.1 A but the footprint does not overlap
+GPR45,GABRG2,hetero-oligomer (>=4),1.77,6.95,5.18,0.26666666666666666,2.330864197530864,True,FAIL -- 27% of the footprint is the assembly face (2.3x)
+GPR45,GABRG2,hetero-oligomer (>=4),1.77,8.82,7.050000000000001,0.125,0.6704545454545455,True,suspect -- PAE +7.1 A but the footprint does not overlap
+GPR45,GABRG2,hetero-oligomer (>=4),1.77,7.42,5.65,0.16666666666666666,1.4047619047619049,True,suspect -- PAE +5.7 A but the footprint does not overlap
+GPR141,IL21R,heterodimer,1.85,4.33,2.48,0.0,0.0,True,suspect -- PAE +2.5 A but the footprint does not overlap
+GPR141,IL21R,heterodimer,1.85,4.6,2.7499999999999996,0.0,0.0,True,suspect -- PAE +2.7 A but the footprint does not overlap
+GPR141,IL21R,heterodimer,1.85,4.29,2.44,0.0,0.0,True,suspect -- PAE +2.4 A but the footprint does not overlap
+GPR141,IL21R,heterodimer,1.85,6.55,4.699999999999999,0.058823529411764705,0.9638009049773755,True,suspect -- PAE +4.7 A but the footprint does not overlap
+GPR141,IL21R,heterodimer,1.85,4.39,2.5399999999999996,0.0,0.0,True,suspect -- PAE +2.5 A but the footprint does not overlap
+MRGPRX1,CD226,unclear,2.08,16.65,14.569999999999999,0.3684210526315789,3.477894736842105,True,FAIL -- 37% of the footprint is the assembly face (3.5x)
+MRGPRX1,CD226,unclear,2.08,15.94,13.86,0.0,0.0,True,suspect -- PAE +13.9 A but the footprint does not overlap
+MRGPRX1,CD226,unclear,2.08,17.4,15.319999999999999,0.27586206896551724,2.6041379310344825,True,FAIL -- 28% of the footprint is the assembly face (2.6x)
+MRGPRX1,CD226,unclear,2.08,16.12,14.040000000000001,0.1935483870967742,1.903225806451613,True,FAIL -- 19% of the footprint is the assembly face (1.9x)
+MRGPRX1,CD226,unclear,2.08,15.09,13.01,0.30434782608695654,2.762541806020067,True,FAIL -- 30% of the footprint is the assembly face (2.8x)
+MRGPRX2,GNRH2,unknown,2.17,2.02,-0.1499999999999999,,,True,UNTESTED -- no footprint measured
+MRGPRX2,GNRH2,unknown,2.17,2.0,-0.16999999999999993,,,True,UNTESTED -- no footprint measured
+MRGPRX2,GNRH2,unknown,2.17,2.06,-0.10999999999999988,0.0,0.0,True,NOT REFUTED -- the footprint is elsewhere
+MRGPRX2,GNRH2,unknown,2.17,2.0,-0.16999999999999993,,,True,UNTESTED -- no footprint measured
+MRGPRX2,GNRH2,unknown,2.17,10.04,7.869999999999999,0.4,3.2333333333333334,True,FAIL -- 40% of the footprint is the assembly face (3.2x)
+GPR12,GABRB2,hetero-oligomer (>=4),2.24,3.23,0.9899999999999998,0.03125,0.19285714285714287,True,NOT REFUTED -- the footprint is elsewhere
+GPR12,GABRB2,hetero-oligomer (>=4),2.24,3.25,1.0099999999999998,0.0,0.0,True,NOT REFUTED -- the footprint is elsewhere
+GPR12,GABRB2,hetero-oligomer (>=4),2.24,3.19,0.9499999999999997,0.029411764705882353,0.1925133689839572,True,NOT REFUTED -- the footprint is elsewhere
+GPR12,GABRB2,hetero-oligomer (>=4),2.24,3.2,0.96,0.03125,0.19852941176470587,True,NOT REFUTED -- the footprint is elsewhere
+GPR12,GABRB2,hetero-oligomer (>=4),2.24,3.09,0.8499999999999996,0.0,0.0,True,NOT REFUTED -- the footprint is elsewhere
+GPR139,ASIP,unknown,2.5,9.12,6.619999999999999,0.631578947368421,3.0205949656750573,False,INCONCLUSIVE -- control did not pair
+GPR139,ASIP,unknown,2.5,9.81,7.3100000000000005,0.45,3.8076923076923075,False,INCONCLUSIVE -- control did not pair
+GPR139,ASIP,unknown,2.5,14.86,12.36,0.5333333333333333,4.888888888888888,False,INCONCLUSIVE -- control did not pair
+GPR139,ASIP,unknown,2.5,7.38,4.88,0.35,3.85,False,INCONCLUSIVE -- control did not pair
+GPR139,ASIP,unknown,2.5,10.69,8.19,0.7222222222222222,3.783068783068783,False,INCONCLUSIVE -- control did not pair
+GPR6,GABRB2,hetero-oligomer (>=4),2.57,19.07,16.5,0.0,0.0,True,suspect -- PAE +16.5 A but the footprint does not overlap
+GPR6,GABRB2,hetero-oligomer (>=4),2.57,21.13,18.56,0.2857142857142857,1.990783410138249,True,FAIL -- 29% of the footprint is the assembly face (2.0x)
+GPR6,GABRB2,hetero-oligomer (>=4),2.57,19.88,17.31,0.0,0.0,True,suspect -- PAE +17.3 A but the footprint does not overlap
+GPR6,GABRB2,hetero-oligomer (>=4),2.57,16.8,14.23,0.058823529411764705,0.4098671726755218,True,suspect -- PAE +14.2 A but the footprint does not overlap
+GPR6,GABRB2,hetero-oligomer (>=4),2.57,20.75,18.18,0.0,0.0,True,suspect -- PAE +18.2 A but the footprint does not overlap
+MRGPRX2,SPX,unknown,2.59,3.34,0.75,0.05714285714285714,2.571428571428571,True,NOT REFUTED -- the footprint is elsewhere
+MRGPRX2,SPX,unknown,2.59,3.2,0.6100000000000003,,,True,UNTESTED -- no footprint measured
+MRGPRX2,SPX,unknown,2.59,3.34,0.75,,,True,UNTESTED -- no footprint measured
+MRGPRX2,SPX,unknown,2.59,3.31,0.7200000000000002,,,True,UNTESTED -- no footprint measured
+MRGPRX2,SPX,unknown,2.59,3.37,0.7800000000000002,0.06896551724137931,0.8866995073891626,True,NOT REFUTED -- the footprint is elsewhere
+MRGPRF,SFRP2,unknown,2.96,5.19,2.2300000000000004,,,True,UNTESTED -- no footprint measured
+MRGPRF,SFRP2,unknown,2.96,5.28,2.3200000000000003,,,True,UNTESTED -- no footprint measured
+MRGPRF,SFRP2,unknown,2.96,5.14,2.1799999999999997,,,True,UNTESTED -- no footprint measured
+MRGPRF,SFRP2,unknown,2.96,5.28,2.3200000000000003,,,True,UNTESTED -- no footprint measured
+MRGPRF,SFRP2,unknown,2.96,5.31,2.3499999999999996,,,True,UNTESTED -- no footprint measured
+GPR152,CXCL6,unknown,2.98,2.4,-0.5800000000000001,0.10526315789473684,0.33771929824561403,True,NOT REFUTED -- the footprint is elsewhere
+GPR152,CXCL6,unknown,2.98,2.56,-0.41999999999999993,0.25,0.77,True,NOT REFUTED -- the footprint is elsewhere
+GPR152,CXCL6,unknown,2.98,2.35,-0.6299999999999999,0.0,0.0,True,NOT REFUTED -- the footprint is elsewhere
+GPR152,CXCL6,unknown,2.98,2.5,-0.48,0.1,0.308,True,NOT REFUTED -- the footprint is elsewhere
+GPR152,CXCL6,unknown,2.98,2.26,-0.7200000000000002,0.13636363636363635,0.4375,True,NOT REFUTED -- the footprint is elsewhere
+GPR152,IFNL3,unknown,3.06,5.87,2.81,0.07407407407407407,0.5892255892255892,True,suspect -- PAE +2.8 A but the footprint does not overlap
+GPR152,IFNL3,unknown,3.06,6.59,3.53,0.034482758620689655,0.274294670846395,True,suspect -- PAE +3.5 A but the footprint does not overlap
+GPR152,IFNL3,unknown,3.06,6.8,3.7399999999999998,0.2608695652173913,1.9021739130434783,True,FAIL -- 26% of the footprint is the assembly face (1.9x)
+GPR152,IFNL3,unknown,3.06,9.24,6.18,0.05555555555555555,0.5116959064327485,True,suspect -- PAE +6.2 A but the footprint does not overlap
+GPR152,IFNL3,unknown,3.06,6.83,3.77,0.1,0.8333333333333334,True,suspect -- PAE +3.8 A but the footprint does not overlap
+GPR25,KLRG1,homodimer,3.09,7.58,4.49,0.22727272727272727,1.4049586776859504,True,suspect -- PAE +4.5 A but the footprint does not overlap
+GPR25,KLRG1,homodimer,3.09,8.01,4.92,0.44,2.992,True,FAIL -- 44% of the footprint is the assembly face (3.0x)
+GPR25,KLRG1,homodimer,3.09,8.34,5.25,0.2682926829268293,2.4325203252032517,True,FAIL -- 27% of the footprint is the assembly face (2.4x)
+GPR25,KLRG1,homodimer,3.09,7.97,4.88,0.2727272727272727,2.472727272727273,True,FAIL -- 27% of the footprint is the assembly face (2.5x)
+GPR25,KLRG1,homodimer,3.09,8.0,4.91,0.30434782608695654,2.2995169082125604,True,FAIL -- 30% of the footprint is the assembly face (2.3x)
+GPR25,CD226,unclear,3.11,13.82,10.71,0.4375,4.13,True,FAIL -- 44% of the footprint is the assembly face (4.1x)
+GPR25,CD226,unclear,3.11,14.06,10.950000000000001,0.3157894736842105,2.8663967611336028,True,FAIL -- 32% of the footprint is the assembly face (2.9x)
+GPR25,CD226,unclear,3.11,17.11,14.0,0.4117647058823529,4.049019607843137,True,FAIL -- 41% of the footprint is the assembly face (4.0x)
+GPR25,CD226,unclear,3.11,14.25,11.14,0.45,4.6173913043478265,True,FAIL -- 45% of the footprint is the assembly face (4.6x)
+GPR25,CD226,unclear,3.11,16.49,13.379999999999999,0.19230769230769232,2.062937062937063,True,FAIL -- 19% of the footprint is the assembly face (2.1x)
+GPR15,CLEC2D,homodimer,3.16,7.63,4.47,0.0,0.0,True,suspect -- PAE +4.5 A but the footprint does not overlap
+GPR15,CLEC2D,homodimer,3.16,8.45,5.289999999999999,0.0,0.0,True,suspect -- PAE +5.3 A but the footprint does not overlap
+GPR15,CLEC2D,homodimer,3.16,9.03,5.869999999999999,0.06666666666666667,0.3666666666666667,True,suspect -- PAE +5.9 A but the footprint does not overlap
+GPR15,CLEC2D,homodimer,3.16,8.43,5.27,0.0,0.0,True,suspect -- PAE +5.3 A but the footprint does not overlap
+GPR15,CLEC2D,homodimer,3.16,8.66,5.5,0.0,0.0,True,suspect -- PAE +5.5 A but the footprint does not overlap
+GPR142,ADCYAP1,unknown,3.57,17.71,14.14,0.2692307692307692,1.2788461538461537,True,suspect -- PAE +14.1 A but the footprint does not overlap
+GPR142,ADCYAP1,unknown,3.57,14.73,11.16,0.38636363636363635,1.4323725055432373,True,suspect -- PAE +11.2 A but the footprint does not overlap
+GPR142,ADCYAP1,unknown,3.57,15.32,11.75,0.5217391304347826,1.4161490683229816,True,suspect -- PAE +11.8 A but the footprint does not overlap
+GPR142,ADCYAP1,unknown,3.57,15.42,11.85,0.5263157894736842,2.7586206896551726,True,FAIL -- 53% of the footprint is the assembly face (2.8x)
+GPR142,ADCYAP1,unknown,3.57,15.29,11.719999999999999,0.16666666666666666,1.9487179487179487,True,FAIL -- 17% of the footprint is the assembly face (1.9x)
+GPR65,HCST,homodimer,3.61,10.63,7.020000000000001,0.23076923076923078,2.146153846153846,True,FAIL -- 23% of the footprint is the assembly face (2.1x)
+MRGPRX1,LHB,heterodimer,3.61,8.81,5.200000000000001,0.08695652173913043,0.657608695652174,True,suspect -- PAE +5.2 A but the footprint does not overlap
+GPR65,HCST,homodimer,3.61,10.44,6.83,0.3333333333333333,2.5833333333333335,True,FAIL -- 33% of the footprint is the assembly face (2.6x)
+GPR65,HCST,homodimer,3.61,11.43,7.82,0.11764705882352941,1.823529411764706,True,suspect -- PAE +7.8 A but the footprint does not overlap
+MRGPRX1,LHB,heterodimer,3.61,8.15,4.540000000000001,0.35294117647058826,1.423529411764706,True,suspect -- PAE +4.5 A but the footprint does not overlap
+MRGPRX1,LHB,heterodimer,3.61,8.02,4.41,0.4090909090909091,2.911764705882353,True,FAIL -- 41% of the footprint is the assembly face (2.9x)
+MRGPRX1,LHB,heterodimer,3.61,7.08,3.47,0.05,0.3025,True,suspect -- PAE +3.5 A but the footprint does not overlap
+GPR65,HCST,homodimer,3.61,11.51,7.9,0.2608695652173913,2.426086956521739,True,FAIL -- 26% of the footprint is the assembly face (2.4x)
+GPR65,HCST,homodimer,3.61,10.72,7.110000000000001,0.15,2.325,True,FAIL -- 15% of the footprint is the assembly face (2.3x)
+MRGPRX1,LHB,heterodimer,3.61,8.03,4.42,0.09523809523809523,0.44322344322344326,True,suspect -- PAE +4.4 A but the footprint does not overlap
+GPR15,IL21R,heterodimer,3.63,9.8,6.170000000000001,0.037037037037037035,0.5634920634920635,True,suspect -- PAE +6.2 A but the footprint does not overlap
+GPR15,IL21R,heterodimer,3.63,10.41,6.78,,,True,UNTESTED -- no footprint measured
+GPR15,IL21R,heterodimer,3.63,9.59,5.96,0.043478260869565216,0.42094861660079047,True,suspect -- PAE +6.0 A but the footprint does not overlap
+GPR15,IL21R,heterodimer,3.63,9.37,5.739999999999999,0.04,0.38727272727272727,True,suspect -- PAE +5.7 A but the footprint does not overlap
+GPR15,IL21R,heterodimer,3.63,9.91,6.28,0.0,0.0,True,suspect -- PAE +6.3 A but the footprint does not overlap
+GPR75,DAG1,heterodimer,3.68,11.39,7.710000000000001,0.7333333333333333,2.2400455062571103,True,FAIL -- 73% of the footprint is the assembly face (2.2x)
+GPR75,DAG1,heterodimer,3.68,10.53,6.85,0.4318181818181818,7.887291280148423,True,FAIL -- 43% of the footprint is the assembly face (7.9x)
+GPR75,DAG1,heterodimer,3.68,12.58,8.9,0.5384615384615384,1.839401056958309,True,FAIL -- 54% of the footprint is the assembly face (1.8x)
+GPR75,DAG1,heterodimer,3.68,9.07,5.390000000000001,0.7333333333333333,2.2024608501118568,True,FAIL -- 73% of the footprint is the assembly face (2.2x)
+GPR75,DAG1,heterodimer,3.68,11.7,8.02,0.7954545454545454,1.3357069759508784,True,suspect -- PAE +8.0 A but the footprint does not overlap
+GPR65,LAIR1,unclear,3.72,5.54,1.8199999999999998,0.3333333333333333,3.0,True,FAIL -- 33% of the footprint is the assembly face (3.0x)
+GPR132,CD70,homotrimer,3.72,5.13,1.4099999999999997,0.043478260869565216,0.232383808095952,True,NOT REFUTED -- the footprint is elsewhere
+GPR132,CD70,homotrimer,3.72,4.83,1.1099999999999999,0.04,0.22962962962962966,True,NOT REFUTED -- the footprint is elsewhere
+GPR65,LAIR1,unclear,3.72,5.74,2.02,,,True,UNTESTED -- no footprint measured
+GPR65,LAIR1,unclear,3.72,6.57,2.85,0.25,2.1176470588235294,True,FAIL -- 25% of the footprint is the assembly face (2.1x)
+GPR65,LAIR1,unclear,3.72,6.21,2.4899999999999998,0.1,1.44,True,suspect -- PAE +2.5 A but the footprint does not overlap
+GPR132,CD70,homotrimer,3.72,5.19,1.4700000000000002,0.038461538461538464,0.22079772079772078,True,NOT REFUTED -- the footprint is elsewhere
+GPR132,CD70,homotrimer,3.72,4.41,0.69,0.04,0.23846153846153847,True,NOT REFUTED -- the footprint is elsewhere
+GPR132,CD70,homotrimer,3.72,4.5,0.7799999999999998,0.043478260869565216,0.26956521739130435,True,NOT REFUTED -- the footprint is elsewhere
+GPR65,LAIR1,unclear,3.72,5.39,1.6699999999999995,0.7333333333333333,2.7789473684210524,True,FAIL -- 73% of the footprint is the assembly face (2.8x)

@@ -1,0 +1,4 @@
+metric,n_binders,median_rank,chance_median,top1,top3
+iptm,33,2.0,8.5,13,22
+iface_plddt,33,2.0,8.5,12,21
+bsa,33,3.0,8.5,7,18

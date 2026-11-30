@@ -1,0 +1,19 @@
+{
+  "written_utc": "2026-11-24T13:41:05Z",
+  "code_fingerprint": "9f9fac486682",
+  "manifest_folds": 275,
+  "scored": 275,
+  "ready_on_disk": 275,
+  "writing_now": 0,
+  "queued_not_started": 0,
+  "stalled_no_runner": 0,
+  "stage_live": null,
+  "never_started": 0,
+  "unexpected_on_disk": 0,
+  "complete": true,
+  "allow_shrink": false,
+  "receptors_with_full_panel": 16,
+  "receptors_total": 16,
+  "reused_rows": 274,
+  "newly_scored": 1
+}

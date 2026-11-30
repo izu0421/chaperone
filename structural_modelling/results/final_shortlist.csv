@@ -1,0 +1,39 @@
+job,receptor,partner,construct,pae,n_iface,frac_extra,frac_cyto,verdict,oligomer_class,obligate,ovl,enr,ovl_lo,ovl_hi,n_fail,n_samp,ctl,final
+V2_GPR45__GABRG2,GPR45,GABRG2,ectodomain,1.77,19,0.9473684210526315,0.0,reachable,hetero-oligomer (>=4),True,0.16666666666666666,0.8093278463648834,0.0,0.26666666666666666,1.0,5.0,True,SHORTLIST but UNSTABLE -- assembly face in 1/5 samples (0-27%)
+V2_GPR141__IL21R,GPR141,IL21R,ectodomain,1.85,29,0.0,0.7586206896551724,REJECT -- no extracellular contact at all,heterodimer,True,0.0,0.0,0.0,0.058823529411764705,0.0,5.0,True,OUT  unreachable receptor face
+V2_MRGPRX1__CD226,MRGPRX1,CD226,ectodomain,2.08,38,0.4473684210526316,0.0,reachable,unclear,False,0.27586206896551724,2.6041379310344825,0.0,0.3684210526315789,4.0,5.0,True,"OUT  assembly face (28%, 2.6x, 4/5 samples)"
+V2_MRGPRX2__GNRH2,MRGPRX2,GNRH2,mature,2.17,41,0.4146341463414634,0.0,reachable,unknown,False,0.2,1.6166666666666667,0.0,0.4,1.0,5.0,True,SHORTLIST but UNSTABLE -- assembly face in 1/5 samples (0-40%)
+V2_GPR12__GABRB2,GPR12,GABRB2,ectodomain,2.24,44,0.0,0.75,REJECT -- no extracellular contact at all,hetero-oligomer (>=4),True,0.029411764705882353,0.1925133689839572,0.0,0.03125,0.0,5.0,True,OUT  unreachable receptor face
+V2_GPR82__RNASET2,GPR82,RNASET2,mature,2.39,16,0.1875,0.8125,REJECT -- mostly cytoplasmic,,,,,,,,,,OUT  unreachable receptor face
+V2_GPR139__ASIP,GPR139,ASIP,mature,2.5,33,0.5454545454545454,0.0,reachable,unknown,False,0.5333333333333333,3.8076923076923075,0.35,0.7222222222222222,5.0,5.0,False,SHORTLIST -- assembly test VACUOUS (control did not pair)
+V2_GPR6__GABRB2,GPR6,GABRB2,ectodomain,2.57,41,0.0,0.7317073170731707,REJECT -- no extracellular contact at all,hetero-oligomer (>=4),True,0.0,0.0,0.0,0.2857142857142857,1.0,5.0,True,OUT  unreachable receptor face
+V2_MRGPRX2__SPX,MRGPRX2,SPX,mature,2.59,33,0.36363636363636365,0.0,reachable,unknown,False,0.06305418719211822,1.729064039408867,0.05714285714285714,0.06896551724137931,0.0,5.0,True,"SHORTLIST (reachable, footprint not the assembly face)"
+V2_GPRC5C__IGF2,GPRC5C,IGF2,mature,2.67,14,0.0,1.0,REJECT -- no extracellular contact at all,,,,,,,,,,OUT  unreachable receptor face
+V2_MRGPRX1__GHRL,MRGPRX1,GHRL,mature,2.69,26,0.0,0.38461538461538464,REJECT -- no extracellular contact at all,unknown,False,,,,,,,,OUT  unreachable receptor face
+V2_GPR151__CSF2,GPR151,CSF2,mature,2.7,14,0.0,1.0,REJECT -- no extracellular contact at all,monomer,False,,,,,,,,OUT  unreachable receptor face
+V2_MRGPRF__SFRP2,MRGPRF,SFRP2,mature,2.96,52,0.6923076923076923,0.0,reachable,unknown,False,,,,,0.0,5.0,True,SHORTLIST -- assembly test NOT RUN
+V2_GPR152__CXCL6,GPR152,CXCL6,mature,2.98,39,0.5641025641025641,0.05128205128205128,reachable,unknown,False,0.10526315789473684,0.33771929824561403,0.0,0.25,0.0,5.0,True,"SHORTLIST (reachable, footprint not the assembly face)"
+V2_GPR22__PTN,GPR22,PTN,mature,3.01,16,0.0,0.9375,REJECT -- no extracellular contact at all,constitutive complex,True,,,,,,,,OUT  unreachable receptor face
+V2_GPR82__OLR1,GPR82,OLR1,ectodomain,3.01,10,0.0,1.0,REJECT -- no extracellular contact at all,,,,,,,,,,OUT  unreachable receptor face
+V2_GPR152__IFNL3,GPR152,IFNL3,mature,3.06,47,0.5531914893617021,0.0425531914893617,reachable,unknown,False,0.07407407407407407,0.5892255892255892,0.034482758620689655,0.2608695652173913,1.0,5.0,True,SHORTLIST but UNSTABLE -- assembly face in 1/5 samples (3-26%)
+V2_GPR25__KLRG1,GPR25,KLRG1,ectodomain,3.09,42,0.9285714285714286,0.0,reachable,ambiguous: monomer and homodimer,True,0.2727272727272727,2.4325203252032517,0.22727272727272727,0.44,4.0,5.0,True,"OUT  assembly face (27%, 2.4x, 4/5 samples)"
+V2_GPR25__CD226,GPR25,CD226,ectodomain,3.11,36,1.0,0.0,reachable,unclear,False,0.4117647058823529,4.049019607843137,0.19230769230769232,0.45,5.0,5.0,True,"OUT  assembly face (41%, 4.0x, 5/5 samples)"
+V2_GPR15__CLEC2D,GPR15,CLEC2D,ectodomain,3.16,17,1.0,0.0,reachable,homodimer,True,0.0,0.0,0.0,0.06666666666666667,0.0,5.0,True,"SHORTLIST (reachable, footprint not the assembly face)"
+V2_GPR148__CFC1,GPR148,CFC1,mature,3.17,27,0.0,0.7407407407407407,REJECT -- no extracellular contact at all,unknown,False,,,,,,,,OUT  unreachable receptor face
+V2_GPRC5A__NTF4,GPRC5A,NTF4,mature,3.26,26,0.0,1.0,REJECT -- no extracellular contact at all,unknown,False,,,,,,,,OUT  unreachable receptor face
+V2_GPR22__GLRB,GPR22,GLRB,ectodomain,3.28,28,0.0,0.9285714285714286,REJECT -- no extracellular contact at all,,,,,,,,,,OUT  unreachable receptor face
+V2_GPR142__ADCYAP1,GPR142,ADCYAP1,mature,3.57,58,0.6724137931034483,0.0,reachable,unknown,False,0.38636363636363635,1.4323725055432373,0.16666666666666666,0.5263157894736842,2.0,5.0,True,SHORTLIST but UNSTABLE -- assembly face in 2/5 samples (17-53%)
+V2_GPR22__EFNA5,GPR22,EFNA5,mature,3.6,27,0.0,0.8518518518518519,REJECT -- no extracellular contact at all,unclear,False,,,,,,,,OUT  unreachable receptor face
+V2_GPR65__HCST,GPR65,HCST,asis_short_ecd,3.61,42,0.047619047619047616,0.30952380952380953,flag -- substantially cytoplasmic,homodimer,True,0.23076923076923078,2.325,0.11764705882352941,0.3333333333333333,4.0,5.0,True,OUT  unreachable receptor face
+V2_MRGPRX1__LHB,MRGPRX1,LHB,mature,3.61,43,0.46511627906976744,0.0,reachable,heterodimer,True,0.09523809523809523,0.657608695652174,0.05,0.4090909090909091,1.0,5.0,True,SHORTLIST but UNSTABLE -- assembly face in 1/5 samples (5-41%)
+V2_GPR32__GHRL,GPR32,GHRL,mature,3.63,25,0.0,0.92,REJECT -- no extracellular contact at all,unknown,False,,,,,,,,OUT  unreachable receptor face
+V2_GPR15__IL21R,GPR15,IL21R,ectodomain,3.63,31,0.0,0.7741935483870968,REJECT -- no extracellular contact at all,heterodimer,True,0.03851851851851852,0.40411067193675887,0.0,0.043478260869565216,0.0,5.0,True,OUT  unreachable receptor face
+V2_GPR65__CD52,GPR65,CD52,mature,3.67,20,0.0,0.05,REJECT -- no extracellular contact at all,unknown,False,,,,,,,,OUT  unreachable receptor face
+V2_GPR171__IL2,GPR171,IL2,mature,3.68,23,0.0,0.8695652173913043,REJECT -- no extracellular contact at all,unknown,False,,,,,,,,OUT  unreachable receptor face
+V2_GPR75__DAG1,GPR75,DAG1,asis_short_ecd,3.68,95,0.3368421052631579,0.45263157894736844,flag -- substantially cytoplasmic,ambiguous: monomer and heterodimer,True,0.7333333333333333,2.2024608501118568,0.4318181818181818,0.7954545454545454,4.0,5.0,True,OUT  unreachable receptor face
+V2_GPR65__CCL23,GPR65,CCL23,mature,3.7,19,0.0,0.47368421052631576,REJECT -- no extracellular contact at all,unknown,False,,,,,,,,OUT  unreachable receptor face
+V2_GPR65__LAIR1,GPR65,LAIR1,ectodomain,3.72,42,0.2857142857142857,0.16666666666666666,reachable,unclear,False,0.29166666666666663,2.4482972136222907,0.1,0.7333333333333333,3.0,5.0,True,"OUT  assembly face (29%, 2.4x, 3/5 samples)"
+V2_GPR132__CD70,GPR132,CD70,ectodomain,3.72,36,0.0,0.9444444444444444,REJECT -- no extracellular contact at all,homotrimer,True,0.04,0.232383808095952,0.038461538461538464,0.043478260869565216,0.0,5.0,True,OUT  unreachable receptor face
+V2_MRGPRX4__GHRL,MRGPRX4,GHRL,mature,3.73,29,0.0,0.6551724137931034,REJECT -- no extracellular contact at all,unknown,False,,,,,,,,OUT  unreachable receptor face
+V2_GPR160__ADGRG1,GPR160,ADGRG1,ectodomain,3.73,8,1.0,0.0,reachable,,,,,,,,,,SHORTLIST -- assembly test NOT RUN
+V2_GPR32__CFC1,GPR32,CFC1,mature,3.75,19,0.0,0.7368421052631579,REJECT -- no extracellular contact at all,unknown,False,,,,,,,,OUT  unreachable receptor face

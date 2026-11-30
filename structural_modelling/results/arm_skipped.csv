@@ -1,0 +1,24 @@
+tier,receptor,partner,product,reason
+T2,GPR12,CCK,Cholecystokinin,chain too short for a same-length decoy cut
+T2,GPR139,GNRH2,Progonadoliberin-2,chain too short for a same-length decoy cut
+T2,GPR139,KNG1,Kininogen-1,chain too short for a same-length decoy cut
+T2,GPR139,KNG1,Low molecular weight growth-promoting factor,chain too short for a same-length decoy cut
+T2,GPR141,PLAU,Urokinase-type plasminogen activator,chain too short for a same-length decoy cut
+T2,GPR148,CXCL6,C-X-C motif chemokine 6,chain too short for a same-length decoy cut
+T2,GPR148,CXCL6,"Small-inducible cytokine B6, N-processed variant 1",chain too short for a same-length decoy cut
+T2,GPR148,CXCL6,"Small-inducible cytokine B6, N-processed variant 2",chain too short for a same-length decoy cut
+T2,GPR148,CXCL6,"Small-inducible cytokine B6, N-processed variant 3",chain too short for a same-length decoy cut
+T1,GPR152,CXCL6,C-X-C motif chemokine 6,chain too short for a same-length decoy cut
+T1,GPR152,CXCL6,"Small-inducible cytokine B6, N-processed variant 1",chain too short for a same-length decoy cut
+T1,GPR152,CXCL6,"Small-inducible cytokine B6, N-processed variant 2",chain too short for a same-length decoy cut
+T1,GPR152,CXCL6,"Small-inducible cytokine B6, N-processed variant 3",chain too short for a same-length decoy cut
+T2,GPR152,PF4,Platelet factor 4,chain too short for a same-length decoy cut
+T2,GPR39,KISS1,Metastasis-suppressor KiSS-1,chain too short for a same-length decoy cut
+T2,GPR45,CCK,Cholecystokinin,chain too short for a same-length decoy cut
+T1,GPR65,CCL23,C-C motif chemokine 23,chain too short for a same-length decoy cut
+T2,GPRC5A,CXCL3,C-X-C motif chemokine 3,chain too short for a same-length decoy cut
+T2,GPRC5A,CXCL3,GRO-gamma(5-73),chain too short for a same-length decoy cut
+T2,MRGPRF,CCL13,"C-C motif chemokine 13, long chain",chain too short for a same-length decoy cut
+T2,MRGPRF,CCL13,"C-C motif chemokine 13, medium chain",chain too short for a same-length decoy cut
+T2,MRGPRF,CCL13,"C-C motif chemokine 13, short chain",chain too short for a same-length decoy cut
+T2,MRGPRX2,KISS1,Metastasis-suppressor KiSS-1,chain too short for a same-length decoy cut

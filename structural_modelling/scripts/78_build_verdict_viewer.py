@@ -1,0 +1,407 @@
+"""The hits, grouped by the verdict against them and why it was reached.
+
+The previous viewer grouped by the ROLE a structure played in the construct arm
+(product, precursor, decoy). That answers "what was folded" and not "what do we
+think". This one groups by verdict, in two sections and three categories each,
+and every entry carries the specific reason it landed where it did.
+
+Proteins take the chaperone agent's verdict, because that is what the agent
+layer is for: it assembles evidence from six databases and a fixed gate turns
+that into a verdict. The construct arm is folded into the same three categories
+with its own reason, since a pair that holds across three seeds against its own
+precursor and a length-matched decoy is confirmed by a different instrument.
+
+  confirmed  the agent's CONFIRMED_NOVEL, or held across three seeds
+  undecided  INSUFFICIENT_EVIDENCE -- novel, but nothing independent supports it
+  rejected   IMPLAUSIBLE, a PTM/glycan artefact, or a subcomplex; or retired by
+             the construct arm
+
+Small molecules take a deterministic rule, because no agent triages them. Two
+calibrated gates, both fitted on 16 receptors whose ligand is known against 189
+non-binding pairs:
+
+  confidence  results/small_molecule_thresholds.json, "comparable" point --
+              ipTM >= 0.91 and ligand pLDDT >= 77.03
+  pose        results/pose_thresholds.json -- enclosure >= 0.92, no steric
+              clash, and no contact with the cytoplasmic face. On the
+              calibration set 0 of 16 cognate ligands touch that face and 72 of
+              189 non-binders do, so it is the single most discriminating check
+              in the arm.
+
+  confirmed   clears both
+  undecided   the pose is clean but the confidence falls short
+  rejected    the pose fails, with the failing measurement named
+
+LIKELY_PROMISCUOUS_POCKET is carried as a caveat on an entry, never as a
+rejection: an orthosteric pocket that takes several related metabolites is a
+property of the receptor, not a fault in the prediction.
+
+Usage:
+    micromamba run -n structmod python -I scripts/78_build_verdict_viewer.py
+"""
+from __future__ import annotations
+
+import importlib.util as iu
+import json
+import logging
+import re
+from pathlib import Path
+
+import gemmi
+import numpy as np
+import pandas as pd
+
+logging.basicConfig(level=logging.INFO, format="%(message)s")
+log = logging.getLogger("verdict-viewer")
+ROOT = Path(__file__).resolve().parent.parent
+RES = ROOT / "results"
+CHAP = Path("/data/yzy21/yy/space_agent/chaperone")
+DEST = CHAP / "reports" / "hits"
+SHELL = ROOT / "assets" / "viewer_shell.html"
+LR = Path("/data/yzy21/yy/space_agent/lr_atlas")
+HSA = "https://www.yizhouyu.com/humanspatialatlas/"
+CUT = 4.5
+
+# how many structures each group publishes; the note always states the true total
+CAP = {"protein-confirmed": 29, "protein-undecided": 8, "protein-rejected": 11,
+       "ligand-confirmed": 6, "ligand-undecided": 6, "ligand-rejected": 8}
+
+_s23 = iu.spec_from_file_location("b23", ROOT / "scripts" / "23_build_pose_viewer.py")
+b23 = iu.module_from_spec(_s23)
+_s23.loader.exec_module(b23)
+
+AGENT_CATEGORY = {
+    "CONFIRMED_NOVEL": "confirmed",
+    "INSUFFICIENT_EVIDENCE": "undecided",
+    "IMPLAUSIBLE": "rejected",
+    "LIKELY_ARTIFACT_PTM": "rejected",
+    "LIKELY_SUBCOMPLEX": "rejected",
+    "LIKELY_PROMISCUOUS_POCKET": "confirmed",   # a caveat, not a rejection
+}
+AGENT_SHORT = {
+    "CONFIRMED_NOVEL": "confirmed novel",
+    "INSUFFICIENT_EVIDENCE": "insufficient evidence",
+    "IMPLAUSIBLE": "implausible",
+    "LIKELY_ARTIFACT_PTM": "likely a PTM or glycan artefact",
+    "LIKELY_SUBCOMPLEX": "likely a subcomplex",
+    "LIKELY_PROMISCUOUS_POCKET": "promiscuous pocket (caveat, not a rejection)",
+}
+
+
+def trim(text: str, n: int = 320) -> str:
+    """The agent's rationale, cut at a sentence boundary so it never ends mid-clause."""
+    t = re.sub(r"\s+", " ", str(text)).strip()
+    if len(t) <= n:
+        return t
+    cut = t[:n]
+    stop = max(cut.rfind(". "), cut.rfind("; "))
+    return (cut[:stop + 1] if stop > n * 0.5 else cut.rstrip() + "…")
+
+
+def fold_dir(root: Path, job: str):
+    for nm in (job, job.lower(), re.sub(r"[(),]", "", job),
+               re.sub(r"[^A-Za-z0-9_.-]", "", job)):
+        d = root / nm
+        if d.is_dir():
+            return d
+    return None
+
+
+def entries():
+    """(root, job, role, why, label, is_ppi, caveat) for everything published."""
+    out = []
+    gate = json.loads((RES / "protein_thresholds.json").read_text())["gate"]["pae_min_AB_max"]
+
+    # ---------------- proteins: the construct arm ------------------------
+    arm = pd.read_csv(RES / "arm_verdicts.csv")
+    cf = pd.read_csv(RES / "confirm_verdicts.csv")
+    sc = pd.read_csv(RES / "arm_scores.csv")
+    held = cf[cf.verdict == "CONFIRMED"].merge(
+        arm[["receptor", "partner", "best_product", "product_len"]],
+        on=["receptor", "partner"]).sort_values("all3")
+    for r in held.itertuples():
+        g = sc[(sc.receptor == r.receptor) & (sc.partner == r.partner)
+               & sc.kind.eq("product") & sc["product"].eq(r.product)]
+        if not len(g):
+            continue
+        out.append((RES / "arm_out", g.iloc[0].job, "protein-confirmed",
+                    f"<b>Construct arm.</b> Folded as {r.product}, "
+                    f"{int(r.product_len)} residues: <b>{r.all3:.2f} Å</b> interface PAE "
+                    f"pooled over three seeds, against {r.precursor_all3:.2f} for the "
+                    f"precursor the screen folded and {r.decoy_all3:.2f} for a decoy cut "
+                    f"removing the same number of residues from the same terminus. It beats "
+                    f"both, so the molecule is doing the work and not the chain length.",
+                    f"{r.receptor} + {r.partner}", True, None))
+    for r in arm[arm.verdict == "RETIRED"].sort_values(
+            "pae_product", ascending=False).head(3).itertuples():
+        g = sc[(sc.receptor == r.receptor) & (sc.partner == r.partner)
+               & sc.kind.eq("product") & sc["product"].eq(r.best_product)]
+        if not len(g):
+            continue
+        out.append((RES / "arm_out", g.iloc[0].job, "protein-rejected",
+                    f"<b>Construct arm, retired.</b> As {r.best_product} it reaches "
+                    f"{r.pae_product:.2f} Å, worse than the worst known true pair folded "
+                    f"as its own mature product (9.79 Å) and worse than its own decoy at "
+                    f"{r.pae_decoy:.2f}. The real molecule does worse than an arbitrary cut of "
+                    f"the same size.", f"{r.receptor} + {r.partner}", True, None))
+
+    # ---------------- proteins: the chaperone agent ----------------------
+    v = pd.read_csv(CHAP / "reports/screen_verdicts_current/verdicts.csv")
+    pv = v[v.partner_kind.eq("protein")].copy()
+    pv["cat"] = pv.verdict.map(AGENT_CATEGORY)
+    for cat, grp in pv.groupby("cat"):
+        grp = grp.sort_values("iptm", ascending=False)
+        for r in grp.itertuples():
+            # protein_b is the RECEPTOR; AlphaFold3 wrote the directory receptor-first,
+            # so building the job name the other way round finds nothing and the whole
+            # agent layer silently drops out of the page
+            out.append((RES / "orphan_out", f"{r.protein_b}__{r.protein_a}",
+                        f"protein-{cat}",
+                        f"<b>chaperone agent: {AGENT_SHORT.get(r.verdict, r.verdict)}</b> "
+                        f"({r.confidence} confidence, ipTM {r.iptm:.2f}). {trim(r.rationale)}",
+                        f"{r.protein_b} + {r.protein_a}", True, None))
+
+    # ---------------- small molecules: the calibrated rule ---------------
+    sm = json.loads((RES / "small_molecule_thresholds.json").read_text())["points"]["comparable"]
+    pz = json.loads((RES / "pose_thresholds.json").read_text())
+    IPTM, PLDDT, BURIAL = sm["iptm"]["cut"], sm["plddt_B"]["cut"], pz["burial_cut"]
+    pose = pd.read_csv(RES / "orphan_pose.csv")
+    pose = pose[pose.kind.eq("metabolite")].copy()
+    sheet = pd.read_csv(LR / "bench/af3_orphan_sheet_v2.csv")
+    name = (sheet[sheet.partner_kind.eq("metabolite")]
+            .drop_duplicates(["receptor_gene", "partner_gene"])
+            .set_index(["receptor_gene", "partner_gene"]).metabolite.to_dict())
+    pose["metabolite"] = [name.get((r.receptor, r.partner), r.partner)
+                          for r in pose.itertuples()]
+    pose["cyt"] = pose.touches_cytoplasmic.astype(str).str.lower().eq("true")
+    pose["clash_"] = pose.clash.astype(str).str.lower().eq("true")
+    pose["conf_ok"] = (pose.iptm >= IPTM) & (pose.plddt_B >= PLDDT)
+    pose["pose_ok"] = (pose.buried_fraction >= BURIAL) & (~pose.cyt) & (~pose.clash_)
+    pose["cat"] = np.where(pose.conf_ok & pose.pose_ok, "confirmed",
+                           np.where(~pose.pose_ok, "rejected", "undecided"))
+    # one structure per (receptor, metabolite): several producer genes name the
+    # same molecule, and publishing four folds of GPR26 + glutamate says nothing
+    # that one does not
+    pose = (pose.sort_values(["cat", "iptm"], ascending=[True, False])
+            .drop_duplicates(["receptor", "metabolite"]))
+    promiscuous = {(r.protein_a, str(r.protein_b))
+                   for r in v[v.verdict.eq("LIKELY_PROMISCUOUS_POCKET")].itertuples()}
+
+    for r in pose.itertuples():
+        if r.cat == "confirmed":
+            why = (f"<b>Clears both calibrated gates.</b> ipTM {r.iptm:.2f} "
+                   f"(cut {IPTM}) and ligand pLDDT {r.plddt_B:.1f} (cut {PLDDT:.2f}), "
+                   f"with the ligand {r.buried_fraction:.2f} enclosed, no clash, and no "
+                   f"contact with the cytoplasmic face. Both cuts are fitted on 16 "
+                   f"receptors whose ligand is known against 189 non-binding pairs.")
+        elif r.cat == "undecided":
+            short = []
+            if r.iptm < IPTM:
+                short.append(f"ipTM {r.iptm:.2f} against a cut of {IPTM}")
+            if r.plddt_B < PLDDT:
+                short.append(f"ligand pLDDT {r.plddt_B:.1f} against {PLDDT:.2f}")
+            why = (f"<b>Pose is clean, confidence falls short.</b> The ligand is "
+                   f"{r.buried_fraction:.2f} enclosed in the pocket with no clash and no "
+                   f"cytoplasmic contact, but {' and '.join(short)}. Nothing refutes it; "
+                   f"nothing yet supports it.")
+        else:
+            bad = []
+            if r.cyt:
+                bad.append("the interface touches the <b>cytoplasmic face</b>, where a "
+                           "metabolite in the orthosteric pocket cannot be — 0 of 16 "
+                           "cognate pairs do this and 72 of 189 non-binders do")
+            if r.buried_fraction < BURIAL:
+                bad.append(f"the ligand is only <b>{r.buried_fraction:.2f} enclosed</b> "
+                           f"against a cut of {BURIAL}, so it lies on the surface instead "
+                           f"of in a pocket")
+            if r.clash_:
+                bad.append("the model carries a <b>steric clash</b>")
+            why = ("<b>Fails the pose check: </b>" + "; ".join(bad) +
+                   f". Confidence was {'high' if r.iptm >= IPTM else 'low'} "
+                   f"(ipTM {r.iptm:.2f}), which is the point — the geometry decides.")
+        cav = ("The receptor's pocket also scores for related metabolites. Carried as a "
+               "caveat, not a rejection: a promiscuous orthosteric pocket is a property "
+               "of the receptor."
+               if (r.receptor, r.metabolite) in promiscuous
+               or any(r.receptor == a for a, _ in promiscuous) and r.cat == "confirmed"
+               else None)
+        out.append((RES / "orphan_out", r.job, f"ligand-{r.cat}", why,
+                    f"{r.receptor} + {r.metabolite}", False, cav))
+    return out, gate
+
+
+GROUPS = [
+    ("protein-confirmed", "Proteins — confirmed",
+     "Two instruments, stated per entry. The chaperone agent returns CONFIRMED_NOVEL when "
+     "six evidence databases find the pair genuinely unreported and nothing contradicts the "
+     "fold. The construct arm confirms differently: the partner folded as the molecule the "
+     "cell actually releases clears the gate across three seeds, beats its own precursor, "
+     "and beats a decoy cut of identical length."),
+    ("protein-undecided", "Proteins — undecided",
+     "Novel, and nothing independent supports or refutes them. The agent returns "
+     "INSUFFICIENT_EVIDENCE when the databases are silent and the fold alone is carrying the "
+     "claim. These are not weak hits; they are untested ones."),
+    ("protein-rejected", "Proteins — rejected",
+     "Rejected for a stated reason, not for a low score. Most are a post-translational "
+     "modification or a glycan the fold could not know about, a subcomplex the partner "
+     "belongs to, or a compartment the pair cannot share. The construct-arm retirements are "
+     "different again: the real released molecule does worse than an arbitrary cut of the "
+     "same size."),
+    ("ligand-confirmed", "Small molecules — confirmed",
+     "Clears both calibrated gates: confidence (ipTM and ligand pLDDT) and pose (enclosure, "
+     "no clash, no cytoplasmic contact). Both are fitted on 16 receptors whose ligand is "
+     "known against 189 non-binding pairs, never on the orphans themselves."),
+    ("ligand-undecided", "Small molecules — undecided",
+     "The metabolite sits in the pocket with clean geometry, but the confidence falls under "
+     "the calibrated cut. Nothing here is refuted; the screen has simply not resolved them."),
+    ("ligand-rejected", "Small molecules — rejected",
+     "Rejected on geometry, with the failing measurement named on each entry. The commonest "
+     "reason by far is that the metabolite docks against the cytoplasmic face, where an "
+     "orthosteric ligand cannot be: no cognate pair in the calibration set does this and 38% "
+     "of known non-binders do."),
+]
+
+
+def main() -> int:
+    DEST.mkdir(parents=True, exist_ok=True)
+    (DEST / "s").mkdir(exist_ok=True)
+    topo = json.loads((RES / "orphan_topology.json").read_text())
+    rows, gate = entries()
+    counts = {}
+    for _, _, role, *_ in rows:
+        counts[role] = counts.get(role, 0) + 1
+
+    meta, seen, used = {}, set(), {}
+    for root, job, role, why, label, is_ppi, caveat in rows:
+        if used.get(role, 0) >= CAP.get(role, 99) or job in seen:
+            continue
+        d = fold_dir(root, job)
+        if d is None:
+            log.warning("%-44s NO FOLD DIR", job[:44])
+            continue
+        cif = sorted(d.glob("**/*_model.cif"))
+        if not cif:
+            continue
+        st = gemmi.read_structure(str(cif[0]))
+        st.setup_entities()
+        model = st[0]
+        names = [c.name for c in model]
+        if len(names) != 2:
+            continue
+        rec_chain, lig_chain = names
+        ns = gemmi.NeighborSearch(st, 5.0).populate()
+        contacts = set()
+        for res in model[lig_chain]:
+            for atom in res:
+                for mm in ns.find_atoms(atom.pos, "\0", radius=CUT):
+                    cra = mm.to_cra(model)
+                    if cra.chain.name == rec_chain:
+                        contacts.add(cra.residue.seqid.num)
+        receptor = label.split(" + ")[0]
+        tp = topo.get(receptor, [])
+        ends = [int(t["end"]) for t in tp if str(t.get("end", "")).isdigit()]
+        ch = model[rec_chain]
+        if tp and ends and ch[len(ch) - 1].seqid.num != max(ends):
+            tp = []
+        spans = {}
+        for n in sorted(contacts):
+            k = b23.span_of(tp, n)
+            if k:
+                spans.setdefault(k, []).append(n)
+
+        def centroid(kind):
+            pts = [[a.pos.x, a.pos.y, a.pos.z] for res in model[rec_chain]
+                   if b23.span_of(tp, res.seqid.num) == kind
+                   for a in res if a.name == "CA"]
+            return ([sum(c[i] for c in pts) / len(pts) for i in range(3)] if pts else None)
+        cyt, ext = centroid("CYT"), centroid("EXT")
+        st.remove_alternative_conformations()
+        st.remove_hydrogens()
+        (DEST / "s" / f"{job}.pdb").write_text(st.make_pdb_string())
+        meta[job] = {
+            "file": f"s/{job}.pdb", "role": role, "why": why, "stage": "verdict",
+            "label": label, "receptor": receptor, "caveat": caveat,
+            "receptor_chain": rec_chain, "ligand_chain": lig_chain,
+            "contacts": sorted(contacts), "n_contacts": len(contacts), "spans": spans,
+            "tm_contacts": len(spans.get("TM", [])),
+            "cyt_contacts": len(spans.get("CYT", [])),
+            "ext_contacts": len(spans.get("EXT", [])),
+            "spans_both_faces": bool(spans.get("EXT") and spans.get("CYT")),
+            "is_ppi": bool(is_ppi), "partner_residues": len(model[lig_chain]),
+            "buried_fraction": None, "iptm": None,
+            "axis": ({"ext": [round(x, 2) for x in ext],
+                      "cyt": [round(x, 2) for x in cyt]} if cyt and ext else None),
+            "tm_spans": [[int(t["start"]), int(t["end"])] for t in tp
+                         if "Transmembrane" in str(t.get("type", ""))
+                         and str(t.get("start", "")).isdigit()],
+        }
+        seen.add(job)
+        used[role] = used.get(role, 0) + 1
+        log.info("%-44s %-19s %3d contacts", job[:44], role, len(contacts))
+
+    for f in (DEST / "s").glob("*.pdb"):
+        if f.stem not in meta:
+            f.unlink()
+    (DEST / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+
+    shell = SHELL.read_text()
+    a = shell.index("const GROUPS = [")
+    b = shell.index("];", a) + 2
+    groups_js = "const GROUPS = [\n" + "".join(
+        "  {role: %s, title: %s,\n   note: %s},\n"
+        % (json.dumps(r), json.dumps(t + f"  ({counts.get(r, 0)})"), json.dumps(n))
+        for r, t, n in GROUPS) + "];"
+    shell = shell[:a] + groups_js + shell[b:]
+    for r, _, _ in GROUPS:
+        colour = ("#13351f;color:#7fd99f" if r.endswith("confirmed")
+                  else "#3a1216;color:#f0a3ab" if r.endswith("rejected")
+                  else "#2a2420;color:#d8bd93")
+        shell = shell.replace(".t-recommended{background:#13351f;color:#7fd99f}",
+                              f".t-{r}{{background:{colour}}}\n"
+                              ".t-recommended{background:#13351f;color:#7fd99f}")
+    # the badge should read "confirmed", not the internal slug
+    shell = shell.replace(
+        'class="tag t-${m.role}">${m.role}</span>',
+        'class="tag t-${m.role}">${m.role.split("-")[1]}</span>')
+    shell = shell.replace("<title>Which molecule holds the interface</title>",
+                          "<title>Every verdict, and why</title>")
+    shell = shell.replace("<h1>Which molecule holds the interface</h1>",
+                          "<h1>Every verdict, and why</h1>")
+    i = shell.index('<p class="sub">')
+    j = shell.index("</p>", i) + 4
+    n_p = sum(v for k, v in counts.items() if k.startswith("protein"))
+    n_l = sum(v for k, v in counts.items() if k.startswith("ligand"))
+    shell = shell[:i] + (
+        f'<p class="sub">Every candidate the orphan-GPCR screen reached a verdict on: '
+        f'{n_p} protein pairs and {n_l} receptor–metabolite pairs, each in one of three '
+        f'categories, each carrying the specific reason it is there. Protein verdicts come '
+        f'from the chaperone agent, which assembles evidence from six databases and hands '
+        f'the judgement to fixed code, and from the construct arm, which refolds a pair as '
+        f'the molecule the cell releases against its own precursor and a length-matched '
+        f'decoy. Metabolite verdicts come from two gates calibrated on 16 receptors whose '
+        f'ligand is already known. A promiscuous pocket is carried as a caveat on an entry, '
+        f'never as a rejection. '
+        f'<a href="../../" style="color:#8fc3f0">chaperone</a> &middot; '
+        f'<a href="{HSA}" style="color:#8fc3f0">Human Spatial Atlas</a>. '
+        f'Click one to load it.</p>'
+    ) + shell[j:]
+    shell = shell.replace("<code>scripts/23_build_pose_viewer.py</code>",
+                          "<code>scripts/78_build_verdict_viewer.py</code>")
+    # the caveat line, under the reason
+    shell = shell.replace(
+        "     <span class=\"why\">${m.why}</span>`;",
+        "     <span class=\"why\">${m.why}</span>` +\n"
+        "    (m.caveat ? `<span class=\"why\" style=\"color:#d8bd93\">Caveat: "
+        "${m.caveat}</span>` : '');")
+    (DEST / "index.html").write_text(shell)
+
+    tot = sum((DEST / "s" / f"{j}.pdb").stat().st_size for j in meta)
+    log.info("\n%d structures, %.1f MB -> %s", len(meta), tot / 1e6, DEST)
+    for r, t, _ in GROUPS:
+        log.info("  %-19s published %2d of %3d   %s", r, used.get(r, 0),
+                 counts.get(r, 0), t)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

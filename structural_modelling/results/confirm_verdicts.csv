@@ -1,0 +1,12 @@
+receptor,partner,product,seed1,seeds23,all3,precursor_all3,decoy_all3,verdict,why
+MRGPRX2,GAST,Gastrin-6,3.44,3.42,3.42,5.1,10.33,CONFIRMED,
+MRGPRX2,SST,Somatostatin-14,3.38,3.08,3.08,3.93,10.04,CONFIRMED,
+GPR45,CCK,Cholecystokinin-8,2.96,5.44,2.96,4.96,7.07,CONFIRMED,
+GPR65,CCL23,CCL23(27-99),3.16,2.62,2.62,3.6,10.95,CONFIRMED,
+MRGPRF,VEGFC,Vascular endothelial growth factor C,3.53,1.95,1.95,2.31,12.34,CONFIRMED,
+GPR33,CFC1,Cryptic protein,3.72,3.79,3.72,3.62,5.48,lost,precursor now better
+GPR39,FGB,Fibrinopeptide B,2.93,2.93,2.93,5.02,18.16,CONFIRMED,
+GPR39,FGA,Fibrinopeptide A,2.42,2.37,2.37,16.63,22.24,CONFIRMED,
+GPR152,GHRL,Obestatin,3.38,3.78,3.38,3.77,4.26,CONFIRMED,
+GPR152,PF4,"Platelet factor 4, short form",3.39,3.54,3.39,3.77,4.32,CONFIRMED,
+GPR4,CTSG,"Cathepsin G, C-terminal truncated form",3.27,3.24,3.24,3.95,7.17,CONFIRMED,

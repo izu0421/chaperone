@@ -1,0 +1,284 @@
+job,tier,kind,receptor,partner,product,span,len,pae_min,pae_med,n_samples,decoy_clearance,v2_pae
+ARM_T0_GALR3__SPX__precursor_27-116,T0,precursor,GALR3,SPX,PRECURSOR (signal cut only),27-116,90,7.62,7.955,6,,
+ARM_T0_GHSR__GHRL__precursor_24-117,T0,precursor,GHSR,GHRL,PRECURSOR (signal cut only),24-117,94,10.12,11.05,6,,
+ARM_T0_GALR2__SPX__precursor_27-116,T0,precursor,GALR2,SPX,PRECURSOR (signal cut only),27-116,90,10.26,10.7,6,,
+ARM_T0_NMUR2__NMS__precursor_27-153,T0,precursor,NMUR2,NMS,PRECURSOR (signal cut only),27-153,127,7.19,7.545,6,,
+ARM_T0_NMUR1__NMS__precursor_27-153,T0,precursor,NMUR1,NMS,PRECURSOR (signal cut only),27-153,127,10.2,11.855,6,,
+ARM_T0_ADCYAP1R1__ADCYAP1__precursor_25-176,T0,precursor,ADCYAP1R1,ADCYAP1,PRECURSOR (signal cut only),25-176,152,1.59,1.615,6,,
+ARM_T0_NTRK2__NTF4__precursor_25-210,T0,precursor,NTRK2,NTF4,PRECURSOR (signal cut only),25-210,186,11.42,12.135,6,,
+ARM_T1_GPR65__CCL23__CCL23(30-99)_51-120,T1,product,GPR65,CCL23,CCL23(30-99),51-120,70,3.2,3.26,6,,3.7
+ARM_T1_GPR65__CCL23__DECOY_10-79,T1,decoy,GPR65,CCL23,decoy cut matched to CCL23(30-99),31-100,70,11.41,11.81,6,9.0,3.7
+ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120,T1,product,GPR65,CCL23,CCL23(27-99),48-120,73,3.16,3.215,6,,3.7
+ARM_T1_GPR65__CCL23__DECOY_10-82,T1,decoy,GPR65,CCL23,decoy cut matched to CCL23(27-99),31-103,73,11.26,11.95,6,9.0,3.7
+ARM_T1_GPR65__CCL23__CCL23(22-99)_43-120,T1,product,GPR65,CCL23,CCL23(22-99),43-120,78,3.85,4.18,6,,3.7
+ARM_T1_GPR65__CCL23__DECOY_10-87,T1,decoy,GPR65,CCL23,decoy cut matched to CCL23(22-99),31-108,78,4.91,5.17,6,9.0,3.7
+ARM_T1_GPR65__CCL23__CCL23(19-99)_40-120,T1,product,GPR65,CCL23,CCL23(19-99),40-120,81,3.39,3.4299999999999997,6,,3.7
+ARM_T1_GPR65__CCL23__DECOY_10-90,T1,decoy,GPR65,CCL23,decoy cut matched to CCL23(19-99),31-111,81,4.44,4.79,6,9.0,3.7
+ARM_T1_GPR65__CCL23__C-C-motif-chemokine-23_22-120,T1,product,GPR65,CCL23,C-C motif chemokine 23,22-120,99,3.74,3.8049999999999997,6,,3.7
+ARM_T1_GPR65__CCL23__PRECURSOR,T1,precursor,GPR65,CCL23,PRECURSOR (the v2 construct),22-120,99,3.74,3.8049999999999997,6,,3.7
+ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227,T1,product,MRGPRF,VEGFC,Vascular endothelial growth factor C,112-227,116,3.53,3.86,6,,2.46
+ARM_T1_MRGPRF__VEGFC__DECOY_273-388,T1,decoy,MRGPRF,VEGFC,decoy cut matched to Vascular endothelial growth factor C,304-419,116,13.52,14.325,6,77.0,2.46
+ARM_T1_GPR152__CXCL6__Small-inducible-cytokine_46-114,T1,product,GPR152,CXCL6,"Small-inducible cytokine B6, N-processed variant 3",46-114,69,6.98,7.625,6,,2.98
+ARM_T1_GPR152__CXCL6__Small-inducible-cytokine_43-114,T1,product,GPR152,CXCL6,"Small-inducible cytokine B6, N-processed variant 2",43-114,72,8.38,8.739999999999998,6,,2.98
+ARM_T1_GPR152__CXCL6__Small-inducible-cytokine_40-114,T1,product,GPR152,CXCL6,"Small-inducible cytokine B6, N-processed variant 1",40-114,75,8.62,8.95,6,,2.98
+ARM_T1_GPR152__CXCL6__C-X-C-motif-chemokine-6_38-114,T1,product,GPR152,CXCL6,C-X-C motif chemokine 6,38-114,77,3.01,3.05,6,,2.98
+ARM_T1_GPR152__CXCL6__PRECURSOR,T1,precursor,GPR152,CXCL6,PRECURSOR (the v2 construct),38-114,77,2.97,3.02,6,,2.98
+ARM_T1_MRGPRF__VEGFC__PRECURSOR,T1,precursor,MRGPRF,VEGFC,PRECURSOR (the v2 construct),32-419,388,3.78,3.95,6,,2.46
+ARM_T1_GPR37L1__GFRA3__GDNF-family-receptor-alp_32-374,T1,product,GPR37L1,GFRA3,GDNF family receptor alpha-3,32-374,343,11.67,12.84,6,,2.64
+ARM_T1_GPR37L1__GFRA3__DECOY_27-369,T1,decoy,GPR37L1,GFRA3,decoy cut matched to GDNF family receptor alpha-3,58-400,343,3.01,3.065,6,26.0,2.64
+ARM_T1_GPR37L1__GFRA3__PRECURSOR,T1,precursor,GPR37L1,GFRA3,PRECURSOR (the v2 construct),32-400,369,2.61,2.66,6,,2.64
+ARM_T2_GPR141__PLAU__Urokinase-type-plasminog_156-177,T2,product,GPR141,PLAU,Urokinase-type plasminogen activator short chain A,156-177,22,16.47,18.509999999999998,6,,3.84
+ARM_T2_GPR141__PLAU__DECOY_274-295,T2,decoy,GPR141,PLAU,decoy cut matched to Urokinase-type plasminogen activator short chain A,294-315,22,14.21,15.399999999999999,6,115.0,3.84
+ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92,T2,product,MRGPRX2,GAST,Gastrin-6,87-92,6,3.44,3.56,6,,5.29
+ARM_T2_MRGPRX2__GAST__DECOY_8-13,T2,decoy,MRGPRX2,GAST,decoy cut matched to Gastrin-6,29-34,6,11.81,11.93,6,7.0,5.29
+ARM_T2_MRGPRX2__UTS2B__Urotensin-2B_112-119,T2,product,MRGPRX2,UTS2B,Urotensin-2B,112-119,8,4.46,4.51,6,,4.55
+ARM_T2_MRGPRX2__UTS2B__DECOY_1-8,T2,decoy,MRGPRX2,UTS2B,decoy cut matched to Urotensin-2B,29-36,8,6.31,6.875,6,76.0,4.55
+ARM_T2_GPR12__CCK__Cholecystokinin-5_99-103,T2,product,GPR12,CCK,Cholecystokinin-5,99-103,5,2.53,2.67,6,,4.91
+ARM_T2_GPR12__CCK__DECOY_11-15,T2,decoy,GPR12,CCK,decoy cut matched to Cholecystokinin-5,31-35,5,9.28,10.04,6,10.0,4.91
+ARM_T2_MRGPRX2__OXT__Oxytocin_20-28,T2,product,MRGPRX2,OXT,Oxytocin,20-28,9,5.27,6.03,6,,5.55
+ARM_T2_MRGPRX2__OXT__DECOY_55-63,T2,decoy,MRGPRX2,OXT,decoy cut matched to Oxytocin,74-82,9,14.26,19.05,6,42.0,5.55
+ARM_T2_MRGPRX2__KISS1__Kisspeptin-10_112-121,T2,product,MRGPRX2,KISS1,Kisspeptin-10,112-121,10,5.52,5.6,6,,4.41
+ARM_T2_MRGPRX2__KISS1__DECOY_20-29,T2,decoy,MRGPRX2,KISS1,decoy cut matched to Kisspeptin-10,39-48,10,13.32,13.84,6,19.0,4.41
+ARM_T2_GPR12__CCK__Cholecystokinin-7_97-103,T2,product,GPR12,CCK,Cholecystokinin-7,97-103,7,4.27,4.845,6,,4.91
+ARM_T2_GPR12__CCK__DECOY_10-16,T2,decoy,GPR12,CCK,decoy cut matched to Cholecystokinin-7,30-36,7,12.46,13.425,6,9.0,4.91
+ARM_T2_GPR12__CCK__Cholecystokinin-8_96-103,T2,product,GPR12,CCK,Cholecystokinin-8,96-103,8,3.55,3.565,6,,4.91
+ARM_T2_GPR12__CCK__DECOY_10-17,T2,decoy,GPR12,CCK,decoy cut matched to Cholecystokinin-8,30-37,8,10.17,11.24,6,9.0,4.91
+ARM_T2_GPR31__GHRL__Obestatin_76-98,T2,product,GPR31,GHRL,Obestatin,76-98,23,6.76,6.91,6,,3.78
+ARM_T2_GPR31__GHRL__DECOY_42-64,T2,decoy,GPR31,GHRL,decoy cut matched to Obestatin,65-87,23,7.2,8.39,6,11.0,3.78
+ARM_T2_MRGPRX2__KISS1__Kisspeptin-13_109-121,T2,product,MRGPRX2,KISS1,Kisspeptin-13,109-121,13,5.01,5.07,6,,4.41
+ARM_T2_MRGPRX2__KISS1__DECOY_19-31,T2,decoy,MRGPRX2,KISS1,decoy cut matched to Kisspeptin-13,38-50,13,18.57,19.215,6,18.0,4.41
+ARM_T2_MRGPRX2__SST__Neuronostatin_31-43,T2,product,MRGPRX2,SST,Neuronostatin,31-43,13,5.5,5.92,6,,4.57
+ARM_T2_MRGPRX2__SST__DECOY_36-48,T2,decoy,MRGPRX2,SST,decoy cut matched to Neuronostatin,60-72,13,11.18,16.57,6,17.0,4.57
+ARM_T2_MRGPRX2__GAST__Gastrin-14_79-92,T2,product,MRGPRX2,GAST,Gastrin-14,79-92,14,4.98,5.25,6,,5.29
+ARM_T2_MRGPRX2__GAST__DECOY_13-26,T2,decoy,MRGPRX2,GAST,decoy cut matched to Gastrin-14,34-47,14,14.83,15.23,6,6.0,5.29
+ARM_T2_MRGPRX2__KISS1__Kisspeptin-14_108-121,T2,product,MRGPRX2,KISS1,Kisspeptin-14,108-121,14,5.11,5.220000000000001,6,,4.41
+ARM_T2_MRGPRX2__KISS1__DECOY_18-31,T2,decoy,MRGPRX2,KISS1,decoy cut matched to Kisspeptin-14,37-50,14,11.72,12.125,6,17.0,4.41
+ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116,T2,product,MRGPRX2,SST,Somatostatin-14,103-116,14,3.38,3.54,6,,4.57
+ARM_T2_MRGPRX2__SST__DECOY_35-48,T2,decoy,MRGPRX2,SST,decoy cut matched to Somatostatin-14,59-72,14,9.3,11.775,6,16.0,4.57
+ARM_T2_GPR12__CCK__Cholecystokinin-12_92-103,T2,product,GPR12,CCK,Cholecystokinin-12,92-103,12,2.73,2.875,6,,4.91
+ARM_T2_GPR12__CCK__DECOY_8-19,T2,decoy,GPR12,CCK,decoy cut matched to Cholecystokinin-12,28-39,12,7.51,8.295,6,7.0,4.91
+ARM_T2_GPR31__GHRL__Ghrelin-27_24-50,T2,product,GPR31,GHRL,Ghrelin-27,24-50,27,7.83,8.325,6,,3.78
+ARM_T2_GPR31__GHRL__DECOY_14-40,T2,decoy,GPR31,GHRL,decoy cut matched to Ghrelin-27,37-63,27,5.75,5.9,6,12.0,3.78
+ARM_T2_GPR12__SST__Neuronostatin_31-43,T2,product,GPR12,SST,Neuronostatin,31-43,13,11.56,13.01,6,,5.07
+ARM_T2_GPR12__SST__DECOY_36-48,T2,decoy,GPR12,SST,decoy cut matched to Neuronostatin,60-72,13,7.43,7.77,6,17.0,5.07
+ARM_T2_GPR31__GHRL__Ghrelin-28_24-51,T2,product,GPR31,GHRL,Ghrelin-28,24-51,28,7.22,7.82,6,,3.78
+ARM_T2_GPR31__GHRL__DECOY_13-40,T2,decoy,GPR31,GHRL,decoy cut matched to Ghrelin-28,36-63,28,5.29,5.865,6,12.0,3.78
+ARM_T2_MRGPRX2__GAST__Gastrin_76-92,T2,product,MRGPRX2,GAST,Gastrin,76-92,17,5.39,5.47,6,,5.29
+ARM_T2_MRGPRX2__GAST__DECOY_12-28,T2,decoy,MRGPRX2,GAST,decoy cut matched to Gastrin,33-49,17,11.19,11.49,6,8.0,5.29
+ARM_T2_GPR12__SST__Somatostatin-14_103-116,T2,product,GPR12,SST,Somatostatin-14,103-116,14,5.39,5.7,6,,5.07
+ARM_T2_GPR12__SST__DECOY_35-48,T2,decoy,GPR12,SST,decoy cut matched to Somatostatin-14,59-72,14,6.73,7.154999999999999,6,16.0,5.07
+ARM_T2_MRGPRF__NPFF__Neuropeptide-FF_69-76,T2,product,MRGPRF,NPFF,Neuropeptide FF,69-76,8,5.63,5.835,6,,4.98
+ARM_T2_MRGPRF__NPFF__DECOY_1-8,T2,decoy,MRGPRF,NPFF,decoy cut matched to Neuropeptide FF,21-28,8,6.94,7.24,6,38.0,4.98
+ARM_T2_MRGPRX2__INSL5__Insulin-like-peptide-INS_115-135,T2,product,MRGPRX2,INSL5,Insulin-like peptide INSL5 A chain,115-135,21,14.9,16.1,6,,5.31
+ARM_T2_MRGPRX2__INSL5__DECOY_48-68,T2,decoy,MRGPRX2,INSL5,decoy cut matched to Insulin-like peptide INSL5 A chain,70-90,21,5.75,5.85,6,24.0,5.31
+ARM_T2_GPR12__CCK__Cholecystokinin-18_86-103,T2,product,GPR12,CCK,Cholecystokinin-18,86-103,18,3.84,4.255,6,,4.91
+ARM_T2_GPR12__CCK__DECOY_17-34,T2,decoy,GPR12,CCK,decoy cut matched to Cholecystokinin-18,37-54,18,9.05,9.88,6,8.0,4.91
+ARM_T2_MRGPRF__NPFF__Neuropeptide-SF_66-76,T2,product,MRGPRF,NPFF,Neuropeptide SF,66-76,11,4.31,4.555,6,,4.98
+ARM_T2_MRGPRF__NPFF__DECOY_1-11,T2,decoy,MRGPRF,NPFF,decoy cut matched to Neuropeptide SF,21-31,11,14.54,22.544999999999998,6,35.0,4.98
+ARM_T2_MRGPRX2__INSL5__Insulin-like-peptide-INS_23-46,T2,product,MRGPRX2,INSL5,Insulin-like peptide INSL5 B chain,23-46,24,7.3,7.51,6,,5.31
+ARM_T2_MRGPRX2__INSL5__DECOY_47-70,T2,decoy,MRGPRX2,INSL5,decoy cut matched to Insulin-like peptide INSL5 B chain,69-92,24,4.51,4.585,6,23.0,5.31
+ARM_T2_MRGPRX4__IGF2__Preptin_93-126,T2,product,MRGPRX4,IGF2,Preptin,93-126,34,5.65,5.725,6,,4.67
+ARM_T2_MRGPRX4__IGF2__DECOY_123-156,T2,decoy,MRGPRX4,IGF2,decoy cut matched to Preptin,147-180,34,11.83,12.345,6,21.0,4.67
+ARM_T2_GPR139__KNG1__Low-molecular-weight-gro_431-434,T2,product,GPR139,KNG1,Low molecular weight growth-promoting factor,431-434,4,4.06,4.165,6,,4.99
+ARM_T2_MRGPRX2__SST__Somatostatin-28_89-116,T2,product,MRGPRX2,SST,Somatostatin-28,89-116,28,6.0,7.355,6,,4.57
+ARM_T2_MRGPRX2__SST__DECOY_28-55,T2,decoy,MRGPRX2,SST,decoy cut matched to Somatostatin-28,52-79,28,5.28,5.415,6,9.0,4.57
+ARM_T2_GPR12__CCK__Cholecystokinin-25_79-103,T2,product,GPR12,CCK,Cholecystokinin-25,79-103,25,2.92,3.05,6,,4.91
+ARM_T2_GPR12__CCK__DECOY_11-35,T2,decoy,GPR12,CCK,decoy cut matched to Cholecystokinin-25,31-55,25,11.98,12.55,6,9.0,4.91
+ARM_T2_GPR139__UTS2B__Urotensin-2B_112-119,T2,product,GPR139,UTS2B,Urotensin-2B,112-119,8,5.24,5.995,6,,5.73
+ARM_T2_GPR139__UTS2B__DECOY_1-8,T2,decoy,GPR139,UTS2B,decoy cut matched to Urotensin-2B,29-36,8,6.55,7.125,6,76.0,5.73
+ARM_T2_MRGPRF__NPFF__Neuropeptide-AF_93-110,T2,product,MRGPRF,NPFF,Neuropeptide AF,93-110,18,4.3,4.4350000000000005,6,,4.98
+ARM_T2_MRGPRF__NPFF__DECOY_1-18,T2,decoy,MRGPRF,NPFF,decoy cut matched to Neuropeptide AF,21-38,18,16.02,18.935000000000002,6,28.0,4.98
+ARM_T2_GPR12__SST__Somatostatin-28_89-116,T2,product,GPR12,SST,Somatostatin-28,89-116,28,5.52,6.155,6,,5.07
+ARM_T2_GPR12__SST__DECOY_28-55,T2,decoy,GPR12,SST,decoy cut matched to Somatostatin-28,52-79,28,10.36,10.98,6,9.0,5.07
+ARM_T2_GPR139__KNG1__Bradykinin_381-389,T2,product,GPR139,KNG1,Bradykinin,381-389,9,5.67,6.24,6,,4.99
+ARM_T2_GPR139__KNG1__DECOY_175-183,T2,decoy,GPR139,KNG1,decoy cut matched to Bradykinin,193-201,9,17.83,18.1,6,174.0,4.99
+ARM_T2_GPR139__GNRH2__Gonadoliberin-2_24-33,T2,product,GPR139,GNRH2,Gonadoliberin-2,24-33,10,5.29,5.6,6,,5.22
+ARM_T2_GPR139__GNRH2__DECOY_51-60,T2,decoy,GPR139,GNRH2,decoy cut matched to Gonadoliberin-2,74-83,10,9.11,14.075,6,37.0,5.22
+ARM_T2_GPR139__KNG1__Lysyl-bradykinin_380-389,T2,product,GPR139,KNG1,Lysyl-bradykinin,380-389,10,5.48,5.775,6,,4.99
+ARM_T2_GPR139__KNG1__DECOY_175-184,T2,decoy,GPR139,KNG1,decoy cut matched to Lysyl-bradykinin,193-202,10,17.37,18.255,6,174.0,4.99
+ARM_T2_MRGPRX2__GAST__Big-gastrin_59-92,T2,product,MRGPRX2,GAST,Big gastrin,59-92,34,5.88,6.12,6,,5.29
+ARM_T2_MRGPRX2__GAST__DECOY_46-79,T2,decoy,MRGPRX2,GAST,decoy cut matched to Big gastrin,67-100,34,4.92,4.99,6,8.0,5.29
+ARM_T2_GPR12__CCK__Cholecystokinin-33_71-103,T2,product,GPR12,CCK,Cholecystokinin-33,71-103,33,3.59,3.805,6,,4.91
+ARM_T2_GPR12__CCK__DECOY_7-39,T2,decoy,GPR12,CCK,decoy cut matched to Cholecystokinin-33,27-59,33,3.27,3.355,6,6.0,4.91
+ARM_T2_GPR139__KNG1__T-kinin_376-389,T2,product,GPR139,KNG1,T-kinin,376-389,14,5.52,6.54,6,,4.99
+ARM_T2_GPR139__KNG1__DECOY_173-186,T2,decoy,GPR139,KNG1,decoy cut matched to T-kinin,191-204,14,16.78,18.369999999999997,6,172.0,4.99
+ARM_T2_GPR12__CCK__Cholecystokinin-39_65-103,T2,product,GPR12,CCK,Cholecystokinin-39,65-103,39,3.61,3.6500000000000004,6,,4.91
+ARM_T2_GPR12__CCK__DECOY_17-55,T2,decoy,GPR12,CCK,decoy cut matched to Cholecystokinin-39,37-75,39,14.76,15.760000000000002,6,4.0,4.91
+ARM_T2_MRGPRX2__GHRH__Somatoliberin_32-75,T2,product,MRGPRX2,GHRH,Somatoliberin,32-75,44,4.47,4.7,6,,5.29
+ARM_T2_MRGPRX2__GHRH__DECOY_33-76,T2,decoy,MRGPRX2,GHRH,decoy cut matched to Somatoliberin,53-96,44,7.01,7.16,6,21.0,5.29
+ARM_T2_GPR4__APLN__Apelin-13_65-77,T2,product,GPR4,APLN,Apelin-13,65-77,13,5.57,5.805,6,,5.67
+ARM_T2_GPR4__APLN__DECOY_1-13,T2,decoy,GPR4,APLN,decoy cut matched to Apelin-13,23-35,13,7.3,8.125,6,7.0,5.67
+ARM_T2_GPR45__CCK__Cholecystokinin-5_99-103,T2,product,GPR45,CCK,Cholecystokinin-5,99-103,5,5.49,5.6,6,,5.01
+ARM_T2_GPR45__CCK__DECOY_11-15,T2,decoy,GPR45,CCK,decoy cut matched to Cholecystokinin-5,31-35,5,7.13,7.449999999999999,6,10.0,5.01
+ARM_T2_GPR45__CCK__Cholecystokinin-7_97-103,T2,product,GPR45,CCK,Cholecystokinin-7,97-103,7,5.05,6.0649999999999995,6,,5.01
+ARM_T2_GPR45__CCK__DECOY_10-16,T2,decoy,GPR45,CCK,decoy cut matched to Cholecystokinin-7,30-36,7,8.74,9.57,6,9.0,5.01
+ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103,T2,product,GPR45,CCK,Cholecystokinin-8,96-103,8,2.96,3.0149999999999997,6,,5.01
+ARM_T2_GPR45__CCK__DECOY_10-17,T2,decoy,GPR45,CCK,decoy cut matched to Cholecystokinin-8,30-37,8,10.08,10.33,6,9.0,5.01
+ARM_T2_MRGPRX2__GAST__Gastrin-52_41-92,T2,product,MRGPRX2,GAST,Gastrin-52,41-92,52,5.75,5.945,6,,5.29
+ARM_T2_MRGPRX2__GAST__DECOY_29-80,T2,decoy,MRGPRX2,GAST,decoy cut matched to Gastrin-52,50-101,52,5.69,5.775,6,9.0,5.29
+ARM_T2_GPR12__CCK__Cholecystokinin-58-desno_46-94,T2,product,GPR12,CCK,Cholecystokinin-58 desnonopeptide,46-94,49,8.55,9.015,6,,4.91
+ARM_T2_GPR12__CCK__DECOY_40-88,T2,decoy,GPR12,CCK,decoy cut matched to Cholecystokinin-58 desnonopeptide,60-108,49,4.2,5.255,6,5.0,4.91
+ARM_T2_GPR25__GHRL__Obestatin_76-98,T2,product,GPR25,GHRL,Obestatin,76-98,23,7.33,7.640000000000001,6,,5.37
+ARM_T2_GPR25__GHRL__DECOY_42-64,T2,decoy,GPR25,GHRL,decoy cut matched to Obestatin,65-87,23,7.49,7.54,6,11.0,5.37
+ARM_T2_GPR45__CCK__Cholecystokinin-12_92-103,T2,product,GPR45,CCK,Cholecystokinin-12,92-103,12,5.04,5.95,6,,5.01
+ARM_T2_GPR45__CCK__DECOY_8-19,T2,decoy,GPR45,CCK,decoy cut matched to Cholecystokinin-12,28-39,12,9.67,10.83,6,7.0,5.01
+ARM_T2_MRGPRX2__KISS1__Metastin_68-121,T2,product,MRGPRX2,KISS1,Metastin,68-121,54,4.61,4.8149999999999995,6,,4.41
+ARM_T2_MRGPRX2__KISS1__DECOY_18-71,T2,decoy,MRGPRX2,KISS1,decoy cut matched to Metastin,37-90,54,14.16,14.629999999999999,6,17.0,4.41
+ARM_T2_GPR25__GHRL__Ghrelin-27_24-50,T2,product,GPR25,GHRL,Ghrelin-27,24-50,27,8.3,8.38,6,,5.37
+ARM_T2_GPR25__GHRL__DECOY_14-40,T2,decoy,GPR25,GHRL,decoy cut matched to Ghrelin-27,37-63,27,9.52,9.86,6,12.0,5.37
+ARM_T2_MRGPRX4__IGF2__Insulin-like-growth-fact_26-91,T2,product,MRGPRX4,IGF2,Insulin-like growth factor II Ala-25 Del,26-91,66,18.26,18.415,6,,4.67
+ARM_T2_MRGPRX4__IGF2__DECOY_20-85,T2,decoy,MRGPRX4,IGF2,decoy cut matched to Insulin-like growth factor II Ala-25 Del,44-109,66,17.81,19.505,6,16.0,4.67
+ARM_T2_GPR25__GHRL__Ghrelin-28_24-51,T2,product,GPR25,GHRL,Ghrelin-28,24-51,28,8.46,8.84,6,,5.37
+ARM_T2_GPR25__GHRL__DECOY_13-40,T2,decoy,GPR25,GHRL,decoy cut matched to Ghrelin-28,36-63,28,9.01,9.53,6,12.0,5.37
+ARM_T2_MRGPRX4__IGF2__Insulin-like-growth-fact_25-91,T2,product,MRGPRX4,IGF2,Insulin-like growth factor 2,25-91,67,15.07,15.454999999999998,6,,4.67
+ARM_T2_MRGPRX4__IGF2__DECOY_19-85,T2,decoy,MRGPRX4,IGF2,decoy cut matched to Insulin-like growth factor 2,43-109,67,20.92,21.755,6,16.0,4.67
+ARM_T2_GPR45__CCK__Cholecystokinin-18_86-103,T2,product,GPR45,CCK,Cholecystokinin-18,86-103,18,5.78,5.945,6,,5.01
+ARM_T2_GPR45__CCK__DECOY_17-34,T2,decoy,GPR45,CCK,decoy cut matched to Cholecystokinin-18,37-54,18,11.91,12.06,6,8.0,5.01
+ARM_T2_GPR4__APLN__Apelin-28_50-77,T2,product,GPR4,APLN,Apelin-28,50-77,28,5.38,5.845000000000001,6,,5.67
+ARM_T2_GPR4__APLN__DECOY_8-35,T2,decoy,GPR4,APLN,decoy cut matched to Apelin-28,30-57,28,10.96,11.445,6,7.0,5.67
+ARM_T2_GPR12__CCK__Cholecystokinin-58_46-103,T2,product,GPR12,CCK,Cholecystokinin-58,46-103,58,3.81,4.37,6,,4.91
+ARM_T2_GPR12__CCK__DECOY_32-89,T2,decoy,GPR12,CCK,decoy cut matched to Cholecystokinin-58,52-109,58,5.16,5.595,6,6.0,4.91
+ARM_T2_GPR4__APLN__Apelin-31_47-77,T2,product,GPR4,APLN,Apelin-31,47-77,31,5.01,5.3,6,,5.67
+ARM_T2_GPR4__APLN__DECOY_5-35,T2,decoy,GPR4,APLN,decoy cut matched to Apelin-31,27-57,31,12.92,13.105,6,7.0,5.67
+ARM_T2_GPR45__CCK__Cholecystokinin-25_79-103,T2,product,GPR45,CCK,Cholecystokinin-25,79-103,25,5.78,6.175000000000001,6,,5.01
+ARM_T2_GPR45__CCK__DECOY_11-35,T2,decoy,GPR45,CCK,decoy cut matched to Cholecystokinin-25,31-55,25,12.7,14.545,6,9.0,5.01
+ARM_T2_GPR4__APLN__Apelin-36_42-77,T2,product,GPR4,APLN,Apelin-36,42-77,36,5.57,5.67,6,,5.67
+ARM_T2_GPR4__APLN__DECOY_1-36,T2,decoy,GPR4,APLN,decoy cut matched to Apelin-36,23-58,36,12.93,14.379999999999999,6,7.0,5.67
+ARM_T2_MRGPRX2__GAST__Gastrin-71_22-92,T2,product,MRGPRX2,GAST,Gastrin-71,22-92,71,5.08,5.265000000000001,6,,5.29
+ARM_T2_MRGPRX2__GAST__DECOY_10-80,T2,decoy,MRGPRX2,GAST,decoy cut matched to Gastrin-71,31-101,71,5.59,5.6899999999999995,6,9.0,5.29
+ARM_T2_GPR45__CCK__Cholecystokinin-33_71-103,T2,product,GPR45,CCK,Cholecystokinin-33,71-103,33,5.65,5.955,6,,5.01
+ARM_T2_GPR45__CCK__DECOY_7-39,T2,decoy,GPR45,CCK,decoy cut matched to Cholecystokinin-33,27-59,33,6.18,6.42,6,6.0,5.01
+ARM_T2_MRGPRX2__GAST__PRECURSOR,T2,precursor,MRGPRX2,GAST,PRECURSOR (the v2 construct),22-101,80,5.38,5.455,6,,5.29
+ARM_T2_GPR45__CCK__Cholecystokinin-39_65-103,T2,product,GPR45,CCK,Cholecystokinin-39,65-103,39,5.95,6.17,6,,5.01
+ARM_T2_GPR45__CCK__DECOY_17-55,T2,decoy,GPR45,CCK,decoy cut matched to Cholecystokinin-39,37-75,39,21.43,22.71,6,4.0,5.01
+ARM_T2_GPR31__GHRL__PRECURSOR,T2,precursor,GPR31,GHRL,PRECURSOR (the v2 construct),24-117,94,3.82,3.8449999999999998,6,,3.78
+ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118,T2,product,MAS1L,CALCB,Calcitonin gene-related peptide 2,82-118,37,20.05,21.990000000000002,6,,5.08
+ARM_T2_MAS1L__CALCB__DECOY_1-37,T2,decoy,MAS1L,CALCB,decoy cut matched to Calcitonin gene-related peptide 2,26-62,37,5.22,5.4,6,20.0,5.08
+ARM_T2_GPR148__CXCL6__Small-inducible-cytokine_46-114,T2,product,GPR148,CXCL6,"Small-inducible cytokine B6, N-processed variant 3",46-114,69,5.97,6.29,6,,5.2
+ARM_T2_GPR4__APLN__PRECURSOR,T2,precursor,GPR4,APLN,PRECURSOR (the v2 construct),23-77,55,5.63,5.9,6,,5.67
+"ARM_T2_MRGPRF__CCL13__C-C-motif-chemokine-13,-_24-98",T2,product,MRGPRF,CCL13,"C-C motif chemokine 13, short chain",24-98,75,20.26,20.595,6,,4.64
+ARM_T2_MRGPRX2__GHRH__PRECURSOR,T2,precursor,MRGPRX2,GHRH,PRECURSOR (the v2 construct),21-108,88,5.46,6.26,6,,5.29
+ARM_T2_GPR148__CXCL6__Small-inducible-cytokine_43-114,T2,product,GPR148,CXCL6,"Small-inducible cytokine B6, N-processed variant 2",43-114,72,6.38,6.970000000000001,6,,5.2
+"ARM_T2_MRGPRF__CCL13__C-C-motif-chemokine-13,-_22-98",T2,product,MRGPRF,CCL13,"C-C motif chemokine 13, medium chain",22-98,77,20.17,20.495,6,,4.64
+ARM_T2_GPR45__CCK__Cholecystokinin-58-desno_46-94,T2,product,GPR45,CCK,Cholecystokinin-58 desnonopeptide,46-94,49,14.26,18.125,6,,5.01
+ARM_T2_GPR45__CCK__DECOY_40-88,T2,decoy,GPR45,CCK,decoy cut matched to Cholecystokinin-58 desnonopeptide,60-108,49,5.52,6.75,6,5.0,5.01
+ARM_T2_MRGPRX2__UTS2B__PRECURSOR,T2,precursor,MRGPRX2,UTS2B,PRECURSOR (the v2 construct),29-119,91,4.53,4.77,6,,4.55
+ARM_T2_GPR148__CXCL6__Small-inducible-cytokine_40-114,T2,product,GPR148,CXCL6,"Small-inducible cytokine B6, N-processed variant 1",40-114,75,5.78,6.37,6,,5.2
+ARM_T2_MRGPRX2__SST__PRECURSOR,T2,precursor,MRGPRX2,SST,PRECURSOR (the v2 construct),25-116,92,4.31,4.47,6,,4.57
+ARM_T2_GPR148__CXCL6__C-X-C-motif-chemokine-6_38-114,T2,product,GPR148,CXCL6,C-X-C motif chemokine 6,38-114,77,5.23,5.795,6,,5.2
+ARM_T2_GPR148__CXCL6__PRECURSOR,T2,precursor,GPR148,CXCL6,PRECURSOR (the v2 construct),38-114,77,5.23,5.795,6,,5.2
+ARM_T2_MRGPRX2__OXT__Neurophysin-1_32-125,T2,product,MRGPRX2,OXT,Neurophysin 1,32-125,94,11.83,12.36,6,,5.55
+ARM_T2_MRGPRX2__OXT__DECOY_5-98,T2,decoy,MRGPRX2,OXT,decoy cut matched to Neurophysin 1,24-117,94,13.37,13.57,6,4.0,5.55
+"ARM_T2_MRGPRF__CCL13__C-C-motif-chemokine-13,-_17-98",T2,product,MRGPRF,CCL13,"C-C motif chemokine 13, long chain",17-98,82,4.66,4.800000000000001,6,,4.64
+ARM_T2_MRGPRF__CCL13__PRECURSOR,T2,precursor,MRGPRF,CCL13,PRECURSOR (the v2 construct),17-98,82,4.65,4.85,6,,4.64
+ARM_T2_GPR12__SST__PRECURSOR,T2,precursor,GPR12,SST,PRECURSOR (the v2 construct),25-116,92,5.97,6.33,6,,5.07
+ARM_T2_GPRC5A__CXCL3__GRO-gamma(5-73)_39-107,T2,product,GPRC5A,CXCL3,GRO-gamma(5-73),39-107,69,10.79,11.775,6,,5.75
+ARM_T2_GPR12__CCK__Cholecystokinin_21-115,T2,product,GPR12,CCK,Cholecystokinin,21-115,95,4.91,5.029999999999999,6,,4.91
+ARM_T2_GPR12__CCK__PRECURSOR,T2,precursor,GPR12,CCK,PRECURSOR (the v2 construct),21-115,95,4.91,5.029999999999999,6,,4.91
+ARM_T2_GPR45__CCK__Cholecystokinin-58_46-103,T2,product,GPR45,CCK,Cholecystokinin-58,46-103,58,5.91,6.15,6,,5.01
+ARM_T2_GPR45__CCK__DECOY_32-89,T2,decoy,GPR45,CCK,decoy cut matched to Cholecystokinin-58,52-109,58,6.19,6.97,6,6.0,5.01
+ARM_T2_GPRC5A__CXCL3__C-X-C-motif-chemokine-3_35-107,T2,product,GPRC5A,CXCL3,C-X-C motif chemokine 3,35-107,73,5.89,6.3,6,,5.75
+ARM_T2_GPRC5A__CXCL3__PRECURSOR,T2,precursor,GPRC5A,CXCL3,PRECURSOR (the v2 construct),35-107,73,5.82,6.59,6,,5.75
+ARM_T2_MRGPRF__NPFF__PRECURSOR,T2,precursor,MRGPRF,NPFF,PRECURSOR (the v2 construct),21-113,93,5.16,6.005000000000001,6,,4.98
+ARM_T2_MRGPRX2__OXT__PRECURSOR,T2,precursor,MRGPRX2,OXT,PRECURSOR (the v2 construct),20-125,106,5.46,5.58,6,,5.55
+ARM_T2_GPR139__GNRH2__GnRH-associated-peptide-_37-120,T2,product,GPR139,GNRH2,GnRH-associated peptide 2,37-120,84,8.62,10.02,6,,5.22
+ARM_T2_GPR139__GNRH2__DECOY_5-88,T2,decoy,GPR139,GNRH2,decoy cut matched to GnRH-associated peptide 2,28-111,84,4.68,5.05,6,4.0,5.22
+ARM_T2_GPR31__TDGF1__Protein-Cripto_31-150,T2,product,GPR31,TDGF1,Protein Cripto,31-150,120,5.48,5.615,6,,5.21
+ARM_T2_GPR31__TDGF1__DECOY_39-158,T2,decoy,GPR31,TDGF1,decoy cut matched to Protein Cripto,69-188,120,9.82,10.39,6,38.0,5.21
+ARM_T2_MRGPRX2__INSL5__PRECURSOR,T2,precursor,MRGPRX2,INSL5,PRECURSOR (the v2 construct),23-135,113,5.34,5.48,6,,5.31
+ARM_T2_GPR139__UTS2B__PRECURSOR,T2,precursor,GPR139,UTS2B,PRECURSOR (the v2 construct),29-119,91,5.71,6.1899999999999995,6,,5.73
+ARM_T2_MRGPRX2__KISS1__Metastasis-suppressor-Ki_20-138,T2,product,MRGPRX2,KISS1,Metastasis-suppressor KiSS-1,20-138,119,4.64,4.82,6,,4.41
+ARM_T2_MRGPRX2__KISS1__PRECURSOR,T2,precursor,MRGPRX2,KISS1,PRECURSOR (the v2 construct),20-138,119,4.5,4.715,6,,4.41
+ARM_T2_GPR139__GNRH2__Progonadoliberin-2_24-120,T2,product,GPR139,GNRH2,Progonadoliberin-2,24-120,97,5.31,5.98,6,,5.22
+ARM_T2_GPR139__GNRH2__PRECURSOR,T2,precursor,GPR139,GNRH2,PRECURSOR (the v2 construct),24-120,97,5.22,6.085,6,,5.22
+ARM_T2_GPR31__CFC1__Cryptic-protein_26-158,T2,product,GPR31,CFC1,Cryptic protein,26-158,133,9.02,9.365,6,,5.42
+ARM_T2_GPR31__CFC1__DECOY_66-198,T2,decoy,GPR31,CFC1,decoy cut matched to Cryptic protein,91-223,133,7.27,7.4,6,65.0,5.42
+ARM_T2_GPR25__GHRL__PRECURSOR,T2,precursor,GPR25,GHRL,PRECURSOR (the v2 construct),24-117,94,5.41,6.005,6,,5.37
+ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513,T2,product,GPR31,BMP6,Bone morphogenetic protein 6,375-513,139,21.36,22.0,6,,5.2
+ARM_T2_GPR31__BMP6__DECOY_1-139,T2,decoy,GPR31,BMP6,decoy cut matched to Bone morphogenetic protein 6,21-159,139,2.57,2.99,6,216.0,5.2
+ARM_T2_MRGPRD__BMP6__Bone-morphogenetic-prote_375-513,T2,product,MRGPRD,BMP6,Bone morphogenetic protein 6,375-513,139,11.36,11.42,6,,4.58
+ARM_T2_MRGPRD__BMP6__DECOY_1-139,T2,decoy,MRGPRD,BMP6,decoy cut matched to Bone morphogenetic protein 6,21-159,139,11.18,12.309999999999999,6,216.0,4.58
+ARM_T2_GPR141__PLAU__Urokinase-type-plasminog_21-177,T2,product,GPR141,PLAU,Urokinase-type plasminogen activator long chain A,21-177,157,12.51,13.905000000000001,6,,3.84
+ARM_T2_GPR141__PLAU__DECOY_69-225,T2,decoy,GPR141,PLAU,decoy cut matched to Urokinase-type plasminogen activator long chain A,89-245,157,15.5,16.565,6,66.0,3.84
+ARM_T2_GPR39__KISS1__Kisspeptin-10_112-121,T2,product,GPR39,KISS1,Kisspeptin-10,112-121,10,5.92,5.985,6,,5.71
+ARM_T2_GPR39__KISS1__DECOY_20-29,T2,decoy,GPR39,KISS1,decoy cut matched to Kisspeptin-10,39-48,10,13.65,18.205000000000002,6,19.0,5.71
+ARM_T2_GPR33__CFC1__Cryptic-protein_26-158,T2,product,GPR33,CFC1,Cryptic protein,26-158,133,3.72,3.905,6,,3.91
+ARM_T2_GPR33__CFC1__DECOY_66-198,T2,decoy,GPR33,CFC1,decoy cut matched to Cryptic protein,91-223,133,5.59,5.79,6,65.0,3.91
+ARM_T2_GPR39__KISS1__Kisspeptin-13_109-121,T2,product,GPR39,KISS1,Kisspeptin-13,109-121,13,5.95,6.105,6,,5.71
+ARM_T2_GPR39__KISS1__DECOY_19-31,T2,decoy,GPR39,KISS1,decoy cut matched to Kisspeptin-13,38-50,13,5.55,5.78,6,18.0,5.71
+ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44,T2,product,GPR39,FGB,Fibrinopeptide B,31-44,14,2.93,2.9699999999999998,6,,5.66
+ARM_T2_GPR39__FGB__DECOY_231-244,T2,decoy,GPR39,FGB,decoy cut matched to Fibrinopeptide B,261-274,14,18.16,20.005000000000003,6,216.0,5.66
+ARM_T2_GPR39__KISS1__Kisspeptin-14_108-121,T2,product,GPR39,KISS1,Kisspeptin-14,108-121,14,6.04,6.31,6,,5.71
+ARM_T2_GPR39__KISS1__DECOY_18-31,T2,decoy,GPR39,KISS1,decoy cut matched to Kisspeptin-14,37-50,14,5.59,5.73,6,17.0,5.71
+ARM_T2_GPR45__CCK__Cholecystokinin_21-115,T2,product,GPR45,CCK,Cholecystokinin,21-115,95,5.08,5.17,6,,5.01
+ARM_T2_GPR45__CCK__PRECURSOR,T2,precursor,GPR45,CCK,PRECURSOR (the v2 construct),21-115,95,4.96,5.36,6,,5.01
+ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35,T2,product,GPR39,FGA,Fibrinopeptide A,20-35,16,2.42,2.4299999999999997,6,,4.5
+ARM_T2_GPR39__FGA__DECOY_424-439,T2,decoy,GPR39,FGA,decoy cut matched to Fibrinopeptide A,443-458,16,22.68,26.015,6,407.0,4.5
+ARM_T2_GPR31__TDGF1__PRECURSOR,T2,precursor,GPR31,TDGF1,PRECURSOR (the v2 construct),31-188,158,5.21,5.449999999999999,6,,5.21
+ARM_T2_MRGPRX4__IGF2__PRECURSOR,T2,precursor,MRGPRX4,IGF2,PRECURSOR (the v2 construct),25-180,156,4.6,4.779999999999999,6,,4.67
+ARM_T2_MAS1L__CALCB__PRECURSOR,T2,precursor,MAS1L,CALCB,PRECURSOR (the v2 construct),26-127,102,5.02,5.195,6,,5.08
+ARM_T2_GPRC5C__ADM2__Intermedin-short_108-147,T2,product,GPRC5C,ADM2,Intermedin-short,108-147,40,9.28,10.29,6,,5.72
+ARM_T2_GPRC5C__ADM2__DECOY_1-40,T2,decoy,GPRC5C,ADM2,decoy cut matched to Intermedin-short,25-64,40,25.5,27.515,6,37.0,5.72
+ARM_T2_GPRC5C__ADM2__Adrenomedullin-2_101-147,T2,product,GPRC5C,ADM2,Adrenomedullin-2,101-147,47,8.13,8.309999999999999,6,,5.72
+ARM_T2_GPRC5C__ADM2__DECOY_1-47,T2,decoy,GPRC5C,ADM2,decoy cut matched to Adrenomedullin-2,25-71,47,20.12,21.08,6,30.0,5.72
+ARM_T2_GPR32__INHA__Inhibin-alpha-chain_233-366,T2,product,GPR32,INHA,Inhibin alpha chain,233-366,134,10.44,10.83,6,,5.22
+ARM_T2_GPR32__INHA__DECOY_1-134,T2,decoy,GPR32,INHA,decoy cut matched to Inhibin alpha chain,19-152,134,10.09,10.3,6,81.0,5.22
+ARM_T2_GPR152__GHRL__Obestatin_76-98,T2,product,GPR152,GHRL,Obestatin,76-98,23,3.38,3.6100000000000003,6,,3.77
+ARM_T2_GPR152__GHRL__DECOY_42-64,T2,decoy,GPR152,GHRL,decoy cut matched to Obestatin,65-87,23,4.26,4.42,6,11.0,3.77
+ARM_T2_GPR152__GHRL__Ghrelin-27_24-50,T2,product,GPR152,GHRL,Ghrelin-27,24-50,27,4.48,4.71,6,,3.77
+ARM_T2_GPR152__GHRL__DECOY_14-40,T2,decoy,GPR152,GHRL,decoy cut matched to Ghrelin-27,37-63,27,8.09,8.44,6,12.0,3.77
+ARM_T2_GPR152__GHRL__Ghrelin-28_24-51,T2,product,GPR152,GHRL,Ghrelin-28,24-51,28,4.22,4.415,6,,3.77
+ARM_T2_GPR152__GHRL__DECOY_13-40,T2,decoy,GPR152,GHRL,decoy cut matched to Ghrelin-28,36-63,28,8.63,8.79,6,12.0,3.77
+ARM_T2_MAS1L__TDGF1__Protein-Cripto_31-150,T2,product,MAS1L,TDGF1,Protein Cripto,31-150,120,14.15,16.259999999999998,6,,4.22
+ARM_T2_MAS1L__TDGF1__DECOY_39-158,T2,decoy,MAS1L,TDGF1,decoy cut matched to Protein Cripto,69-188,120,4.41,4.5649999999999995,6,38.0,4.22
+ARM_T2_GPR39__KISS1__Metastin_68-121,T2,product,GPR39,KISS1,Metastin,68-121,54,6.48,6.55,6,,5.71
+ARM_T2_GPR39__KISS1__DECOY_18-71,T2,decoy,GPR39,KISS1,decoy cut matched to Metastin,37-90,54,12.97,13.14,6,17.0,5.71
+ARM_T2_GPR31__CFC1__PRECURSOR,T2,precursor,GPR31,CFC1,PRECURSOR (the v2 construct),26-223,198,5.41,5.81,6,,5.42
+"ARM_T2_GPR152__PF4__Platelet-factor-4,-short_48-101",T2,product,GPR152,PF4,"Platelet factor 4, short form",48-101,54,3.39,3.465,6,,4.82
+ARM_T2_GPR152__PF4__DECOY_9-62,T2,decoy,GPR152,PF4,"decoy cut matched to Platelet factor 4, short form",40-93,54,8.07,8.559999999999999,6,8.0,4.82
+ARM_T2_GPR33__CFC1__PRECURSOR,T2,precursor,GPR33,CFC1,PRECURSOR (the v2 construct),26-223,198,3.83,3.975,6,,3.91
+ARM_T2_MAS1L__TDGF1__PRECURSOR,T2,precursor,MAS1L,TDGF1,PRECURSOR (the v2 construct),31-188,158,4.23,4.49,6,,4.22
+ARM_T2_GPR152__PF4__Platelet-factor-4_32-101,T2,product,GPR152,PF4,Platelet factor 4,32-101,70,4.77,4.93,6,,4.82
+ARM_T2_GPR152__PF4__PRECURSOR,T2,precursor,GPR152,PF4,PRECURSOR (the v2 construct),32-101,70,4.77,4.93,6,,4.82
+ARM_T2_GPR141__PLAU__Urokinase-type-plasminog_179-431,T2,product,GPR141,PLAU,Urokinase-type plasminogen activator chain B,179-431,253,3.84,3.9050000000000002,6,,3.84
+ARM_T2_GPR141__PLAU__DECOY_68-320,T2,decoy,GPR141,PLAU,decoy cut matched to Urokinase-type plasminogen activator chain B,88-340,253,15.67,16.735,6,67.0,3.84
+ARM_T2_GPR152__GHRL__PRECURSOR,T2,precursor,GPR152,GHRL,PRECURSOR (the v2 construct),24-117,94,3.77,4.705,6,,3.77
+ARM_T2_GPRC5C__ADM2__PRECURSOR,T2,precursor,GPRC5C,ADM2,PRECURSOR (the v2 construct),25-148,124,5.72,5.880000000000001,6,,5.72
+ARM_T2_GPR39__KISS1__Metastasis-suppressor-Ki_20-138,T2,product,GPR39,KISS1,Metastasis-suppressor KiSS-1,20-138,119,5.66,5.88,6,,5.71
+ARM_T2_GPR39__KISS1__PRECURSOR,T2,precursor,GPR39,KISS1,PRECURSOR (the v2 construct),20-138,119,5.66,5.88,6,,5.71
+"ARM_T2_GPR183__CTSG__Cathepsin-G,-C-terminal-_21-243",T2,product,GPR183,CTSG,"Cathepsin G, C-terminal truncated form",21-243,223,7.24,9.045,6,,5.35
+ARM_T2_GPR183__CTSG__DECOY_15-237,T2,decoy,GPR183,CTSG,"decoy cut matched to Cathepsin G, C-terminal truncated form",33-255,223,9.63,9.665,6,11.0,5.35
+ARM_T2_GPR183__CTSG__Cathepsin-G_21-244,T2,product,GPR183,CTSG,Cathepsin G,21-244,224,7.04,8.91,6,,5.35
+ARM_T2_GPR183__CTSG__DECOY_14-237,T2,decoy,GPR183,CTSG,decoy cut matched to Cathepsin G,32-255,224,8.34,8.655,6,11.0,5.35
+"ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243",T2,product,GPR4,CTSG,"Cathepsin G, C-terminal truncated form",21-243,223,3.27,3.4050000000000002,6,,4.18
+ARM_T2_GPR4__CTSG__DECOY_15-237,T2,decoy,GPR4,CTSG,"decoy cut matched to Cathepsin G, C-terminal truncated form",33-255,223,8.76,8.995000000000001,6,11.0,4.18
+ARM_T2_GPR4__CTSG__Cathepsin-G_21-244,T2,product,GPR4,CTSG,Cathepsin G,21-244,224,3.55,3.695,6,,4.18
+ARM_T2_GPR4__CTSG__DECOY_14-237,T2,decoy,GPR4,CTSG,decoy cut matched to Cathepsin G,32-255,224,11.37,11.655,6,11.0,4.18
+ARM_T2_GPR183__CTSG__PRECURSOR,T2,precursor,GPR183,CTSG,PRECURSOR (the v2 construct),19-255,237,5.34,5.865,6,,5.35
+ARM_T2_GPR4__CTSG__PRECURSOR,T2,precursor,GPR4,CTSG,PRECURSOR (the v2 construct),19-255,237,4.14,4.359999999999999,6,,4.18
+ARM_T2_GPR139__KNG1__Kininogen-1-light-chain_390-644,T2,product,GPR139,KNG1,Kininogen-1 light chain,390-644,255,5.76,6.89,6,,4.99
+ARM_T2_GPR139__KNG1__DECOY_260-514,T2,decoy,GPR139,KNG1,decoy cut matched to Kininogen-1 light chain,278-532,255,4.66,4.855,6,98.0,4.99
+ARM_T2_GPR33__CEACAM8__Cell-adhesion-molecule-C_35-320,T2,product,GPR33,CEACAM8,Cell adhesion molecule CEACAM8,35-320,286,6.35,6.6,6,,5.69
+ARM_T2_GPR33__CEACAM8__DECOY_30-315,T2,decoy,GPR33,CEACAM8,decoy cut matched to Cell adhesion molecule CEACAM8,64-349,286,21.57,22.205,6,29.0,5.69
+ARM_T2_GPR139__LEFTY2__Left-right-determination_77-366,T2,product,GPR139,LEFTY2,Left-right determination factor 2,77-366,290,4.27,4.720000000000001,6,,5.45
+ARM_T2_GPR139__LEFTY2__DECOY_1-290,T2,decoy,GPR139,LEFTY2,decoy cut matched to Left-right determination factor 2,22-311,290,11.98,12.399999999999999,6,55.0,5.45
+ARM_T2_GPR33__CEACAM8__PRECURSOR,T2,precursor,GPR33,CEACAM8,PRECURSOR (the v2 construct),35-349,315,5.68,5.925000000000001,6,,5.69
+ARM_T2_GPR139__LEFTY2__PRECURSOR,T2,precursor,GPR139,LEFTY2,PRECURSOR (the v2 construct),22-366,345,6.2,7.1899999999999995,6,,5.45
+ARM_T2_GPR32__INHA__PRECURSOR,T2,precursor,GPR32,INHA,PRECURSOR (the v2 construct),19-366,348,5.57,5.72,6,,5.22
+ARM_T2_GPR139__KNG1__Kininogen-1-heavy-chain_19-380,T2,product,GPR139,KNG1,Kininogen-1 heavy chain,19-380,362,16.63,16.79,6,,4.99
+ARM_T2_GPR139__KNG1__DECOY_160-521,T2,decoy,GPR139,KNG1,decoy cut matched to Kininogen-1 heavy chain,178-539,362,4.88,5.05,6,105.0,4.99
+ARM_T2_GPR141__PLAU__Urokinase-type-plasminog_21-431,T2,product,GPR141,PLAU,Urokinase-type plasminogen activator,21-431,411,3.87,4.01,6,,3.84
+ARM_T2_GPR141__PLAU__PRECURSOR,T2,precursor,GPR141,PLAU,PRECURSOR (the v2 construct),21-431,411,3.94,4.0649999999999995,6,,3.84
+ARM_T2_GPR37__EFNA4__Ephrin-A4_26-170,T2,product,GPR37,EFNA4,Ephrin-A4,26-170,145,10.12,11.24,6,,5.4
+ARM_T2_GPR37__EFNA4__DECOY_32-176,T2,decoy,GPR37,EFNA4,decoy cut matched to Ephrin-A4,57-201,145,5.92,7.95,6,31.0,5.4
+ARM_T2_GPR37__EFNA4__PRECURSOR,T2,precursor,GPR37,EFNA4,PRECURSOR (the v2 construct),26-201,176,5.22,5.34,6,,5.4
+ARM_T2_GPR31__BMP6__PRECURSOR,T2,precursor,GPR31,BMP6,PRECURSOR (the v2 construct),21-513,493,5.18,5.46,6,,5.2
+ARM_T2_MRGPRD__BMP6__PRECURSOR,T2,precursor,MRGPRD,BMP6,PRECURSOR (the v2 construct),21-513,493,6.25,6.93,6,,4.58
+ARM_T2_GPR39__FGB__Fibrinogen-beta-chain_45-491,T2,product,GPR39,FGB,Fibrinogen beta chain,45-491,447,8.19,9.685,6,,5.66
+ARM_T2_GPR39__FGB__DECOY_7-453,T2,decoy,GPR39,FGB,decoy cut matched to Fibrinogen beta chain,37-483,447,9.76,11.93,6,6.0,5.66
+ARM_T2_GPR39__FGB__PRECURSOR,T2,precursor,GPR39,FGB,PRECURSOR (the v2 construct),31-491,461,5.65,5.744999999999999,6,,5.66
+ARM_T2_GPR139__KNG1__Kininogen-1_19-644,T2,product,GPR139,KNG1,Kininogen-1,19-644,626,5.13,5.52,6,,4.99
+ARM_T2_GPR139__KNG1__PRECURSOR,T2,precursor,GPR139,KNG1,PRECURSOR (the v2 construct),19-644,626,5.26,5.800000000000001,6,,4.99
+ARM_T2_GPR39__FGA__Fibrinogen-alpha-chain_36-866,T2,product,GPR39,FGA,Fibrinogen alpha chain,36-866,831,4.69,4.75,6,,4.5
+ARM_T2_GPR39__FGA__DECOY_8-838,T2,decoy,GPR39,FGA,decoy cut matched to Fibrinogen alpha chain,27-857,831,16.57,16.685000000000002,6,7.0,4.5
+ARM_T2_GPR39__FGA__PRECURSOR,T2,precursor,GPR39,FGA,PRECURSOR (the v2 construct),20-866,847,17.15,17.53,6,,4.5

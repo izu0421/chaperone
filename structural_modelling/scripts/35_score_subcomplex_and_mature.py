@@ -120,7 +120,8 @@ def main() -> None:
     # two manifests, one output directory: the controls fold on their own GPU so
     # they do not sit behind the 2,600-token subcomplexes in one queue.
     man = pd.concat([pd.read_csv(ROOT / "work" / f) for f in
-                     ("subcomplex_manifest.csv", "mature_control_manifest.csv")
+                     ("subcomplex_manifest.csv", "mature_control_manifest.csv",
+                      "baseline_manifest.csv")
                      if (ROOT / "work" / f).exists()], ignore_index=True)
     arm = dict(zip(man.job, man.arm))
     global GATE
@@ -128,7 +129,8 @@ def main() -> None:
                       )["gate"]["pae_min_AB_max"]
     targets, meta = [], []
     for job in man.job:
-        jd = OUT / job
+        # the depth-matched baseline folds into its own directory
+        jd = (ROOT / "results" / "baseline_out" / job) if job.startswith("X_") else (OUT / job)
         if not jd.is_dir():
             continue
         for sd in seed_dirs(jd):
@@ -293,6 +295,49 @@ def main() -> None:
                          "exclude a destructive effect below that -- the candidates' "
                          "%.0f%% is above it.", kb, nb, 100 * hi, 100 * kc / max(1, nc))
 
+    # ---- the comparison that actually attributes the construct --------------
+    # pae_full comes from the screen, which folded with an UNFILTERED alignment;
+    # this arm's is hhfiltered and a median 7.5x shallower. Those are two changes,
+    # and the first version of this arm gave the cut credit for both. X_ is the
+    # same pair, same alignment, same draws, UNCUT.
+    base = best[best.arm.eq("X_baseline")].copy()
+    if len(base):
+        base["pair"] = base.job.str.replace("X_", "", regex=False)
+        bm = dict(zip(base.pair, base.pae_min_AB))
+        rp = ROOT / "results" / "rescue_per_job.csv"
+        if rp.exists():
+            r = pd.read_csv(rp)
+            r = r[r.arm.eq("A_multiseed")]
+            for j, v in zip(r.job.str.replace("A_", "", regex=False), r.pae_seed1):
+                bm.setdefault(j, v)
+        M2 = best[best.arm.eq("M_mature")].copy()
+        M2["pair"] = M2.job.str.replace("M_", "", regex=False)
+        M2["pae_matched"] = M2.pair.map(bm)
+        k = M2[M2.pae_matched.notna()]
+        if len(k) >= 6:
+            from scipy.stats import wilcoxon
+            a = wilcoxon(k.pae_matched, k.pae_full)
+            b = wilcoxon(k.pae_min_AB, k.pae_matched)
+            c = wilcoxon(k.pae_min_AB, k.pae_full)
+            log.info("\nATTRIBUTING THE CHANGE -- %d pairs with all three folds", len(k))
+            log.info("  screen, deep alignment, full length   median %5.2f   >8 A: %2d",
+                     k.pae_full.median(), int((k.pae_full > 8).sum()))
+            log.info("  this arm's alignment, full length     median %5.2f   >8 A: %2d",
+                     k.pae_matched.median(), int((k.pae_matched > 8).sum()))
+            log.info("  this arm's alignment, mature chain    median %5.2f   >8 A: %2d",
+                     k.pae_min_AB.median(), int((k.pae_min_AB > 8).sum()))
+            log.info("     alignment alone   %+.2f A  Wilcoxon p = %.4f",
+                     (k.pae_matched - k.pae_full).median(), a.pvalue)
+            log.info("     THE CUT, matched  %+.2f A  p = %.4f%s",
+                     (k.pae_min_AB - k.pae_matched).median(), b.pvalue,
+                     "" if b.pvalue < 0.05 else "   <- not significant")
+            log.info("     both together     %+.2f A  p = %.4f",
+                     (k.pae_min_AB - k.pae_full).median(), c.pvalue)
+            already = k[(k.pae_min_AB > 8) & (k.pae_matched > 8)]
+            log.info("  of the %d pairs this arm calls collapsed, %d were ALREADY above 8 A "
+                     "at full length on the same alignment",
+                     int((k.pae_min_AB > 8).sum()), len(already))
+
     # ---- arm S: is the candidate interface a face the real assembly buries? -----
     S = best[best.arm.eq("S_subcomplex")]
     if len(S):
@@ -303,6 +348,40 @@ def main() -> None:
             log.info("  %-28s %d chains  pae %5.2f (two-chain %5.2f)  %s",
                      r.job.replace("S_", ""), int(r.n_chain), r.pae_min_AB,
                      r.pae_full, v)
+    # The arm's verdict, against the DEPTH-MATCHED baseline rather than the
+    # screen's number. Three outcomes, and the middle one is new: a pair can
+    # fail at full length on this alignment, in which case the cut is not what
+    # broke it and this arm attributes nothing to the construct either way.
+    bl = {}
+    _b = best[best.arm.eq("X_baseline")]
+    if len(_b):
+        bl = dict(zip(_b.job.str.replace("X_", "", regex=False), _b.pae_min_AB))
+    _rp = ROOT / "results" / "rescue_per_job.csv"
+    if _rp.exists():
+        _r = pd.read_csv(_rp)
+        for j, v in zip(_r[_r.arm.eq("A_multiseed")].job.str.replace("A_", "", regex=False),
+                        _r[_r.arm.eq("A_multiseed")].pae_seed1):
+            bl.setdefault(j, v)
+    mverd = {}
+    for r in best[best.arm.eq("M_mature")].itertuples():
+        pair = r.job.replace("M_", "")
+        base_pae = bl.get(pair, np.nan)
+        z = mz.get(r.job, {})
+        if z.get("partner_soluble") and z.get("rec_cyto", 0) >= 0.3:
+            mverd[r.job] = f"FAIL -- cytoplasmic face, partner is secreted"
+        elif pd.isna(base_pae):
+            mverd[r.job] = "no depth-matched baseline yet"
+        elif base_pae > 8:
+            mverd[r.job] = (f"not attributable -- fails uncut too "
+                            f"({base_pae:.2f} A on the same alignment)")
+        elif r.pae_min_AB <= GATE:
+            mverd[r.job] = "PASS"
+        elif r.pae_min_AB <= 8:
+            mverd[r.job] = "weakened"
+        else:
+            mverd[r.job] = "FAIL -- interface lost on cutting"
+    best["mature_verdict"] = best.job.map(mverd)
+    best["pae_matched_baseline"] = [bl.get(str(j).replace("M_", ""), np.nan) for j in best.job]
     best["rec_cyto"] = [mz.get(j, {}).get("rec_cyto", np.nan) for j in best.job]
     best["impossible_face"] = [bool(mz.get(j, {}).get("partner_soluble")
                                     and mz.get(j, {}).get("rec_cyto", 0) >= 0.3)

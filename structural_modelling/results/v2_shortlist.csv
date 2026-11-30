@@ -1,0 +1,75 @@
+receptor,partner,construct,pae_min_AB,iptm,partner_construct,reachable,refold,status
+GPR45,GABRG2,ectodomain,1.77,0.76,n/a,reachable,not built,CLEAN
+GPR141,IL21R,ectodomain,1.85,0.74,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+MRGPRX1,CD226,ectodomain,2.08,0.69,n/a,reachable,not built,CLEAN
+MRGPRX2,GNRH2,mature,2.17,0.64,undecided,reachable,scored,PENDING construct
+GPR83,GRIA4,ectodomain,2.22,0.58,n/a,reachable,not built,CLEAN
+GPR12,GABRB2,ectodomain,2.24,0.61,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR101,GRIK2,ectodomain,2.25,0.61,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR22,WNT2B,asis,2.3,0.67,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR151,GPR37,ectodomain,2.31,0.55,n/a,reachable,not built,CLEAN
+GPR21,FLRT2,ectodomain,2.34,0.65,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR37,RYK,ectodomain,2.34,0.59,n/a,reachable,not built,CLEAN
+GPR82,RNASET2,mature,2.39,0.67,correct,REJECT -- mostly cytoplasmic,not built,REJECTED topology
+GPRC5B,ANGPT2,mature,2.39,0.42,correct,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR161,DAG1,asis_short_ecd,2.43,0.52,n/a,REJECT -- mostly cytoplasmic,not built,REJECTED topology
+MRGPRF,VEGFC,mature,2.46,0.63,wrong molecule,reachable,in the arm,PENDING construct
+GPR139,ASIP,mature,2.5,0.55,correct,reachable,not built,CLEAN
+GPR6,GABRB2,ectodomain,2.57,0.64,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+MRGPRX2,SPX,mature,2.59,0.52,undecided,reachable,scored,PENDING construct
+GPR37L1,GFRA3,mature,2.64,0.51,wrong molecule,reachable,in the arm,PENDING construct
+GPR61,L1CAM,ectodomain,2.65,0.59,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPRC5C,IGF2,mature,2.67,0.47,undecided,REJECT -- no extracellular contact at all,scored,PENDING construct
+MRGPRX1,GHRL,mature,2.69,0.63,undecided,REJECT -- no extracellular contact at all,scored,PENDING construct
+GPRC5A,IL1RL2,ectodomain,2.7,0.36,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR151,CSF2,mature,2.7,0.72,correct,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR22,PODXL2,ectodomain,2.72,0.38,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR179,NCR3LG1,ectodomain,2.74,0.76,n/a,not measured,not built,CLEAN
+GPR25,CATSPER2,asis_short_ecd,2.81,0.66,n/a,reachable,not built,CLEAN
+GPR179,EPHA5,ectodomain,2.85,0.58,n/a,not measured,not built,CLEAN
+MRGPRF,ITGA9,ectodomain,2.88,0.51,n/a,reachable,not built,CLEAN
+GPR39,LGALS3,asis,2.91,0.5,n/a,flag -- substantially cytoplasmic,not built,CLEAN
+MRGPRF,SFRP2,mature,2.96,0.55,correct,reachable,not built,CLEAN
+GPR152,CXCL6,mature,2.98,0.46,undecided,reachable,in the arm,PENDING construct
+GPR158,NMS,mature,2.99,0.65,wrong molecule,reachable,scored,PENDING construct
+GPR87,TNFRSF21,ectodomain,3.0,0.54,n/a,REJECT -- mostly cytoplasmic,not built,REJECTED topology
+GPR82,OLR1,ectodomain,3.01,0.44,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR22,PTN,mature,3.01,0.4,correct,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR22,GABRB3,ectodomain,3.02,0.59,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR15,PTPRC,ectodomain,3.02,0.6,n/a,reachable,not built,CLEAN
+GPR152,IFNL3,mature,3.06,0.41,correct,reachable,not built,CLEAN
+GPR25,KLRG1,ectodomain,3.09,0.64,n/a,reachable,not built,CLEAN
+GPR25,CD226,ectodomain,3.11,0.61,n/a,reachable,not built,CLEAN
+GPR34,CSF1R,ectodomain,3.14,0.34,n/a,reachable,not built,CLEAN
+GPRC5A,NECTIN4,ectodomain,3.15,0.52,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR15,CLEC2D,ectodomain,3.16,0.68,n/a,reachable,not built,CLEAN
+GPR148,CFC1,mature,3.17,0.57,wrong molecule,REJECT -- no extracellular contact at all,scored,PENDING construct
+GPR179,UNC5D,ectodomain,3.19,0.65,n/a,not measured,not built,CLEAN
+GPR22,SLITRK5,ectodomain,3.2,0.44,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPRC5C,IL17RC,ectodomain,3.21,0.36,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPRC5A,NTF4,mature,3.26,0.46,wrong molecule,REJECT -- no extracellular contact at all,scored,PENDING construct
+GPR22,GLRB,ectodomain,3.28,0.56,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR158,NCR3LG1,ectodomain,3.3,0.69,n/a,reachable,not built,CLEAN
+GPR37,FZD5,ectodomain,3.31,0.47,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR75,TNFRSF21,ectodomain,3.41,0.41,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR75,APLP2,ectodomain,3.44,0.42,n/a,not measured,not built,CLEAN
+MRGPRX3,CEACAM1,ectodomain,3.52,0.55,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR62,ALCAM,ectodomain,3.56,0.5,n/a,reachable,not built,CLEAN
+GPR142,ADCYAP1,mature,3.57,0.28,undecided,reachable,scored,PENDING construct
+GPR22,EFNA5,mature,3.6,0.52,wrong molecule,REJECT -- no extracellular contact at all,scored,PENDING construct
+MRGPRX1,LHB,mature,3.61,0.47,correct,reachable,not built,CLEAN
+GPR65,HCST,asis_short_ecd,3.61,0.61,n/a,flag -- substantially cytoplasmic,not built,CLEAN
+GPR15,IL21R,ectodomain,3.63,0.61,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR32,GHRL,mature,3.63,0.42,undecided,REJECT -- no extracellular contact at all,scored,PENDING construct
+P2RY10,CD44,ectodomain,3.65,0.46,n/a,flag -- substantially cytoplasmic,not built,CLEAN
+GPR65,CD52,mature,3.67,0.59,wrong molecule,REJECT -- no extracellular contact at all,scored,PENDING construct
+GPR171,IL2,mature,3.68,0.66,correct,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR75,DAG1,asis_short_ecd,3.68,0.48,n/a,flag -- substantially cytoplasmic,not built,CLEAN
+GPR171,IL18RAP,ectodomain,3.69,0.63,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR65,CCL23,mature,3.7,0.55,undecided,REJECT -- no extracellular contact at all,in the arm,PENDING construct
+GPR132,CD70,ectodomain,3.72,0.64,n/a,REJECT -- no extracellular contact at all,not built,REJECTED topology
+GPR75,DSC2,ectodomain,3.72,0.46,n/a,not measured,not built,CLEAN
+GPR65,LAIR1,ectodomain,3.72,0.41,n/a,reachable,not built,CLEAN
+GPR160,ADGRG1,ectodomain,3.73,0.48,n/a,reachable,not built,CLEAN
+MRGPRX4,GHRL,mature,3.73,0.58,undecided,REJECT -- no extracellular contact at all,scored,PENDING construct
+GPR32,CFC1,mature,3.75,0.4,wrong molecule,REJECT -- no extracellular contact at all,scored,PENDING construct

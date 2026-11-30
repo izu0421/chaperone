@@ -48,11 +48,25 @@ MAN = ROOT / "work" / "foster_manifest.csv"
 SEEDS = [1]
 NEG_PER_POS = 5
 
+# ACTH is the only endogenous melanocortin at MC2R; alpha, beta and gamma MSH
+# have no affinity for it, because MC2R needs the ACTH-specific residues beyond
+# the shared HFRW core. MC2R also requires MRAP to reach the surface at all, and
+# MRAP is not in the fold, so even the correct ACTH pair is modelled without a
+# component its pharmacology depends on.
+MC2R_ONLY = "Corticotropin"
+
 # Targets the Guide to Pharmacology's family names do not match verbatim. Each is
 # the IUPHAR name for a receptor or family that Foster spells differently; written
 # out so a reader can check them one by one.
 MANUAL = {
     "AT1": ["AGTR1"],
+    # NOP is opioid-RELATED, not opioid: NC-IUPHAR says it "displays a distinct
+    # pharmacology" and has little or no affinity for opioid peptides. Foster's
+    # own table already separates them -- nociceptin has its own Target string
+    # "Opioid receptor (NOP)" -- so expanding "Opioid receptors" to four members
+    # labelled Leu-enkephalin, beta-endorphin and dynorphin A as agonists at a
+    # receptor none of them activates.
+    "Opioid receptors": ["OPRD1", "OPRK1", "OPRM1"],
     "UT receptor": ["UTS2R"],
     "Kappa receptor": ["OPRK1"],
     "Opioid receptor (NOP)": ["OPRL1"],
@@ -71,6 +85,31 @@ def labels() -> None:
     """Resolve Foster's targets to genes and write the labelled pair list."""
     g = pd.read_csv(BENCH / "gtopdb_targets.csv", skiprows=1, low_memory=False)
     g = g[g.Type.astype(str).str.contains("gpcr", case=False, na=False)]
+    # IUPHAR writes a non-functional receptor's name in LOWER CASE: "y6 receptor"
+    # against "Y5 receptor". That convention is in the file, so the pseudogenes
+    # can be dropped from the source rather than from a hand-written list. It
+    # catches NPY6RP, whose UniProt entry says in as many words that it "is
+    # unable to bind pancreatic polypeptide (PP), neuropeptide Y (NPY), or
+    # peptide YY (PYY)" -- precisely the three peptides it had been given as
+    # positives.
+    tname = g["Target name"].astype(str).str.replace(r"<[^>]+>", "", regex=True)
+    sub = tname.str.extract(r"^([A-Za-z0-9]+)\s+receptor", expand=False)
+    # The lower-case convention applies to a SUBTYPE CODE, "y6" against "Y5",
+    # not to a descriptive name. A first pass matched any lower-case first word
+    # and dropped 28 working receptors -- apelin, ghrelin, kisspeptin, motilin,
+    # glucagon, secretin and the eight metabotropic glutamate receptors -- which
+    # is a far worse error than the one it was fixing. A subtype code carries a
+    # digit and is short.
+    is_code = sub.notna() & sub.str.match(r"^[A-Za-z]{1,3}[0-9]+[A-Za-z]?$")
+    nonfunctional = set(g.loc[is_code & sub.str.match(r"^[a-z]"), "HGNC symbol"].dropna())
+    pseudo = set(g.loc[g["HGNC name"].astype(str).str.contains("pseudogene", case=False,
+                                                               na=False), "HGNC symbol"].dropna())
+    drop = nonfunctional | pseudo
+    if drop:
+        log.info("dropping %d receptors the source marks as non-functional or pseudogenes: %s",
+                 len(drop), sorted(drop))
+    g = g[~g["HGNC symbol"].isin(drop)]
+    subtype_of = dict(zip(g["HGNC symbol"], sub[g.index]))
     fam = {norm(k): v for k, v in
            g.groupby("Family name")["HGNC symbol"]
             .apply(lambda s: sorted(set(s.dropna()))).items()}
@@ -85,9 +124,21 @@ def labels() -> None:
         n = norm(tgt)
         if n in fam:
             return fam[n], "gtopdb family"
+        # The parenthetical is where Foster enumerated WHICH subtypes they meant:
+        # "Neuropeptide Y receptors (Y1 Y2 Y4 Y5)", "Bombesin receptors (BB1 and
+        # BB2)". Deleting it turned an explicit 4-member list into a 5-member
+        # family and an explicit 2-member list into a 3-member one, which wrote
+        # six positives for receptors the source text had ruled out. Parse it.
+        paren = re.search(r"\((.*?)\)", str(tgt))
         n2 = norm(re.sub(r"\(.*?\)", "", str(tgt)))
         if n2 in fam:
-            return fam[n2], "gtopdb family"
+            genes = fam[n2]
+            if paren:
+                want = {w for w in re.split(r"[^A-Za-z0-9]+", paren.group(1)) if w and w.lower() != "and"}
+                keep = [g for g in genes if subtype_of.get(g) in want]
+                if keep:
+                    return keep, f"gtopdb family, subtypes {sorted(want)}"
+            return genes, "gtopdb family"
         if str(tgt).strip().upper() in symbols:
             return [str(tgt).strip().upper()], "gene symbol"
         cand = [v for k, v in fam.items() if n in k or k in n]
@@ -103,6 +154,9 @@ def labels() -> None:
         if not genes:
             miss.append(tgt); continue
         for gene in genes:
+            if gene == "MC2R" and MC2R_ONLY.lower() not in str(
+                    getattr(r, "Peptide Name", "")).lower():
+                continue
             rows.append({"peptide": getattr(r, "_5", None) or getattr(r, "Peptide Name", ""),
                          "pep_ref": getattr(r, "_1", None),
                          "pep_acc": getattr(r, "Protein Acccession", ""),
