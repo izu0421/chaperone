@@ -149,460 +149,6 @@
    ]
   ]
  },
- "ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35": {
-  "file": "s/ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35.pdb",
-  "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Every one of the 24 receptor contacts lies on the cytoplasmic face or inside the membrane (22 cytoplasmic, 2 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>Construct arm.</b> Folded as Fibrinopeptide A, 16 residues: <b>2.37 \u00c5</b> interface PAE pooled over three seeds, against 16.63 for the precursor the screen folded and 22.24 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
-  "stage": "verdict",
-  "label": "GPR39 + FGA",
-  "receptor": "GPR39",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   62,
-   63,
-   64,
-   65,
-   68,
-   72,
-   133,
-   136,
-   137,
-   143,
-   144,
-   273,
-   274,
-   276,
-   277,
-   280,
-   281,
-   284,
-   347,
-   348,
-   349,
-   350,
-   351,
-   353
-  ],
-  "n_contacts": 24,
-  "spans": {
-   "CYT": [
-    62,
-    63,
-    64,
-    65,
-    68,
-    133,
-    136,
-    137,
-    143,
-    144,
-    273,
-    274,
-    276,
-    277,
-    280,
-    281,
-    347,
-    348,
-    349,
-    350,
-    351,
-    353
-   ],
-   "TM": [
-    72,
-    284
-   ]
-  },
-  "tm_contacts": 2,
-  "cyt_contacts": 22,
-  "ext_contacts": 0,
-  "spans_both_faces": false,
-  "is_ppi": true,
-  "partner_residues": 16,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    -5.79,
-    -36.39,
-    4.9
-   ],
-   "cyt": [
-    6.44,
-    27.25,
-    -5.33
-   ]
-  },
-  "tm_spans": [
-   [
-    35,
-    55
-   ],
-   [
-    70,
-    89
-   ],
-   [
-    110,
-    131
-   ],
-   [
-    152,
-    172
-   ],
-   [
-    218,
-    242
-   ],
-   [
-    284,
-    305
-   ],
-   [
-    324,
-    344
-   ]
-  ]
- },
- "ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120": {
-  "file": "s/ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120.pdb",
-  "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Every one of the 18 receptor contacts lies on the cytoplasmic face or inside the membrane (9 cytoplasmic, 9 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>Construct arm.</b> Folded as CCL23(27-99), 73 residues: <b>2.62 \u00c5</b> interface PAE pooled over three seeds, against 3.60 for the precursor the screen folded and 10.95 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
-  "stage": "verdict",
-  "label": "GPR65 + CCL23",
-  "receptor": "GPR65",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   115,
-   116,
-   117,
-   119,
-   120,
-   123,
-   126,
-   210,
-   212,
-   213,
-   214,
-   215,
-   216,
-   217,
-   220,
-   223,
-   224,
-   295
-  ],
-  "n_contacts": 18,
-  "spans": {
-   "TM": [
-    115,
-    116,
-    117,
-    210,
-    212,
-    217,
-    220,
-    223,
-    224
-   ],
-   "CYT": [
-    119,
-    120,
-    123,
-    126,
-    213,
-    214,
-    215,
-    216,
-    295
-   ]
-  },
-  "tm_contacts": 9,
-  "cyt_contacts": 9,
-  "ext_contacts": 0,
-  "spans_both_faces": false,
-  "is_ppi": true,
-  "partner_residues": 73,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    26.45,
-    -20.36,
-    -0.66
-   ],
-   "cyt": [
-    -8.83,
-    15.34,
-    -18.74
-   ]
-  },
-  "tm_spans": [
-   [
-    6,
-    42
-   ],
-   [
-    47,
-    77
-   ],
-   [
-    83,
-    118
-   ],
-   [
-    127,
-    153
-   ],
-   [
-    175,
-    212
-   ],
-   [
-    217,
-    252
-   ],
-   [
-    265,
-    293
-   ]
-  ]
- },
- "ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44": {
-  "file": "s/ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44.pdb",
-  "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Every one of the 22 receptor contacts lies on the cytoplasmic face or inside the membrane (17 cytoplasmic, 5 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>Construct arm.</b> Folded as Fibrinopeptide B, 14 residues: <b>2.93 \u00c5</b> interface PAE pooled over three seeds, against 5.02 for the precursor the screen folded and 18.16 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
-  "stage": "verdict",
-  "label": "GPR39 + FGB",
-  "receptor": "GPR39",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   62,
-   63,
-   64,
-   65,
-   68,
-   72,
-   129,
-   133,
-   136,
-   137,
-   245,
-   273,
-   274,
-   277,
-   281,
-   284,
-   285,
-   344,
-   347,
-   349,
-   350,
-   353
-  ],
-  "n_contacts": 22,
-  "spans": {
-   "CYT": [
-    62,
-    63,
-    64,
-    65,
-    68,
-    133,
-    136,
-    137,
-    245,
-    273,
-    274,
-    277,
-    281,
-    347,
-    349,
-    350,
-    353
-   ],
-   "TM": [
-    72,
-    129,
-    284,
-    285,
-    344
-   ]
-  },
-  "tm_contacts": 5,
-  "cyt_contacts": 17,
-  "ext_contacts": 0,
-  "spans_both_faces": false,
-  "is_ppi": true,
-  "partner_residues": 14,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    -9.04,
-    -36.13,
-    1.07
-   ],
-   "cyt": [
-    7.94,
-    27.88,
-    -2.06
-   ]
-  },
-  "tm_spans": [
-   [
-    35,
-    55
-   ],
-   [
-    70,
-    89
-   ],
-   [
-    110,
-    131
-   ],
-   [
-    152,
-    172
-   ],
-   [
-    218,
-    242
-   ],
-   [
-    284,
-    305
-   ],
-   [
-    324,
-    344
-   ]
-  ]
- },
- "ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103": {
-  "file": "s/ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103.pdb",
-  "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Every one of the 23 receptor contacts lies on the cytoplasmic face or inside the membrane (21 cytoplasmic, 2 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>Construct arm.</b> Folded as Cholecystokinin-8, 8 residues: <b>2.96 \u00c5</b> interface PAE pooled over three seeds, against 4.96 for the precursor the screen folded and 7.07 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
-  "stage": "verdict",
-  "label": "GPR45 + CCK",
-  "receptor": "GPR45",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   65,
-   67,
-   68,
-   69,
-   70,
-   73,
-   128,
-   131,
-   132,
-   135,
-   141,
-   143,
-   258,
-   261,
-   262,
-   264,
-   265,
-   268,
-   269,
-   327,
-   328,
-   329,
-   330
-  ],
-  "n_contacts": 23,
-  "spans": {
-   "CYT": [
-    65,
-    67,
-    68,
-    69,
-    70,
-    73,
-    131,
-    132,
-    135,
-    141,
-    143,
-    258,
-    261,
-    262,
-    264,
-    265,
-    268,
-    327,
-    328,
-    329,
-    330
-   ],
-   "TM": [
-    128,
-    269
-   ]
-  },
-  "tm_contacts": 2,
-  "cyt_contacts": 21,
-  "ext_contacts": 0,
-  "spans_both_faces": false,
-  "is_ppi": true,
-  "partner_residues": 8,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    -21.22,
-    14.44,
-    19.72
-   ],
-   "cyt": [
-    14.28,
-    -13.08,
-    -15.18
-   ]
-  },
-  "tm_spans": [
-   [
-    39,
-    59
-   ],
-   [
-    76,
-    96
-   ],
-   [
-    110,
-    130
-   ],
-   [
-    150,
-    170
-   ],
-   [
-    199,
-    219
-   ],
-   [
-    269,
-    289
-   ],
-   [
-    306,
-    326
-   ]
-  ]
- },
  "ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116": {
   "file": "s/ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116.pdb",
   "role": "protein-confirmed",
@@ -1208,6 +754,460 @@
    [
     257,
     283
+   ]
+  ]
+ },
+ "ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35": {
+  "file": "s/ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35.pdb",
+  "role": "protein-rejected",
+  "why": "<b>Construct arm, vetoed on topology.</b> As Fibrinopeptide A it reaches 2.37 \u00c5 across three seeds and beats both its precursor (16.63) and its decoy (22.24) \u2014 so the molecule test passes. But all 24 receptor contacts sit on the cytoplasmic side (22 annotated cytoplasmic, 2 transmembrane, 0 extracellular) and none reaches the outer half of the membrane (mean position 0.17 on a 0\u20131 axis from the cytoplasmic face to the extracellular one). A secreted peptide cannot bind there; a G protein does. The arm never asked where the interface was.",
+  "stage": "verdict",
+  "label": "GPR39 + FGA",
+  "receptor": "GPR39",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   62,
+   63,
+   64,
+   65,
+   68,
+   72,
+   133,
+   136,
+   137,
+   143,
+   144,
+   273,
+   274,
+   276,
+   277,
+   280,
+   281,
+   284,
+   347,
+   348,
+   349,
+   350,
+   351,
+   353
+  ],
+  "n_contacts": 24,
+  "spans": {
+   "CYT": [
+    62,
+    63,
+    64,
+    65,
+    68,
+    133,
+    136,
+    137,
+    143,
+    144,
+    273,
+    274,
+    276,
+    277,
+    280,
+    281,
+    347,
+    348,
+    349,
+    350,
+    351,
+    353
+   ],
+   "TM": [
+    72,
+    284
+   ]
+  },
+  "tm_contacts": 2,
+  "cyt_contacts": 22,
+  "ext_contacts": 0,
+  "spans_both_faces": false,
+  "is_ppi": true,
+  "partner_residues": 16,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    -5.79,
+    -36.39,
+    4.9
+   ],
+   "cyt": [
+    6.44,
+    27.25,
+    -5.33
+   ]
+  },
+  "tm_spans": [
+   [
+    35,
+    55
+   ],
+   [
+    70,
+    89
+   ],
+   [
+    110,
+    131
+   ],
+   [
+    152,
+    172
+   ],
+   [
+    218,
+    242
+   ],
+   [
+    284,
+    305
+   ],
+   [
+    324,
+    344
+   ]
+  ]
+ },
+ "ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120": {
+  "file": "s/ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120.pdb",
+  "role": "protein-rejected",
+  "why": "<b>Construct arm, vetoed on topology.</b> As CCL23(27-99) it reaches 2.62 \u00c5 across three seeds and beats both its precursor (3.60) and its decoy (10.95) \u2014 so the molecule test passes. But all 18 receptor contacts sit on the cytoplasmic side (9 annotated cytoplasmic, 9 transmembrane, 0 extracellular) and none reaches the outer half of the membrane (mean position 0.19 on a 0\u20131 axis from the cytoplasmic face to the extracellular one). A secreted peptide cannot bind there; a G protein does. The arm never asked where the interface was.",
+  "stage": "verdict",
+  "label": "GPR65 + CCL23",
+  "receptor": "GPR65",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   115,
+   116,
+   117,
+   119,
+   120,
+   123,
+   126,
+   210,
+   212,
+   213,
+   214,
+   215,
+   216,
+   217,
+   220,
+   223,
+   224,
+   295
+  ],
+  "n_contacts": 18,
+  "spans": {
+   "TM": [
+    115,
+    116,
+    117,
+    210,
+    212,
+    217,
+    220,
+    223,
+    224
+   ],
+   "CYT": [
+    119,
+    120,
+    123,
+    126,
+    213,
+    214,
+    215,
+    216,
+    295
+   ]
+  },
+  "tm_contacts": 9,
+  "cyt_contacts": 9,
+  "ext_contacts": 0,
+  "spans_both_faces": false,
+  "is_ppi": true,
+  "partner_residues": 73,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    26.45,
+    -20.36,
+    -0.66
+   ],
+   "cyt": [
+    -8.83,
+    15.34,
+    -18.74
+   ]
+  },
+  "tm_spans": [
+   [
+    6,
+    42
+   ],
+   [
+    47,
+    77
+   ],
+   [
+    83,
+    118
+   ],
+   [
+    127,
+    153
+   ],
+   [
+    175,
+    212
+   ],
+   [
+    217,
+    252
+   ],
+   [
+    265,
+    293
+   ]
+  ]
+ },
+ "ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44": {
+  "file": "s/ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44.pdb",
+  "role": "protein-rejected",
+  "why": "<b>Construct arm, vetoed on topology.</b> As Fibrinopeptide B it reaches 2.93 \u00c5 across three seeds and beats both its precursor (5.02) and its decoy (18.16) \u2014 so the molecule test passes. But all 22 receptor contacts sit on the cytoplasmic side (17 annotated cytoplasmic, 5 transmembrane, 0 extracellular) and none reaches the outer half of the membrane (mean position 0.20 on a 0\u20131 axis from the cytoplasmic face to the extracellular one). A secreted peptide cannot bind there; a G protein does. The arm never asked where the interface was.",
+  "stage": "verdict",
+  "label": "GPR39 + FGB",
+  "receptor": "GPR39",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   62,
+   63,
+   64,
+   65,
+   68,
+   72,
+   129,
+   133,
+   136,
+   137,
+   245,
+   273,
+   274,
+   277,
+   281,
+   284,
+   285,
+   344,
+   347,
+   349,
+   350,
+   353
+  ],
+  "n_contacts": 22,
+  "spans": {
+   "CYT": [
+    62,
+    63,
+    64,
+    65,
+    68,
+    133,
+    136,
+    137,
+    245,
+    273,
+    274,
+    277,
+    281,
+    347,
+    349,
+    350,
+    353
+   ],
+   "TM": [
+    72,
+    129,
+    284,
+    285,
+    344
+   ]
+  },
+  "tm_contacts": 5,
+  "cyt_contacts": 17,
+  "ext_contacts": 0,
+  "spans_both_faces": false,
+  "is_ppi": true,
+  "partner_residues": 14,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    -9.04,
+    -36.13,
+    1.07
+   ],
+   "cyt": [
+    7.94,
+    27.88,
+    -2.06
+   ]
+  },
+  "tm_spans": [
+   [
+    35,
+    55
+   ],
+   [
+    70,
+    89
+   ],
+   [
+    110,
+    131
+   ],
+   [
+    152,
+    172
+   ],
+   [
+    218,
+    242
+   ],
+   [
+    284,
+    305
+   ],
+   [
+    324,
+    344
+   ]
+  ]
+ },
+ "ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103": {
+  "file": "s/ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103.pdb",
+  "role": "protein-rejected",
+  "why": "<b>Construct arm, vetoed on topology.</b> As Cholecystokinin-8 it reaches 2.96 \u00c5 across three seeds and beats both its precursor (4.96) and its decoy (7.07) \u2014 so the molecule test passes. But all 23 receptor contacts sit on the cytoplasmic side (21 annotated cytoplasmic, 2 transmembrane, 0 extracellular) and none reaches the outer half of the membrane (mean position 0.21 on a 0\u20131 axis from the cytoplasmic face to the extracellular one). A secreted peptide cannot bind there; a G protein does. The arm never asked where the interface was.",
+  "stage": "verdict",
+  "label": "GPR45 + CCK",
+  "receptor": "GPR45",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   65,
+   67,
+   68,
+   69,
+   70,
+   73,
+   128,
+   131,
+   132,
+   135,
+   141,
+   143,
+   258,
+   261,
+   262,
+   264,
+   265,
+   268,
+   269,
+   327,
+   328,
+   329,
+   330
+  ],
+  "n_contacts": 23,
+  "spans": {
+   "CYT": [
+    65,
+    67,
+    68,
+    69,
+    70,
+    73,
+    131,
+    132,
+    135,
+    141,
+    143,
+    258,
+    261,
+    262,
+    264,
+    265,
+    268,
+    327,
+    328,
+    329,
+    330
+   ],
+   "TM": [
+    128,
+    269
+   ]
+  },
+  "tm_contacts": 2,
+  "cyt_contacts": 21,
+  "ext_contacts": 0,
+  "spans_both_faces": false,
+  "is_ppi": true,
+  "partner_residues": 8,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    -21.22,
+    14.44,
+    19.72
+   ],
+   "cyt": [
+    14.28,
+    -13.08,
+    -15.18
+   ]
+  },
+  "tm_spans": [
+   [
+    39,
+    59
+   ],
+   [
+    76,
+    96
+   ],
+   [
+    110,
+    130
+   ],
+   [
+    150,
+    170
+   ],
+   [
+    199,
+    219
+   ],
+   [
+    269,
+    289
+   ],
+   [
+    306,
+    326
    ]
   ]
  },
