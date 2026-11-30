@@ -151,8 +151,8 @@
  },
  "ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35": {
   "file": "s/ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35.pdb",
-  "role": "protein-confirmed",
-  "why": "<b>Construct arm.</b> Folded as Fibrinopeptide A, 16 residues: <b>2.37 \u00c5</b> interface PAE pooled over three seeds, against 16.63 for the precursor the screen folded and 22.24 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
+  "role": "protein-rejected",
+  "why": "<b>Vetoed on topology.</b> Every one of the 24 receptor contacts lies on the cytoplasmic face or inside the membrane (22 cytoplasmic, 2 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>Construct arm.</b> Folded as Fibrinopeptide A, 16 residues: <b>2.37 \u00c5</b> interface PAE pooled over three seeds, against 16.63 for the precursor the screen folded and 22.24 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
   "stage": "verdict",
   "label": "GPR39 + FGA",
   "receptor": "GPR39",
@@ -269,8 +269,8 @@
  },
  "ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120": {
   "file": "s/ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120.pdb",
-  "role": "protein-confirmed",
-  "why": "<b>Construct arm.</b> Folded as CCL23(27-99), 73 residues: <b>2.62 \u00c5</b> interface PAE pooled over three seeds, against 3.60 for the precursor the screen folded and 10.95 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
+  "role": "protein-rejected",
+  "why": "<b>Vetoed on topology.</b> Every one of the 18 receptor contacts lies on the cytoplasmic face or inside the membrane (9 cytoplasmic, 9 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>Construct arm.</b> Folded as CCL23(27-99), 73 residues: <b>2.62 \u00c5</b> interface PAE pooled over three seeds, against 3.60 for the precursor the screen folded and 10.95 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
   "stage": "verdict",
   "label": "GPR65 + CCL23",
   "receptor": "GPR65",
@@ -375,8 +375,8 @@
  },
  "ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44": {
   "file": "s/ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44.pdb",
-  "role": "protein-confirmed",
-  "why": "<b>Construct arm.</b> Folded as Fibrinopeptide B, 14 residues: <b>2.93 \u00c5</b> interface PAE pooled over three seeds, against 5.02 for the precursor the screen folded and 18.16 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
+  "role": "protein-rejected",
+  "why": "<b>Vetoed on topology.</b> Every one of the 22 receptor contacts lies on the cytoplasmic face or inside the membrane (17 cytoplasmic, 5 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>Construct arm.</b> Folded as Fibrinopeptide B, 14 residues: <b>2.93 \u00c5</b> interface PAE pooled over three seeds, against 5.02 for the precursor the screen folded and 18.16 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
   "stage": "verdict",
   "label": "GPR39 + FGB",
   "receptor": "GPR39",
@@ -489,8 +489,8 @@
  },
  "ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103": {
   "file": "s/ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103.pdb",
-  "role": "protein-confirmed",
-  "why": "<b>Construct arm.</b> Folded as Cholecystokinin-8, 8 residues: <b>2.96 \u00c5</b> interface PAE pooled over three seeds, against 4.96 for the precursor the screen folded and 7.07 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
+  "role": "protein-rejected",
+  "why": "<b>Vetoed on topology.</b> Every one of the 23 receptor contacts lies on the cytoplasmic face or inside the membrane (21 cytoplasmic, 2 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>Construct arm.</b> Folded as Cholecystokinin-8, 8 residues: <b>2.96 \u00c5</b> interface PAE pooled over three seeds, against 4.96 for the precursor the screen folded and 7.07 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
   "stage": "verdict",
   "label": "GPR45 + CCK",
   "receptor": "GPR45",
@@ -3357,8 +3357,8 @@
  },
  "GPR22__CLSTN1": {
   "file": "s/GPR22__CLSTN1.pdb",
-  "role": "protein-confirmed",
-  "why": "<b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.49). No prior record of this pair exists: STRING found nothing, CellPhoneDB found nothing, and PubMed returned 0 co-mentions. The pair is biologically plausible, since both are plasma-membrane proteins per UniProt and both are present in brain (GPR22 RNA is enhanced in excitatory and inhibitory neurons;",
+  "role": "protein-rejected",
+  "why": "<b>Vetoed on topology.</b> Every one of the 56 receptor contacts lies on the cytoplasmic face or inside the membrane (56 cytoplasmic, 0 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.49). No prior record of this pair exists: STRING found nothing, CellPhoneDB found nothing, and PubMed returned 0 co-mentions. The pair is biologically plausible, since both are plasma-membrane proteins per UniProt and both are present in brain (GPR22 RNA is enhanced in excitatory and inhibitory neurons;",
   "stage": "verdict",
   "label": "GPR22 + CLSTN1",
   "receptor": "GPR22",
@@ -3537,8 +3537,8 @@
  },
  "GPRC5C__IGF2": {
   "file": "s/GPRC5C__IGF2.pdb",
-  "role": "protein-confirmed",
-  "why": "<b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.49). IGF2 is a secreted hormone (HPA: \"Secreted to blood\", function \"Hormone\") and GPRC5C is a 7-transmembrane orphan GPCR that HPA places at the plasma membrane, so a ligand-receptor geometry is compartmentally plausible. STRING, CellPhoneDB and PubMed co-occurrence all returned nothing for the pair, so it is novel.",
+  "role": "protein-rejected",
+  "why": "<b>Vetoed on topology.</b> Every one of the 24 receptor contacts lies on the cytoplasmic face or inside the membrane (20 cytoplasmic, 4 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.49). IGF2 is a secreted hormone (HPA: \"Secreted to blood\", function \"Hormone\") and GPRC5C is a 7-transmembrane orphan GPCR that HPA places at the plasma membrane, so a ligand-receptor geometry is compartmentally plausible. STRING, CellPhoneDB and PubMed co-occurrence all returned nothing for the pair, so it is novel.",
   "stage": "verdict",
   "label": "GPRC5C + IGF2",
   "receptor": "GPRC5C",
@@ -4449,8 +4449,8 @@
  },
  "GPR158__EPHA5": {
   "file": "s/GPR158__EPHA5.pdb",
-  "role": "protein-confirmed",
-  "why": "<b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.38). EPHA5 and GPR158 are both brain-enriched cell-surface membrane receptors with synaptic roles, and STRING, CellPhoneDB and PubMed (0 papers) all show no prior record of this pair, so it is biologically plausible and novel.",
+  "role": "protein-rejected",
+  "why": "<b>Vetoed on topology.</b> Every one of the 70 receptor contacts lies on the cytoplasmic face or inside the membrane (70 cytoplasmic, 0 transmembrane) and none on the extracellular face. A secreted partner cannot reach there, and a partner docked on that side is usually in the G-protein cavity. Whatever the score, this is not a ligand pose. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.38). EPHA5 and GPR158 are both brain-enriched cell-surface membrane receptors with synaptic roles, and STRING, CellPhoneDB and PubMed (0 papers) all show no prior record of this pair, so it is biologically plausible and novel.",
   "stage": "verdict",
   "label": "GPR158 + EPHA5",
   "receptor": "GPR158",
@@ -4781,1078 +4781,6 @@
    ]
   ]
  },
- "GPR6__GRIN2D": {
-  "file": "s/GPR6__GRIN2D.pdb",
-  "role": "protein-rejected",
-  "why": "<b>chaperone agent: likely a subcomplex</b> (low confidence, ipTM 0.67). The pair is novel (no STRING record, no CellPhoneDB hit, 0 PubMed co-mentions) and compartment-compatible: both are brain-expressed plasma-membrane proteins. However, GRIN2D is an obligate subunit of heterotetrameric NMDA receptors (CellPhoneDB complex Glutamate_NMDA_1_2D_complex with GRIN1), and the fold used GRIN2D a\u2026",
-  "stage": "verdict",
-  "label": "GPR6 + GRIN2D",
-  "receptor": "GPR6",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   107,
-   166,
-   170,
-   171,
-   172,
-   173,
-   174,
-   177,
-   179,
-   252,
-   254,
-   255,
-   257,
-   258,
-   259,
-   261,
-   262,
-   264,
-   266,
-   273,
-   275,
-   276,
-   279,
-   280,
-   283,
-   284,
-   332,
-   333,
-   334
-  ],
-  "n_contacts": 29,
-  "spans": {
-   "TM": [
-    107,
-    279,
-    280,
-    283,
-    284
-   ],
-   "CYT": [
-    166,
-    170,
-    171,
-    172,
-    173,
-    174,
-    177,
-    179,
-    252,
-    254,
-    255,
-    257,
-    258,
-    259,
-    261,
-    262,
-    264,
-    266,
-    273,
-    275,
-    276,
-    332,
-    333,
-    334
-   ]
-  },
-  "tm_contacts": 5,
-  "cyt_contacts": 24,
-  "ext_contacts": 0,
-  "spans_both_faces": false,
-  "is_ppi": true,
-  "partner_residues": 1336,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    -52.07,
-    -3.5,
-    19.39
-   ],
-   "cyt": [
-    -9.77,
-    8.64,
-    26.29
-   ]
-  },
-  "tm_spans": [
-   [
-    75,
-    94
-   ],
-   [
-    107,
-    130
-   ],
-   [
-    143,
-    164
-   ],
-   [
-    186,
-    205
-   ],
-   [
-    231,
-    249
-   ],
-   [
-    278,
-    304
-   ],
-   [
-    310,
-    331
-   ]
-  ]
- },
- "GPR87__IL36RN": {
-  "file": "s/GPR87__IL36RN.pdb",
-  "role": "protein-rejected",
-  "why": "<b>chaperone agent: likely a PTM or glycan artefact</b> (low confidence, ipTM 0.67). IL36RN (secreted IL-1-family cytokine) and GPR87 (cell-membrane GPCR) are a compartment-plausible secreted-ligand/receptor pair with no prior report: STRING found nothing, CellPhoneDB found nothing and PubMed co-occurrence returned 0 papers.",
-  "stage": "verdict",
-  "label": "GPR87 + IL36RN",
-  "receptor": "GPR87",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   71,
-   73,
-   74,
-   139,
-   142,
-   143,
-   144,
-   146,
-   147,
-   148,
-   149,
-   153,
-   232,
-   240,
-   243,
-   248,
-   251,
-   252,
-   319,
-   327,
-   335,
-   338,
-   339,
-   342,
-   346
-  ],
-  "n_contacts": 25,
-  "spans": {
-   "CYT": [
-    71,
-    73,
-    74,
-    139,
-    142,
-    143,
-    144,
-    146,
-    147,
-    148,
-    149,
-    153,
-    232,
-    240,
-    243,
-    248,
-    251,
-    252,
-    319,
-    327,
-    335,
-    338,
-    339,
-    342,
-    346
-   ]
-  },
-  "tm_contacts": 0,
-  "cyt_contacts": 25,
-  "ext_contacts": 0,
-  "spans_both_faces": false,
-  "is_ppi": true,
-  "partner_residues": 155,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    18.55,
-    33.73,
-    -10.88
-   ],
-   "cyt": [
-    -4.6,
-    -15.7,
-    1.56
-   ]
-  },
-  "tm_spans": [
-   [
-    48,
-    68
-   ],
-   [
-    76,
-    96
-   ],
-   [
-    117,
-    137
-   ],
-   [
-    160,
-    180
-   ],
-   [
-    209,
-    229
-   ],
-   [
-    257,
-    277
-   ],
-   [
-    298,
-    318
-   ]
-  ]
- },
- "MRGPRF__ROR2": {
-  "file": "s/MRGPRF__ROR2.pdb",
-  "role": "protein-rejected",
-  "why": "<b>chaperone agent: implausible</b> (low confidence, ipTM 0.66). I'm downgrading from CONFIRMED_NOVEL. The two proteins are not secreted, so any direct contact would require them to sit in the same membrane. HPA shows no shared protein-level tissue.",
-  "stage": "verdict",
-  "label": "MRGPRF + ROR2",
-  "receptor": "MRGPRF",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   27,
-   28,
-   30,
-   31,
-   32,
-   33,
-   37,
-   38,
-   40,
-   41,
-   72,
-   153,
-   157,
-   158,
-   187,
-   188,
-   214,
-   217,
-   218,
-   221,
-   224,
-   225,
-   228,
-   231,
-   232,
-   233,
-   234,
-   239,
-   242,
-   245,
-   246,
-   249,
-   250,
-   253,
-   257,
-   260,
-   261,
-   262,
-   264,
-   265,
-   266,
-   267,
-   268,
-   297,
-   299,
-   300,
-   301,
-   303,
-   304,
-   305,
-   307,
-   308,
-   311,
-   312,
-   315,
-   317,
-   319,
-   323,
-   325,
-   326,
-   327,
-   328,
-   329,
-   330,
-   332,
-   333,
-   335
-  ],
-  "n_contacts": 67,
-  "spans": {
-   "EXT": [
-    27,
-    28,
-    30,
-    31,
-    32,
-    33,
-    37,
-    38,
-    40,
-    41,
-    187,
-    188,
-    264,
-    265,
-    266,
-    267,
-    268
-   ],
-   "CYT": [
-    72,
-    153,
-    157,
-    158,
-    221,
-    224,
-    225,
-    228,
-    231,
-    232,
-    233,
-    234,
-    239,
-    297,
-    299,
-    300,
-    301,
-    303,
-    304,
-    305,
-    307,
-    308,
-    311,
-    312,
-    315,
-    317,
-    319,
-    323,
-    325,
-    326,
-    327,
-    328,
-    329,
-    330,
-    332,
-    333,
-    335
-   ],
-   "TM": [
-    214,
-    217,
-    218,
-    242,
-    245,
-    246,
-    249,
-    250,
-    253,
-    257,
-    260,
-    261,
-    262
-   ]
-  },
-  "tm_contacts": 13,
-  "cyt_contacts": 37,
-  "ext_contacts": 17,
-  "spans_both_faces": true,
-  "is_ppi": true,
-  "partner_residues": 943,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    -12.79,
-    27.13,
-    -11.68
-   ],
-   "cyt": [
-    1.15,
-    -18.31,
-    13.86
-   ]
-  },
-  "tm_spans": [
-   [
-    45,
-    66
-   ],
-   [
-    83,
-    104
-   ],
-   [
-    124,
-    144
-   ],
-   [
-    161,
-    181
-   ],
-   [
-    199,
-    220
-   ],
-   [
-    242,
-    263
-   ],
-   [
-    274,
-    294
-   ]
-  ]
- },
- "MRGPRX4__GHRL": {
-  "file": "s/MRGPRX4__GHRL.pdb",
-  "role": "protein-rejected",
-  "why": "<b>chaperone agent: likely a PTM or glycan artefact</b> (medium confidence, ipTM 0.65). GHRL (UniProt Q9UBU3) is a secreted hormone precursor whose documented binding mechanism is lipid-dependent: UniProt states \"Octanoylated ghrelin-28 is the most commonly found ghrelin and octanoylation is essential for the activation of the growth hormone secretagogue receptor type 1 (GHSR)\", with keyword \"Lipoprotein\"\u2026",
-  "stage": "verdict",
-  "label": "MRGPRX4 + GHRL",
-  "receptor": "MRGPRX4",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   43,
-   47,
-   48,
-   51,
-   52,
-   54,
-   56,
-   57,
-   58,
-   59,
-   61,
-   62,
-   65,
-   67,
-   70,
-   120,
-   131,
-   140,
-   144,
-   151,
-   155,
-   210,
-   212,
-   213,
-   214,
-   215,
-   217,
-   269,
-   272,
-   273,
-   275,
-   276,
-   277,
-   279,
-   280
-  ],
-  "n_contacts": 35,
-  "spans": {
-   "TM": [
-    43,
-    65,
-    67,
-    70,
-    120,
-    140,
-    144,
-    151,
-    155,
-    214,
-    215,
-    217,
-    269,
-    272
-   ],
-   "CYT": [
-    47,
-    48,
-    51,
-    52,
-    54,
-    56,
-    57,
-    58,
-    59,
-    61,
-    62,
-    131,
-    210,
-    212,
-    213,
-    273,
-    275,
-    276,
-    277,
-    279,
-    280
-   ]
-  },
-  "tm_contacts": 14,
-  "cyt_contacts": 21,
-  "ext_contacts": 0,
-  "spans_both_faces": false,
-  "is_ppi": true,
-  "partner_residues": 117,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    -1.98,
-    -17.9,
-    33.49
-   ],
-   "cyt": [
-    -11.73,
-    19.3,
-    -21.81
-   ]
-  },
-  "tm_spans": [
-   [
-    28,
-    46
-   ],
-   [
-    63,
-    87
-   ],
-   [
-    94,
-    122
-   ],
-   [
-    138,
-    156
-   ],
-   [
-    176,
-    201
-   ],
-   [
-    214,
-    238
-   ],
-   [
-    250,
-    272
-   ]
-  ]
- },
- "GPR21__EFNA3": {
-  "file": "s/GPR21__EFNA3.pdb",
-  "role": "protein-rejected",
-  "why": "<b>chaperone agent: likely a PTM or glycan artefact</b> (low confidence, ipTM 0.64). No database or literature records this pair (STRING not found, CellPhoneDB not found, PubMed co-occurrence 0), and the supplied breadth control is specific (EFNA3 confident against 1 of 9 receptors tested, p_twoway 0.0145), so it is novel and not an obviously promiscuous fold.",
-  "stage": "verdict",
-  "label": "GPR21 + EFNA3",
-  "receptor": "GPR21",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   53,
-   59,
-   62,
-   64,
-   68,
-   123,
-   127,
-   128,
-   130,
-   131,
-   132,
-   133,
-   134,
-   137,
-   138,
-   193,
-   197,
-   198,
-   205,
-   208,
-   209,
-   211,
-   214,
-   217,
-   218,
-   221,
-   222,
-   224,
-   225,
-   226,
-   228,
-   229,
-   232,
-   241,
-   243,
-   246,
-   247,
-   250,
-   253,
-   254,
-   257,
-   270,
-   273,
-   274,
-   304,
-   308,
-   309,
-   310,
-   313,
-   317,
-   335,
-   336,
-   337,
-   338,
-   339,
-   340,
-   344,
-   347,
-   348
-  ],
-  "n_contacts": 59,
-  "spans": {
-   "TM": [
-    53,
-    123,
-    193,
-    197,
-    198,
-    205,
-    208,
-    209,
-    211,
-    253,
-    254,
-    257,
-    270,
-    273,
-    304
-   ],
-   "CYT": [
-    59,
-    62,
-    64,
-    68,
-    127,
-    128,
-    130,
-    131,
-    132,
-    133,
-    134,
-    137,
-    138,
-    214,
-    217,
-    218,
-    221,
-    222,
-    224,
-    225,
-    226,
-    228,
-    229,
-    232,
-    241,
-    243,
-    246,
-    247,
-    250,
-    308,
-    309,
-    310,
-    313,
-    317,
-    335,
-    336,
-    337,
-    338,
-    339,
-    340,
-    344,
-    347,
-    348
-   ],
-   "EXT": [
-    274
-   ]
-  },
-  "tm_contacts": 15,
-  "cyt_contacts": 43,
-  "ext_contacts": 1,
-  "spans_both_faces": true,
-  "is_ppi": true,
-  "partner_residues": 238,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    -8.41,
-    30.85,
-    -21.09
-   ],
-   "cyt": [
-    6.0,
-    -6.58,
-    4.14
-   ]
-  },
-  "tm_spans": [
-   [
-    33,
-    53
-   ],
-   [
-    76,
-    96
-   ],
-   [
-    105,
-    125
-   ],
-   [
-    148,
-    168
-   ],
-   [
-    192,
-    212
-   ],
-   [
-    253,
-    273
-   ],
-   [
-    284,
-    304
-   ]
-  ]
- },
- "GPR141__CD226": {
-  "file": "s/GPR141__CD226.pdb",
-  "role": "protein-rejected",
-  "why": "<b>chaperone agent: likely a PTM or glycan artefact</b> (low confidence, ipTM 0.64). The pair is novel (no STRING, CellPhoneDB or PubMed record) and compartment-compatible, since both are plasma-membrane proteins of haematopoietic cells. However, UniProt annotates 8 N-glycosylation sites on CD226 (Q15762) and 2 on GPR141 (Q7Z602), and AF3 modelled neither set of glycans.",
-  "stage": "verdict",
-  "label": "GPR141 + CD226",
-  "receptor": "GPR141",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   28,
-   32,
-   35,
-   36,
-   39,
-   40,
-   41,
-   42,
-   43,
-   44,
-   45,
-   46,
-   47,
-   48,
-   49,
-   51,
-   52,
-   55,
-   63,
-   66,
-   67,
-   70,
-   71,
-   74,
-   78,
-   82,
-   83,
-   109,
-   113,
-   123,
-   129,
-   219,
-   223,
-   226,
-   227,
-   230,
-   283,
-   287,
-   292
-  ],
-  "n_contacts": 39,
-  "spans": {
-   "TM": [
-    28,
-    32,
-    35,
-    36,
-    39,
-    40,
-    41,
-    42,
-    43,
-    51,
-    52,
-    55,
-    63,
-    66,
-    67,
-    70,
-    71,
-    109,
-    230,
-    283,
-    287
-   ],
-   "CYT": [
-    44,
-    45,
-    46,
-    47,
-    48,
-    49,
-    113,
-    123,
-    129,
-    219,
-    223,
-    226,
-    227,
-    292
-   ],
-   "EXT": [
-    74,
-    78,
-    82,
-    83
-   ]
-  },
-  "tm_contacts": 21,
-  "cyt_contacts": 14,
-  "ext_contacts": 4,
-  "spans_both_faces": true,
-  "is_ppi": true,
-  "partner_residues": 336,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    -2.54,
-    1.21,
-    -9.39
-   ],
-   "cyt": [
-    12.6,
-    41.62,
-    -2.68
-   ]
-  },
-  "tm_spans": [
-   [
-    23,
-    43
-   ],
-   [
-    51,
-    71
-   ],
-   [
-    90,
-    110
-   ],
-   [
-    132,
-    152
-   ],
-   [
-    184,
-    204
-   ],
-   [
-    228,
-    248
-   ],
-   [
-    268,
-    288
-   ]
-  ]
- },
- "MRGPRX1__GHRL": {
-  "file": "s/MRGPRX1__GHRL.pdb",
-  "role": "protein-rejected",
-  "why": "<b>chaperone agent: likely a PTM or glycan artefact</b> (medium confidence, ipTM 0.63). GHRL (UniProt Q9UBU3) is a secreted hormone precursor whose mature 28-residue ghrelin peptide carries three annotated Lipidation features; UniProt states explicitly that \"octanoylation is essential for the activation of the growth hormone secretagogue receptor type 1 (GHSR)\" (PubMed:11306336, 35027551), i.e.",
-  "stage": "verdict",
-  "label": "MRGPRX1 + GHRL",
-  "receptor": "MRGPRX1",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   43,
-   47,
-   48,
-   49,
-   51,
-   52,
-   55,
-   56,
-   57,
-   58,
-   59,
-   61,
-   62,
-   65,
-   66,
-   67,
-   70,
-   120,
-   144,
-   147,
-   158,
-   163,
-   210,
-   212,
-   213,
-   214,
-   217,
-   269,
-   272,
-   273,
-   275,
-   276,
-   277,
-   279,
-   280
-  ],
-  "n_contacts": 35,
-  "spans": {
-   "TM": [
-    43,
-    47,
-    48,
-    49,
-    51,
-    52,
-    61,
-    62,
-    65,
-    66,
-    67,
-    70,
-    120,
-    144,
-    147,
-    158,
-    163,
-    214,
-    217,
-    269,
-    272,
-    273,
-    275
-   ],
-   "CYT": [
-    55,
-    56,
-    57,
-    58,
-    59,
-    210,
-    212,
-    213,
-    276,
-    277,
-    279,
-    280
-   ]
-  },
-  "tm_contacts": 23,
-  "cyt_contacts": 12,
-  "ext_contacts": 0,
-  "spans_both_faces": false,
-  "is_ppi": true,
-  "partner_residues": 117,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    -9.81,
-    38.96,
-    9.13
-   ],
-   "cyt": [
-    7.84,
-    -27.7,
-    14.77
-   ]
-  },
-  "tm_spans": [
-   [
-    25,
-    53
-   ],
-   [
-    61,
-    87
-   ],
-   [
-    94,
-    122
-   ],
-   [
-    138,
-    165
-   ],
-   [
-    172,
-    200
-   ],
-   [
-    214,
-    240
-   ],
-   [
-    251,
-    275
-   ]
-  ]
- },
  "GPR21__FGFR3": {
   "file": "s/GPR21__FGFR3.pdb",
   "role": "protein-undecided",
@@ -6018,174 +4946,6 @@
    [
     284,
     304
-   ]
-  ]
- },
- "GPRC5A__EPHA2": {
-  "file": "s/GPRC5A__EPHA2.pdb",
-  "role": "protein-undecided",
-  "why": "<b>chaperone agent: insufficient evidence</b> (low confidence, ipTM 0.59). I'm withdrawing ALREADY_KNOWN. The check reports known_interaction_strength=none: STRING and CellPhoneDB have no record, and GPRC5A is missing from the CellPhoneDB table. The only support is PMID 32115889, and I read only its title.",
-  "stage": "verdict",
-  "label": "GPRC5A + EPHA2",
-  "receptor": "GPRC5A",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   53,
-   54,
-   55,
-   56,
-   57,
-   58,
-   59,
-   60,
-   62,
-   122,
-   124,
-   125,
-   202,
-   203,
-   205,
-   206,
-   271,
-   272,
-   274,
-   277,
-   279,
-   280,
-   281,
-   282,
-   284,
-   286,
-   287,
-   290,
-   291,
-   292,
-   293,
-   294,
-   295,
-   296,
-   297,
-   314,
-   315,
-   316,
-   317,
-   318,
-   319,
-   320,
-   321,
-   322,
-   323,
-   324,
-   325,
-   326,
-   343
-  ],
-  "n_contacts": 49,
-  "spans": {
-   "TM": [
-    53,
-    54
-   ],
-   "CYT": [
-    55,
-    56,
-    57,
-    58,
-    59,
-    60,
-    62,
-    122,
-    124,
-    125,
-    202,
-    203,
-    205,
-    206,
-    271,
-    272,
-    274,
-    277,
-    279,
-    280,
-    281,
-    282,
-    284,
-    286,
-    287,
-    290,
-    291,
-    292,
-    293,
-    294,
-    295,
-    296,
-    297,
-    314,
-    315,
-    316,
-    317,
-    318,
-    319,
-    320,
-    321,
-    322,
-    323,
-    324,
-    325,
-    326,
-    343
-   ]
-  },
-  "tm_contacts": 2,
-  "cyt_contacts": 47,
-  "ext_contacts": 0,
-  "spans_both_faces": false,
-  "is_ppi": true,
-  "partner_residues": 976,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    -35.88,
-    31.11,
-    73.66
-   ],
-   "cyt": [
-    -7.84,
-    -7.53,
-    18.37
-   ]
-  },
-  "tm_spans": [
-   [
-    34,
-    54
-   ],
-   [
-    69,
-    89
-   ],
-   [
-    98,
-    118
-   ],
-   [
-    130,
-    150
-   ],
-   [
-    177,
-    197
-   ],
-   [
-    213,
-    233
-   ],
-   [
-    248,
-    268
    ]
   ]
  },
@@ -7148,6 +5908,148 @@
    [
     278,
     299
+   ]
+  ]
+ },
+ "GPR22__LRRTM2": {
+  "file": "s/GPR22__LRRTM2.pdb",
+  "role": "protein-undecided",
+  "why": "<b>chaperone agent: insufficient evidence</b> (low confidence, ipTM 0.45). The pair is biologically plausible and has no prior report: both are cell-surface membrane glycoproteins per UniProt, both are expressed in brain, and STRING, CellPhoneDB and PubMed all return nothing for the pair.",
+  "stage": "verdict",
+  "label": "GPR22 + LRRTM2",
+  "receptor": "GPR22",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   39,
+   47,
+   145,
+   146,
+   147,
+   148,
+   149,
+   241,
+   242,
+   244,
+   245,
+   246,
+   247,
+   249,
+   252,
+   287,
+   289,
+   290,
+   293,
+   294,
+   297,
+   300,
+   301,
+   302,
+   304,
+   309,
+   313,
+   316,
+   317,
+   320,
+   324,
+   351,
+   355,
+   362,
+   422
+  ],
+  "n_contacts": 35,
+  "spans": {
+   "EXT": [
+    39
+   ],
+   "TM": [
+    47,
+    316,
+    317,
+    320,
+    324,
+    351,
+    355,
+    362
+   ],
+   "CYT": [
+    145,
+    146,
+    147,
+    148,
+    149,
+    241,
+    242,
+    244,
+    245,
+    246,
+    247,
+    249,
+    252,
+    287,
+    289,
+    290,
+    293,
+    294,
+    297,
+    300,
+    301,
+    302,
+    304,
+    309,
+    313,
+    422
+   ]
+  },
+  "tm_contacts": 8,
+  "cyt_contacts": 26,
+  "ext_contacts": 1,
+  "spans_both_faces": true,
+  "is_ppi": true,
+  "partner_residues": 516,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    42.62,
+    -28.45,
+    -11.71
+   ],
+   "cyt": [
+    -11.85,
+    -0.36,
+    13.03
+   ]
+  },
+  "tm_spans": [
+   [
+    46,
+    66
+   ],
+   [
+    86,
+    106
+   ],
+   [
+    116,
+    136
+   ],
+   [
+    157,
+    177
+   ],
+   [
+    209,
+    229
+   ],
+   [
+    316,
+    336
+   ],
+   [
+    350,
+    370
    ]
   ]
  },

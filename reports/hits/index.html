@@ -131,11 +131,11 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 // The groups are the argument. A candidate is only readable against a pose whose
 // answer is known, so the controls are on the same page and in the same viewer.
 const GROUPS = [
-  {role: "protein-confirmed", title: "Proteins \u2014 confirmed  (29)",
+  {role: "protein-confirmed", title: "Proteins \u2014 confirmed  (22)",
    note: "Two instruments, stated per entry. The chaperone agent returns CONFIRMED_NOVEL when six evidence databases find the pair genuinely unreported and nothing contradicts the fold. The construct arm confirms differently: the partner folded as the molecule the cell actually releases clears the gate across three seeds, beats its own precursor, and beats a decoy cut of identical length."},
-  {role: "protein-undecided", title: "Proteins \u2014 undecided  (17)",
+  {role: "protein-undecided", title: "Proteins \u2014 undecided  (15)",
    note: "Novel, and nothing independent supports or refutes them. The agent returns INSUFFICIENT_EVIDENCE when the databases are silent and the fold alone is carrying the claim. These are not weak hits; they are untested ones."},
-  {role: "protein-rejected", title: "Proteins \u2014 rejected  (29)",
+  {role: "protein-rejected", title: "Proteins \u2014 rejected  (38)",
    note: "Rejected for a stated reason, not for a low score. Most are a post-translational modification or a glycan the fold could not know about, a subcomplex the partner belongs to, or a compartment the pair cannot share. The construct-arm retirements are different again: the real released molecule does worse than an arbitrary cut of the same size."},
   {role: "ligand-confirmed", title: "Small molecules \u2014 confirmed  (5)",
    note: "Clears both calibrated gates: confidence (ipTM and ligand pLDDT) and pose (enclosure, no clash, no cytoplasmic contact). Both are fitted on 16 receptors whose ligand is known against 189 non-binding pairs, never on the orphans themselves."},
