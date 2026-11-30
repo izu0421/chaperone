@@ -74,6 +74,11 @@ SHELL = ROOT / "assets" / "viewer_shell.html"
 LR = Path("/data/yzy21/yy/space_agent/lr_atlas")
 HSA = "https://www.yizhouyu.com/humanspatialatlas/"
 CUT = 4.5
+# the shallowest pose any of 16 known cognate ligands adopts; a small molecule
+# deeper than this is below the pocket, in the G-protein cavity
+LIG_FLOOR = json.loads(
+    (Path(__file__).resolve().parent.parent / "results"
+     / "ligand_depth_threshold.json").read_text())["floor"]
 
 # how many structures each group publishes; the note always states the true total
 CAP = {"protein-confirmed": 29, "protein-undecided": 8, "protein-rejected": 11,
@@ -194,7 +199,12 @@ def entries():
                         f"{r.protein_b} + {r.protein_a}", True, None))
 
     # ---------------- small molecules: the calibrated rule ---------------
-    sm = json.loads((RES / "small_molecule_thresholds.json").read_text())["points"]["comparable"]
+    # The "sensitive" operating point, not "comparable". Comparable recovers only
+    # 75% of the 16 known cognate ligands, which for a screen whose whole purpose
+    # is to generate pairs worth testing is the wrong trade: a quarter of real
+    # ligands discarded to raise precision from 0.39 to 0.50. Sensitive recovers
+    # 94% of them.
+    sm = json.loads((RES / "small_molecule_thresholds.json").read_text())["points"]["sensitive"]
     pz = json.loads((RES / "pose_thresholds.json").read_text())
     IPTM, PLDDT, BURIAL = sm["iptm"]["cut"], sm["plddt_B"]["cut"], pz["burial_cut"]
     pose = pd.read_csv(RES / "orphan_pose.csv")
@@ -407,26 +417,45 @@ def main() -> int:
                 if _ts:
                     _ts = np.array(_ts)
                     t_mean, frac_out = float(_ts.mean()), float((_ts > 0.5).mean())
-        # the veto: the BULK of the interface has to be in the extracellular half.
-        # Requiring merely one extracellular contact passes a pose with eleven
-        # cytoplasmic contacts and one stray outer one, which is a cytoplasmic pose.
-        if frac_out is not None and frac_out <= 0.5 and tp:
-            if role.endswith("confirmed") or role.endswith("undecided"):
-                arm = role.split("-")[0]
+        # Two different questions, because the two kinds of partner differ
+        # physically. A secreted PROTEIN cannot be inside the membrane at all, so
+        # the bulk of its interface has to be in the extracellular half. A small
+        # MOLECULE enters the pocket and can sit deep in the helix bundle with no
+        # extracellular contact whatever, so the midpoint means nothing to it;
+        # what matters is whether it sits deeper than any real ligand does. The
+        # floor is the shallowest pose among 16 known cognate pairs (ADRB2 +
+        # adrenaline, 0.57), from results/ligand_depth_threshold.json.
+        _is_lig = role.startswith("ligand")
+        if _is_lig:
+            _fails = t_mean is not None and t_mean < LIG_FLOOR
+        else:
+            _fails = frac_out is not None and frac_out <= 0.5
+        if _fails and tp and role.split("-")[1] in ("confirmed", "undecided"):
+            was = role.split("-")[1]
+            if _is_lig:
+                why = (f"<b>Deeper than any real ligand.</b> The interface is centred at "
+                       f"{t_mean:.2f} on an axis running 0 at the cytoplasmic face to 1 at "
+                       f"the extracellular one. All 16 receptors whose ligand is known "
+                       f"place it between {LIG_FLOOR:.2f} and 0.87, median 0.74, and the "
+                       f"shallowest is adrenaline in ADRB2 at {LIG_FLOOR:.2f}. A pocket "
+                       f"can be deep; it cannot be deeper than every pose a real ligand "
+                       f"adopts, because below the bundle is where the G protein binds. "
+                       f"Previously listed as {was}: " + why)
+            else:
                 why = (f"<b>Vetoed on topology.</b> Only {frac_out:.0%} of the "
                        f"{len(contacts)} receptor contacts lie in the extracellular half "
-                       f"of the membrane, with the interface centred at {t_mean:.2f} on "
-                       f"an axis running 0 at the cytoplasmic face to 1 at the "
-                       f"extracellular one ({n_ext} contacts annotated extracellular, "
-                       f"{len(spans.get('TM', []))} transmembrane, {n_cyt} cytoplasmic). "
-                       f"A secreted partner cannot bind there; a G protein does. "
-                       f"Previously listed as {role.split('-')[1]}: " + why)
-                role = f"{arm}-rejected"
+                       f"of the membrane, with the interface centred at {t_mean:.2f} on an "
+                       f"axis running 0 at the cytoplasmic face to 1 at the extracellular "
+                       f"one ({n_ext} annotated extracellular, "
+                       f"{len(spans.get('TM', []))} transmembrane, {n_cyt} cytoplasmic). A "
+                       f"secreted partner cannot bind there; a G protein does. "
+                       f"Previously listed as {was}: " + why)
+            role = f"{role.split('-')[0]}-rejected"
         st.remove_alternative_conformations()
         st.remove_hydrogens()
         pdb = st.make_pdb_string()
         resolved[role] = resolved.get(role, 0) + 1
-        if "Vetoed on topology" in why:
+        if "Vetoed on topology" in why or "Deeper than any real ligand" in why:
             vetoed.append(label)
         if used.get(role, 0) >= CAP.get(role, 99):
             continue

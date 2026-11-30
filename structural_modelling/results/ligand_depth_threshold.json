@@ -1,0 +1,13 @@
+{
+ "built_from": "results/cognate_depth.csv",
+ "n_cognate": 16,
+ "what": "mean position of a ligand-contacting receptor residue on the membrane normal, 0 at the cytoplasmic centroid and 1 at the extracellular one",
+ "cognate_range": [
+  0.5683100608105699,
+  0.8674977260771218
+ ],
+ "cognate_median": 0.7432088051948311,
+ "shallowest": "ADRB2 + adrenaline",
+ "floor": 0.5683100608105699,
+ "rationale": "a small molecule can sit deep in the helix bundle with no extracellular contact at all, so the protein rule (must reach the extracellular face) does not apply to it. The floor is instead the shallowest pose any of 16 known cognate ligands adopts."
+}
