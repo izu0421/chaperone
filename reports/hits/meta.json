@@ -1536,7 +1536,7 @@
  "GPR65__TNFRSF8": {
   "file": "s/GPR65__TNFRSF8.pdb",
   "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Only 41% of the 69 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.50 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (15 contacts annotated extracellular, 39 transmembrane, 15 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.66). No prior record of this pair exists: STRING found nothing, CellPhoneDB found nothing, and PubMed co-occurrence returned 0 papers. Both are membrane receptors that can share a membrane (TNFRSF8/CD30 at the plasma membrane;",
+  "why": "<b>Vetoed on topology.</b> Only 41% of the 69 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.50 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (15 annotated extracellular, 39 transmembrane, 15 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.66). No prior record of this pair exists: STRING found nothing, CellPhoneDB found nothing, and PubMed co-occurrence returned 0 papers. Both are membrane receptors that can share a membrane (TNFRSF8/CD30 at the plasma membrane;",
   "stage": "verdict",
   "label": "GPR65 + TNFRSF8",
   "receptor": "GPR65",
@@ -1920,7 +1920,7 @@
  "GPR65__HCST": {
   "file": "s/GPR65__HCST.pdb",
   "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Only 30% of the 37 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.37 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (1 contacts annotated extracellular, 25 transmembrane, 11 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.62). HCST (DAP10, UniProt Q9UBK5) and GPR65 (UniProt Q8IYL9) are both membrane proteins enhanced in the same tissues (bone marrow and lymphoid tissue) with overlapping vesicle/plasma-membrane compartments, and no database or literature records the pair (STRING not found, CellPhoneDB not found, PubMed co-occurrence 0).",
+  "why": "<b>Vetoed on topology.</b> Only 30% of the 37 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.37 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (1 annotated extracellular, 25 transmembrane, 11 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.62). HCST (DAP10, UniProt Q9UBK5) and GPR65 (UniProt Q8IYL9) are both membrane proteins enhanced in the same tissues (bone marrow and lymphoid tissue) with overlapping vesicle/plasma-membrane compartments, and no database or literature records the pair (STRING not found, CellPhoneDB not found, PubMed co-occurrence 0).",
   "stage": "verdict",
   "label": "GPR65 + HCST",
   "receptor": "GPR65",
@@ -2302,7 +2302,7 @@
  "GPR4__FLT1": {
   "file": "s/GPR4__FLT1.pdb",
   "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Only 49% of the 45 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.54 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (13 contacts annotated extracellular, 15 transmembrane, 17 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.60). No database records this pair (STRING found nothing, CellPhoneDB found nothing, and the single PubMed co-mention is a VEGFA gene-network analysis, not a binding study), so the interaction is novel.",
+  "why": "<b>Vetoed on topology.</b> Only 49% of the 45 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.54 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (13 annotated extracellular, 15 transmembrane, 17 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.60). No database records this pair (STRING found nothing, CellPhoneDB found nothing, and the single PubMed co-mention is a VEGFA gene-network analysis, not a binding study), so the interaction is novel.",
   "stage": "verdict",
   "label": "GPR4 + FLT1",
   "receptor": "GPR4",
@@ -2466,7 +2466,7 @@
  "GPR31__TDGF1": {
   "file": "s/GPR31__TDGF1.pdb",
   "role": "protein-rejected",
-  "why": "<b>Vetoed on topology.</b> Only 20% of the 25 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.18 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (3 contacts annotated extracellular, 6 transmembrane, 16 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.58). TDGF1 (Cripto, UniProt P13385) is a secreted/GPI-anchored growth factor that can be shed to act on other cells, and GPR31 (UniProt O00270) is a plasma-membrane GPCR, so an extracellular ligand-receptor contact is topologically plausible.",
+  "why": "<b>Vetoed on topology.</b> Only 20% of the 25 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.18 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (3 annotated extracellular, 6 transmembrane, 16 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.58). TDGF1 (Cripto, UniProt P13385) is a secreted/GPI-anchored growth factor that can be shed to act on other cells, and GPR31 (UniProt O00270) is a plasma-membrane GPCR, so an extracellular ligand-receptor contact is topologically plausible.",
   "stage": "verdict",
   "label": "GPR31 + TDGF1",
   "receptor": "GPR31",
@@ -3898,7 +3898,7 @@
  "GPR26__SLC1A1": {
   "file": "s/GPR26__SLC1A1.pdb",
   "role": "ligand-confirmed",
-  "why": "<b>Clears both calibrated gates.</b> ipTM 0.94 (cut 0.91) and ligand pLDDT 87.4 (cut 77.03), with the ligand 0.97 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
+  "why": "<b>Clears both calibrated gates.</b> ipTM 0.94 (cut 0.89) and ligand pLDDT 87.4 (cut 71.80), with the ligand 0.97 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
   "stage": "verdict",
   "label": "GPR26 + Glutamate",
   "receptor": "GPR26",
@@ -3996,7 +3996,7 @@
  "GPR85__DBH": {
   "file": "s/GPR85__DBH.pdb",
   "role": "ligand-confirmed",
-  "why": "<b>Clears both calibrated gates.</b> ipTM 0.93 (cut 0.91) and ligand pLDDT 79.9 (cut 77.03), with the ligand 0.97 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
+  "why": "<b>Clears both calibrated gates.</b> ipTM 0.93 (cut 0.89) and ligand pLDDT 79.9 (cut 71.80), with the ligand 0.97 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
   "stage": "verdict",
   "label": "GPR85 + Noradrenaline",
   "receptor": "GPR85",
@@ -4096,7 +4096,7 @@
  "GPR26__SLC6A1": {
   "file": "s/GPR26__SLC6A1.pdb",
   "role": "ligand-confirmed",
-  "why": "<b>Clears both calibrated gates.</b> ipTM 0.92 (cut 0.91) and ligand pLDDT 81.1 (cut 77.03), with the ligand 0.99 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
+  "why": "<b>Clears both calibrated gates.</b> ipTM 0.92 (cut 0.89) and ligand pLDDT 81.1 (cut 71.80), with the ligand 0.99 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
   "stage": "verdict",
   "label": "GPR26 + GABA",
   "receptor": "GPR26",
@@ -4188,7 +4188,7 @@
  "GPR153__DBH": {
   "file": "s/GPR153__DBH.pdb",
   "role": "ligand-rejected",
-  "why": "<b>Vetoed on topology.</b> Only 31% of the 13 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.42 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (0 contacts annotated extracellular, 13 transmembrane, 0 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as confirmed: <b>Clears both calibrated gates.</b> ipTM 0.92 (cut 0.91) and ligand pLDDT 79.4 (cut 77.03), with the ligand 1.00 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
+  "why": "<b>Deeper than any real ligand.</b> The interface is centred at 0.42 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one. All 16 receptors whose ligand is known place it between 0.57 and 0.87, median 0.74, and the shallowest is adrenaline in ADRB2 at 0.57. A pocket can be deep; it cannot be deeper than every pose a real ligand adopts, because below the bundle is where the G protein binds. Previously listed as confirmed: <b>Clears both calibrated gates.</b> ipTM 0.92 (cut 0.89) and ligand pLDDT 79.4 (cut 71.80), with the ligand 1.00 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
   "stage": "verdict",
   "label": "GPR153 + Noradrenaline",
   "receptor": "GPR153",
@@ -4284,7 +4284,7 @@
  "GPR26__SLC10A4": {
   "file": "s/GPR26__SLC10A4.pdb",
   "role": "ligand-confirmed",
-  "why": "<b>Clears both calibrated gates.</b> ipTM 0.91 (cut 0.91) and ligand pLDDT 80.5 (cut 77.03), with the ligand 0.99 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
+  "why": "<b>Clears both calibrated gates.</b> ipTM 0.91 (cut 0.89) and ligand pLDDT 80.5 (cut 71.80), with the ligand 0.99 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
   "stage": "verdict",
   "label": "GPR26 + Acetylcholine",
   "receptor": "GPR26",
@@ -4377,6 +4377,188 @@
    ]
   ]
  },
+ "GPR87__SLC6A9": {
+  "file": "s/GPR87__SLC6A9.pdb",
+  "role": "ligand-confirmed",
+  "why": "<b>Clears both calibrated gates.</b> ipTM 0.89 (cut 0.89) and ligand pLDDT 77.7 (cut 71.80), with the ligand 0.93 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
+  "stage": "verdict",
+  "label": "GPR87 + Glycine",
+  "receptor": "GPR87",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   122,
+   126,
+   204,
+   208,
+   211,
+   268,
+   272
+  ],
+  "n_contacts": 7,
+  "spans": {
+   "TM": [
+    122,
+    126,
+    211,
+    268,
+    272
+   ],
+   "EXT": [
+    204,
+    208
+   ]
+  },
+  "tm_contacts": 5,
+  "cyt_contacts": 0,
+  "ext_contacts": 2,
+  "spans_both_faces": false,
+  "t_mean": 0.5790076327109126,
+  "frac_extracellular_half": 0.8571428571428571,
+  "is_ppi": false,
+  "partner_residues": 1,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    26.25,
+    8.49,
+    7.4
+   ],
+   "cyt": [
+    -27.05,
+    -1.02,
+    -6.75
+   ]
+  },
+  "tm_spans": [
+   [
+    48,
+    68
+   ],
+   [
+    76,
+    96
+   ],
+   [
+    117,
+    137
+   ],
+   [
+    160,
+    180
+   ],
+   [
+    209,
+    229
+   ],
+   [
+    257,
+    277
+   ],
+   [
+    298,
+    318
+   ]
+  ]
+ },
+ "GPR101__SLC1A2": {
+  "file": "s/GPR101__SLC1A2.pdb",
+  "role": "ligand-confirmed",
+  "why": "<b>Clears both calibrated gates.</b> ipTM 0.89 (cut 0.89) and ligand pLDDT 75.1 (cut 71.80), with the ligand 0.94 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.",
+  "stage": "verdict",
+  "label": "GPR101 + Glutamate",
+  "receptor": "GPR101",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   84,
+   88,
+   107,
+   108,
+   111,
+   112,
+   181,
+   182,
+   183,
+   184,
+   415,
+   443
+  ],
+  "n_contacts": 12,
+  "spans": {
+   "TM": [
+    84,
+    88,
+    107,
+    108,
+    111,
+    112,
+    415,
+    443
+   ],
+   "EXT": [
+    181,
+    182,
+    183,
+    184
+   ]
+  },
+  "tm_contacts": 8,
+  "cyt_contacts": 0,
+  "ext_contacts": 4,
+  "spans_both_faces": false,
+  "t_mean": 0.8238802599194347,
+  "frac_extracellular_half": 1.0,
+  "is_ppi": false,
+  "partner_residues": 1,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    20.52,
+    -22.05,
+    39.88
+   ],
+   "cyt": [
+    -10.85,
+    13.2,
+    -26.76
+   ]
+  },
+  "tm_spans": [
+   [
+    36,
+    56
+   ],
+   [
+    69,
+    89
+   ],
+   [
+    107,
+    127
+   ],
+   [
+    150,
+    170
+   ],
+   [
+    197,
+    217
+   ],
+   [
+    400,
+    420
+   ],
+   [
+    434,
+    454
+   ]
+  ]
+ },
  "GPR150__GAD2": {
   "file": "s/GPR150__GAD2.pdb",
   "role": "ligand-rejected",
@@ -4458,7 +4640,7 @@
  "GPRC5C__SLC6A8": {
   "file": "s/GPRC5C__SLC6A8.pdb",
   "role": "ligand-rejected",
-  "why": "<b>Fails the pose check: </b>the interface touches the <b>cytoplasmic face</b>, where a metabolite in the orthosteric pocket cannot be \u2014 0 of 16 cognate pairs do this and 72 of 189 non-binders do; the ligand is only <b>0.44 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was low (ipTM 0.90), which is the point \u2014 the geometry decides.",
+  "why": "<b>Fails the pose check: </b>the interface touches the <b>cytoplasmic face</b>, where a metabolite in the orthosteric pocket cannot be \u2014 0 of 16 cognate pairs do this and 72 of 189 non-binders do; the ligand is only <b>0.44 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was high (ipTM 0.90), which is the point \u2014 the geometry decides.",
   "stage": "verdict",
   "label": "GPRC5C + GABA",
   "receptor": "GPRC5C",
@@ -4540,7 +4722,7 @@
  "GPR75__SLC1A3": {
   "file": "s/GPR75__SLC1A3.pdb",
   "role": "ligand-rejected",
-  "why": "<b>Fails the pose check: </b>the ligand is only <b>0.44 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was low (ipTM 0.90), which is the point \u2014 the geometry decides.",
+  "why": "<b>Fails the pose check: </b>the ligand is only <b>0.44 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was high (ipTM 0.90), which is the point \u2014 the geometry decides.",
   "stage": "verdict",
   "label": "GPR75 + Glutamate",
   "receptor": "GPR75",
@@ -4618,7 +4800,7 @@
  "MRGPRF__DIO3": {
   "file": "s/MRGPRF__DIO3.pdb",
   "role": "ligand-rejected",
-  "why": "<b>Fails the pose check: </b>the ligand is only <b>0.85 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was low (ipTM 0.89), which is the point \u2014 the geometry decides.",
+  "why": "<b>Fails the pose check: </b>the ligand is only <b>0.85 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was high (ipTM 0.89), which is the point \u2014 the geometry decides.",
   "stage": "verdict",
   "label": "MRGPRF + Triiodothyronine",
   "receptor": "MRGPRF",
@@ -4722,7 +4904,7 @@
  "GPR139__SLC1A7": {
   "file": "s/GPR139__SLC1A7.pdb",
   "role": "ligand-rejected",
-  "why": "<b>Fails the pose check: </b>the interface touches the <b>cytoplasmic face</b>, where a metabolite in the orthosteric pocket cannot be \u2014 0 of 16 cognate pairs do this and 72 of 189 non-binders do; the ligand is only <b>0.68 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was low (ipTM 0.89), which is the point \u2014 the geometry decides.",
+  "why": "<b>Fails the pose check: </b>the interface touches the <b>cytoplasmic face</b>, where a metabolite in the orthosteric pocket cannot be \u2014 0 of 16 cognate pairs do this and 72 of 189 non-binders do; the ligand is only <b>0.68 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was high (ipTM 0.89), which is the point \u2014 the geometry decides.",
   "stage": "verdict",
   "label": "GPR139 + Glutamate",
   "receptor": "GPR139",
@@ -4808,7 +4990,7 @@
  "GPR25__SLC6A6": {
   "file": "s/GPR25__SLC6A6.pdb",
   "role": "ligand-rejected",
-  "why": "<b>Fails the pose check: </b>the ligand is only <b>0.70 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was low (ipTM 0.89), which is the point \u2014 the geometry decides.",
+  "why": "<b>Fails the pose check: </b>the ligand is only <b>0.70 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was high (ipTM 0.89), which is the point \u2014 the geometry decides.",
   "stage": "verdict",
   "label": "GPR25 + GABA",
   "receptor": "GPR25",
@@ -4894,7 +5076,7 @@
  "GPR22__DAGLA": {
   "file": "s/GPR22__DAGLA.pdb",
   "role": "ligand-rejected",
-  "why": "<b>Fails the pose check: </b>the interface touches the <b>cytoplasmic face</b>, where a metabolite in the orthosteric pocket cannot be \u2014 0 of 16 cognate pairs do this and 72 of 189 non-binders do; the ligand is only <b>0.55 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was low (ipTM 0.89), which is the point \u2014 the geometry decides.",
+  "why": "<b>Fails the pose check: </b>the interface touches the <b>cytoplasmic face</b>, where a metabolite in the orthosteric pocket cannot be \u2014 0 of 16 cognate pairs do this and 72 of 189 non-binders do; the ligand is only <b>0.55 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was high (ipTM 0.89), which is the point \u2014 the geometry decides.",
   "stage": "verdict",
   "label": "GPR22 + 2arachidonoylglycerol",
   "receptor": "GPR22",
@@ -4987,192 +5169,10 @@
    ]
   ]
  },
- "GPR87__SLC6A9": {
-  "file": "s/GPR87__SLC6A9.pdb",
-  "role": "ligand-undecided",
-  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 0.93 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.89 against a cut of 0.91. Nothing refutes it; nothing yet supports it.",
-  "stage": "verdict",
-  "label": "GPR87 + Glycine",
-  "receptor": "GPR87",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   122,
-   126,
-   204,
-   208,
-   211,
-   268,
-   272
-  ],
-  "n_contacts": 7,
-  "spans": {
-   "TM": [
-    122,
-    126,
-    211,
-    268,
-    272
-   ],
-   "EXT": [
-    204,
-    208
-   ]
-  },
-  "tm_contacts": 5,
-  "cyt_contacts": 0,
-  "ext_contacts": 2,
-  "spans_both_faces": false,
-  "t_mean": 0.5790076327109126,
-  "frac_extracellular_half": 0.8571428571428571,
-  "is_ppi": false,
-  "partner_residues": 1,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    26.25,
-    8.49,
-    7.4
-   ],
-   "cyt": [
-    -27.05,
-    -1.02,
-    -6.75
-   ]
-  },
-  "tm_spans": [
-   [
-    48,
-    68
-   ],
-   [
-    76,
-    96
-   ],
-   [
-    117,
-    137
-   ],
-   [
-    160,
-    180
-   ],
-   [
-    209,
-    229
-   ],
-   [
-    257,
-    277
-   ],
-   [
-    298,
-    318
-   ]
-  ]
- },
- "GPR101__SLC1A2": {
-  "file": "s/GPR101__SLC1A2.pdb",
-  "role": "ligand-undecided",
-  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 0.94 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.89 against a cut of 0.91 and ligand pLDDT 75.1 against 77.03. Nothing refutes it; nothing yet supports it.",
-  "stage": "verdict",
-  "label": "GPR101 + Glutamate",
-  "receptor": "GPR101",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   84,
-   88,
-   107,
-   108,
-   111,
-   112,
-   181,
-   182,
-   183,
-   184,
-   415,
-   443
-  ],
-  "n_contacts": 12,
-  "spans": {
-   "TM": [
-    84,
-    88,
-    107,
-    108,
-    111,
-    112,
-    415,
-    443
-   ],
-   "EXT": [
-    181,
-    182,
-    183,
-    184
-   ]
-  },
-  "tm_contacts": 8,
-  "cyt_contacts": 0,
-  "ext_contacts": 4,
-  "spans_both_faces": false,
-  "t_mean": 0.8238802599194347,
-  "frac_extracellular_half": 1.0,
-  "is_ppi": false,
-  "partner_residues": 1,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    20.52,
-    -22.05,
-    39.88
-   ],
-   "cyt": [
-    -10.85,
-    13.2,
-    -26.76
-   ]
-  },
-  "tm_spans": [
-   [
-    36,
-    56
-   ],
-   [
-    69,
-    89
-   ],
-   [
-    107,
-    127
-   ],
-   [
-    150,
-    170
-   ],
-   [
-    197,
-    217
-   ],
-   [
-    400,
-    420
-   ],
-   [
-    434,
-    454
-   ]
-  ]
- },
  "MRGPRD__SLC1A7": {
   "file": "s/MRGPRD__SLC1A7.pdb",
   "role": "ligand-undecided",
-  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 0.94 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.87 against a cut of 0.91 and ligand pLDDT 71.6 against 77.03. Nothing refutes it; nothing yet supports it.",
+  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 0.94 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.87 against a cut of 0.89 and ligand pLDDT 71.6 against 71.80. Nothing refutes it; nothing yet supports it.",
   "stage": "verdict",
   "label": "MRGPRD + Glutamate",
   "receptor": "MRGPRD",
@@ -5261,106 +5261,10 @@
    ]
   ]
  },
- "GPR151__SLC1A2": {
-  "file": "s/GPR151__SLC1A2.pdb",
-  "role": "ligand-undecided",
-  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 1.00 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.87 against a cut of 0.91. Nothing refutes it; nothing yet supports it.",
-  "stage": "verdict",
-  "label": "GPR151 + Glutamate",
-  "receptor": "GPR151",
-  "caveat": null,
-  "receptor_chain": "A",
-  "ligand_chain": "B",
-  "contacts": [
-   80,
-   122,
-   125,
-   126,
-   129,
-   211,
-   214,
-   215,
-   218,
-   259,
-   260,
-   263,
-   298
-  ],
-  "n_contacts": 13,
-  "spans": {
-   "TM": [
-    80,
-    122,
-    125,
-    126,
-    129,
-    211,
-    214,
-    215,
-    218,
-    259,
-    260,
-    263,
-    298
-   ]
-  },
-  "tm_contacts": 13,
-  "cyt_contacts": 0,
-  "ext_contacts": 0,
-  "spans_both_faces": false,
-  "t_mean": 0.5626041822165628,
-  "frac_extracellular_half": 0.7692307692307693,
-  "is_ppi": false,
-  "partner_residues": 1,
-  "buried_fraction": null,
-  "iptm": null,
-  "axis": {
-   "ext": [
-    23.13,
-    -5.79,
-    21.75
-   ],
-   "cyt": [
-    -20.98,
-    10.52,
-    -15.5
-   ]
-  },
-  "tm_spans": [
-   [
-    42,
-    62
-   ],
-   [
-    72,
-    92
-   ],
-   [
-    117,
-    137
-   ],
-   [
-    154,
-    174
-   ],
-   [
-    202,
-    222
-   ],
-   [
-    253,
-    273
-   ],
-   [
-    287,
-    307
-   ]
-  ]
- },
  "GPR151__SLC6A1": {
   "file": "s/GPR151__SLC6A1.pdb",
   "role": "ligand-undecided",
-  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 1.00 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.87 against a cut of 0.91. Nothing refutes it; nothing yet supports it.",
+  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 1.00 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.87 against a cut of 0.89. Nothing refutes it; nothing yet supports it.",
   "stage": "verdict",
   "label": "GPR151 + GABA",
   "receptor": "GPR151",
@@ -5450,7 +5354,7 @@
  "GPR22__DBH": {
   "file": "s/GPR22__DBH.pdb",
   "role": "ligand-undecided",
-  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 0.99 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.87 against a cut of 0.91 and ligand pLDDT 70.0 against 77.03. Nothing refutes it; nothing yet supports it.",
+  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 0.99 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.87 against a cut of 0.89 and ligand pLDDT 70.0 against 71.80. Nothing refutes it; nothing yet supports it.",
   "stage": "verdict",
   "label": "GPR22 + Noradrenaline",
   "receptor": "GPR22",
@@ -5544,6 +5448,328 @@
    [
     350,
     370
+   ]
+  ]
+ },
+ "GPR82__PTGDS": {
+  "file": "s/GPR82__PTGDS.pdb",
+  "role": "ligand-undecided",
+  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 0.97 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.86 against a cut of 0.89 and ligand pLDDT 68.7 against 71.80. Nothing refutes it; nothing yet supports it.",
+  "stage": "verdict",
+  "label": "GPR82 + PGD2",
+  "receptor": "GPR82",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   71,
+   74,
+   91,
+   92,
+   96,
+   100,
+   104,
+   167,
+   170,
+   171,
+   174,
+   192,
+   193,
+   194,
+   195,
+   196,
+   199,
+   200,
+   202,
+   203,
+   206,
+   265,
+   269,
+   272,
+   273,
+   291
+  ],
+  "n_contacts": 26,
+  "spans": {
+   "TM": [
+    71,
+    74,
+    96,
+    100,
+    104,
+    167,
+    170,
+    171,
+    174,
+    199,
+    200,
+    202,
+    203,
+    206,
+    265,
+    269,
+    272
+   ],
+   "EXT": [
+    91,
+    92,
+    192,
+    193,
+    194,
+    195,
+    196,
+    273,
+    291
+   ]
+  },
+  "tm_contacts": 17,
+  "cyt_contacts": 0,
+  "ext_contacts": 9,
+  "spans_both_faces": false,
+  "t_mean": 0.983806722057764,
+  "frac_extracellular_half": 1.0,
+  "is_ppi": false,
+  "partner_residues": 1,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    -2.48,
+    -10.82,
+    -7.11
+   ],
+   "cyt": [
+    -2.13,
+    19.29,
+    7.47
+   ]
+  },
+  "tm_spans": [
+   [
+    12,
+    32
+   ],
+   [
+    56,
+    76
+   ],
+   [
+    93,
+    115
+   ],
+   [
+    157,
+    177
+   ],
+   [
+    198,
+    218
+   ],
+   [
+    252,
+    272
+   ]
+  ]
+ },
+ "GPRC5C__SLC29A2": {
+  "file": "s/GPRC5C__SLC29A2.pdb",
+  "role": "ligand-undecided",
+  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 0.94 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.86 against a cut of 0.89. Nothing refutes it; nothing yet supports it.",
+  "stage": "verdict",
+  "label": "GPRC5C + Adenosine",
+  "receptor": "GPRC5C",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   120,
+   121,
+   123,
+   124,
+   125,
+   167,
+   170,
+   171,
+   174,
+   208,
+   209,
+   211,
+   212,
+   213,
+   216
+  ],
+  "n_contacts": 15,
+  "spans": {
+   "EXT": [
+    120,
+    208
+   ],
+   "TM": [
+    121,
+    123,
+    124,
+    125,
+    167,
+    170,
+    171,
+    174,
+    209,
+    211,
+    212,
+    213,
+    216
+   ]
+  },
+  "tm_contacts": 13,
+  "cyt_contacts": 0,
+  "ext_contacts": 2,
+  "spans_both_faces": false,
+  "t_mean": 0.7010728773516909,
+  "frac_extracellular_half": 1.0,
+  "is_ppi": false,
+  "partner_residues": 1,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    31.42,
+    10.06,
+    -1.4
+   ],
+   "cyt": [
+    -24.95,
+    -5.13,
+    -0.4
+   ]
+  },
+  "tm_spans": [
+   [
+    51,
+    71
+   ],
+   [
+    86,
+    106
+   ],
+   [
+    121,
+    141
+   ],
+   [
+    156,
+    176
+   ],
+   [
+    209,
+    229
+   ],
+   [
+    242,
+    262
+   ],
+   [
+    280,
+    300
+   ]
+  ]
+ },
+ "GPR78__PTGDS": {
+  "file": "s/GPR78__PTGDS.pdb",
+  "role": "ligand-undecided",
+  "why": "<b>Pose is clean, confidence falls short.</b> The ligand is 0.99 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.85 against a cut of 0.89 and ligand pLDDT 67.3 against 71.80. Nothing refutes it; nothing yet supports it.",
+  "stage": "verdict",
+  "label": "GPR78 + PGD2",
+  "receptor": "GPR78",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   86,
+   87,
+   90,
+   91,
+   134,
+   137,
+   158,
+   176,
+   177,
+   180,
+   254,
+   257,
+   280,
+   283
+  ],
+  "n_contacts": 14,
+  "spans": {
+   "TM": [
+    86,
+    87,
+    90,
+    91,
+    134,
+    137,
+    176,
+    177,
+    180,
+    254,
+    257,
+    280,
+    283
+   ],
+   "EXT": [
+    158
+   ]
+  },
+  "tm_contacts": 13,
+  "cyt_contacts": 0,
+  "ext_contacts": 1,
+  "spans_both_faces": false,
+  "t_mean": 0.7560769706837861,
+  "frac_extracellular_half": 1.0,
+  "is_ppi": false,
+  "partner_residues": 1,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    -3.63,
+    9.02,
+    26.99
+   ],
+   "cyt": [
+    1.89,
+    -3.92,
+    -19.49
+   ]
+  },
+  "tm_spans": [
+   [
+    8,
+    28
+   ],
+   [
+    48,
+    68
+   ],
+   [
+    81,
+    101
+   ],
+   [
+    123,
+    143
+   ],
+   [
+    169,
+    189
+   ],
+   [
+    243,
+    263
+   ],
+   [
+    278,
+    297
    ]
   ]
  }

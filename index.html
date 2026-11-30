@@ -85,10 +85,10 @@ hypothesis it was given.</p>
 <div class="hit" style="margin:0">
   <h3 style="font-size:13px">Small molecules</h3>
   <ul style="font-size:12px">
-  <li><b>4 confirmed</b> &mdash; clear both calibrated gates and sit in the top of the
-      helix bundle</li>
-  <li><b>16 undecided</b> &mdash; the pose is clean, the confidence falls under the cut</li>
-  <li><b>92 rejected</b> &mdash; on geometry, with the failing measurement named</li>
+  <li><b>6 confirmed</b> &mdash; clear both calibrated gates and sit no deeper than a real
+      ligand does</li>
+  <li><b>13 undecided</b> &mdash; the pose is clean, the confidence falls under the cut</li>
+  <li><b>93 rejected</b> &mdash; on geometry, with the failing measurement named</li>
   </ul></div>
 </div>
 <a class="card" href="reports/protein_pae_2026-11-24_v2/report.html">
@@ -108,15 +108,25 @@ contact is projected onto the membrane normal, running 0 at the cytoplasmic cent
 at the extracellular one, and more than half of them have to land in the outer half. Each
 entry carries its own number.</p>
 
-<p class="note"><b>Measuring beats annotating, and it reads both ways.</b> A residue label
-cannot place a contact inside a helix: a transmembrane residue can sit at the top of the
-bundle, which is the orthosteric pocket, or at the bottom, which is the G-protein cavity.
-MRGPRX2 + gastrin-6 has <i>no</i> annotated extracellular contact and is kept, because all
-nineteen of its contacts sit at 0.71. GPR153 + noradrenaline has no annotated
-<i>cytoplasmic</i> contact and is rejected, because its thirteen sit at 0.42. An earlier
-rule that asked only for one extracellular contact passed eight poses whose interface was
-mostly on the inner face &mdash; GPR31 + TDGF1 at 0.18, GPR82 + OLR1 at 0.21, GPR65 +
-TNFRSF13B at 0.34.</p>
+<p class="note"><b>A small molecule is judged differently from a protein, because it is
+physically different.</b> A secreted protein cannot be inside the membrane at all, so the
+bulk of its interface has to be in the extracellular half. A metabolite enters the pocket
+and can sit deep in the helix bundle touching nothing extracellular, so the membrane
+midpoint means nothing to it. Its floor is set instead by the 16 receptors whose ligand is
+known: those ligands sit between <b>0.57 and 0.87</b> on the axis, median 0.74, the
+shallowest being adrenaline in ADRB2. A pocket can be deep; it cannot be deeper than every
+pose a real ligand adopts, because below the bundle is where the G protein binds. GPR153 +
+noradrenaline sits at 0.42 and is rejected on that basis, 0.15 below the shallowest real
+ligand. MRGPRX2 + gastrin-6 has no annotated extracellular contact at all and is kept, at
+0.71.</p>
+
+<p class="note"><b>The metabolite arm runs at the sensitive operating point.</b> The
+stricter one recovers only 75% of those 16 known ligands. Discarding a quarter of real
+ligands to lift precision from 0.39 to 0.50 is the wrong trade for a screen whose purpose
+is to generate pairs worth testing, so the arm uses ipTM &ge; 0.89 and ligand pLDDT &ge;
+71.8, which recovers 94%. What rejects most metabolite folds is not the depth rule but
+enclosure: 102 of 146 leave the ligand lying on the surface instead of in a pocket, against
+a cut that admits every one of the 16 cognates.</p>
 
 <p class="note"><b>It cost four of the ten construct hits.</b> GPR39 with fibrinopeptides A
 and B, GPR45 with cholecystokinin-8 and GPR65 with CCL23 all beat their own precursor and
@@ -1114,7 +1124,7 @@ table was drawn from has moved.</p>
 the pipeline, the deterministic gate and its rules, and the tests.</p>
 
 <footer><span style="float:right;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums"
-  title="If this is older than you expect, your browser is serving a cached copy -- hard-reload">build 2026-11-30 12:20  ·  5e8ad4d</span>
+  title="If this is older than you expect, your browser is serving a cached copy -- hard-reload">build 2026-11-30 12:45  ·  pending</span>
 Part of the human spatial atlas work:
 <a href="https://www.yizhouyu.com/humanspatialatlas/">the Human Spatial Atlas</a>, its
 <a href="https://www.yizhouyu.com/humanspatialatlas/manuscript.html">figures</a>
