@@ -81,8 +81,9 @@ LIG_FLOOR = json.loads(
      / "ligand_depth_threshold.json").read_text())["floor"]
 
 # how many structures each group publishes; the note always states the true total
-CAP = {"protein-confirmed": 29, "protein-undecided": 8, "protein-rejected": 11,
-       "ligand-confirmed": 6, "ligand-undecided": 6, "ligand-rejected": 8}
+CAP = {"protein-confirmed": 10, "protein-tentative": 10, "protein-undecided": 8,
+       "protein-rejected": 11, "ligand-confirmed": 6, "ligand-tentative": 4,
+       "ligand-undecided": 6, "ligand-rejected": 8}
 
 _s23 = iu.spec_from_file_location("b23", ROOT / "scripts" / "23_build_pose_viewer.py")
 b23 = iu.module_from_spec(_s23)
@@ -221,11 +222,18 @@ def entries():
     for cat, grp in pv.groupby("cat"):
         grp = grp.sort_values("iptm", ascending=False)
         for r in grp.itertuples():
+            # Every CONFIRMED_NOVEL the agent returns is low or medium confidence --
+            # 18 low, 1 medium, none high -- so keeping them beside the construct
+            # arm's hits, which cleared three seeds against two controls, puts very
+            # different evidence under one heading.
+            cat_here = ("tentative"
+                        if cat == "confirmed"
+                        and str(r.confidence).lower() in ("low", "medium") else cat)
             # protein_b is the RECEPTOR; AlphaFold3 wrote the directory receptor-first,
             # so building the job name the other way round finds nothing and the whole
             # agent layer silently drops out of the page
             out.append((RES / "orphan_out", f"{r.protein_b}__{r.protein_a}",
-                        f"protein-{cat}",
+                        f"protein-{cat_here}",
                         f"<b>chaperone agent: {AGENT_SHORT.get(r.verdict, r.verdict)}</b> "
                         f"({r.confidence} confidence, ipTM {r.iptm:.2f}). {trim(r.rationale)}",
                         f"{r.protein_b} + {r.protein_a}", True, None))
@@ -236,7 +244,8 @@ def entries():
     # is to generate pairs worth testing is the wrong trade: a quarter of real
     # ligands discarded to raise precision from 0.39 to 0.50. Sensitive recovers
     # 94% of them.
-    sm = json.loads((RES / "small_molecule_thresholds.json").read_text())["points"]["sensitive"]
+    _pts = json.loads((RES / "small_molecule_thresholds.json").read_text())["points"]
+    sm, sm_strict = _pts["sensitive"], _pts["comparable"]
     pz = json.loads((RES / "pose_thresholds.json").read_text())
     IPTM, PLDDT, BURIAL = sm["iptm"]["cut"], sm["plddt_B"]["cut"], pz["burial_cut"]
     pose = pd.read_csv(RES / "orphan_pose.csv")
@@ -251,8 +260,13 @@ def entries():
     pose["clash_"] = pose.clash.astype(str).str.lower().eq("true")
     pose["conf_ok"] = (pose.iptm >= IPTM) & (pose.plddt_B >= PLDDT)
     pose["pose_ok"] = (pose.buried_fraction >= BURIAL) & (~pose.cyt) & (~pose.clash_)
-    pose["cat"] = np.where(pose.conf_ok & pose.pose_ok, "confirmed",
-                           np.where(~pose.pose_ok, "rejected", "undecided"))
+    # clearing the stricter point too is what separates a confident call from one
+    # that exists only because the gate was opened to recover real ligands
+    pose["strict_ok"] = ((pose.iptm >= sm_strict["iptm"]["cut"])
+                         & (pose.plddt_B >= sm_strict["plddt_B"]["cut"]))
+    pose["cat"] = np.where(pose.conf_ok & pose.pose_ok & pose.strict_ok, "confirmed",
+                   np.where(pose.conf_ok & pose.pose_ok, "tentative",
+                    np.where(~pose.pose_ok, "rejected", "undecided")))
     # one structure per (receptor, metabolite): several producer genes name the
     # same molecule, and publishing four folds of GPR26 + glutamate says nothing
     # that one does not
@@ -262,7 +276,16 @@ def entries():
                    for r in v[v.verdict.eq("LIKELY_PROMISCUOUS_POCKET")].itertuples()}
 
     for r in pose.itertuples():
-        if r.cat == "confirmed":
+        if r.cat == "tentative":
+            why = (f"<b>Clears the sensitive gate only.</b> ipTM {r.iptm:.2f} and ligand "
+                   f"pLDDT {r.plddt_B:.1f} clear the operating point that recovers 94% of "
+                   f"the 16 known cognate ligands, but not the stricter one "
+                   f"(ipTM {sm_strict['iptm']['cut']}, pLDDT "
+                   f"{sm_strict['plddt_B']['cut']:.1f}) that recovers 75% at higher "
+                   f"precision. The pose is clean: {r.buried_fraction:.2f} enclosed, no "
+                   f"clash, no cytoplasmic contact, and no deeper than a real ligand sits. "
+                   f"Real enough to test, not to assert.")
+        elif r.cat == "confirmed":
             why = (f"<b>Clears both calibrated gates.</b> ipTM {r.iptm:.2f} "
                    f"(cut {IPTM}) and ligand pLDDT {r.plddt_B:.1f} (cut {PLDDT:.2f}), "
                    f"with the ligand {r.buried_fraction:.2f} enclosed, no clash, and no "
@@ -311,6 +334,12 @@ GROUPS = [
      "fold. The construct arm confirms differently: the partner folded as the molecule the "
      "cell actually releases clears the gate across three seeds, beats its own precursor, "
      "and beats a decoy cut of identical length."),
+    ("protein-tentative", "Proteins — mid/low confidence",
+     "The agent calls these novel and nothing contradicts the fold, but it returns every "
+     "one at low or medium confidence: the evidence databases are thin rather than silent, "
+     "or the fold itself is marginal. They are hypotheses, kept apart from the construct "
+     "arm's hits because that arm cleared three seeds against its own precursor and a "
+     "length-matched decoy, which is a different quality of evidence."),
     ("protein-undecided", "Proteins — undecided",
      "Novel, and nothing independent supports or refutes them. The agent returns "
      "INSUFFICIENT_EVIDENCE when the databases are silent and the fold alone is carrying the "
@@ -325,6 +354,12 @@ GROUPS = [
      "Clears both calibrated gates: confidence (ipTM and ligand pLDDT) and pose (enclosure, "
      "no clash, no cytoplasmic contact). Both are fitted on 16 receptors whose ligand is "
      "known against 189 non-binding pairs, never on the orphans themselves."),
+    ("ligand-tentative", "Small molecules — mid/low confidence",
+     "These clear the sensitive operating point, which recovers 94% of the 16 known "
+     "cognate ligands, but not the stricter one, which recovers 75% at higher precision. "
+     "Their poses are clean and no deeper than a real ligand sits. They exist because the "
+     "gate was opened to stop discarding a quarter of real ligands, and they carry the "
+     "cost of that choice."),
     ("ligand-undecided", "Small molecules — undecided",
      "The metabolite sits in the pocket with clean geometry, but the confidence falls under "
      "the calibrated cut. Nothing here is refuted; the screen has simply not resolved them."),
@@ -353,7 +388,7 @@ def main() -> int:
     # contradict the construct arm finding that the released product holds the
     # interface against its own precursor and a length-matched decoy. They answer
     # different questions, and MRGPRX2 + somatostatin-14 is exactly that case.
-    RANK = {"rejected": 0, "confirmed": 1, "undecided": 2}
+    RANK = {"rejected": 0, "confirmed": 1, "tentative": 2, "undecided": 3}
     strictest = {}
     for _, _, role, _why, label, *_ in rows:
         cat = role.split("-")[1]
@@ -463,7 +498,10 @@ def main() -> int:
             _fails = t_mean is not None and t_mean < LIG_FLOOR
         else:
             _fails = frac_out is not None and frac_out <= 0.5
-        if _fails and tp and role.split("-")[1] in ("confirmed", "undecided"):
+        # "tentative" belongs here too: adding that group without adding it to this
+        # tuple silently stopped the veto firing on 18 agent calls
+        if _fails and tp and role.split("-")[1] in ("confirmed", "tentative",
+                                                    "undecided"):
             was = role.split("-")[1]
             if _is_lig:
                 why = (f"<b>Deeper than any real ligand.</b> The interface is centred at "
