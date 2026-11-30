@@ -277,7 +277,7 @@ function select(job){
   document.getElementById('hd').innerHTML =
     `<b>${m.label || job}</b><span class="tag t-${m.role}">${m.role.split("-")[1]}</span>
      <span class="why">${m.why}</span>` +
-    (m.caveat ? `<span class="why" style="color:#d8bd93">Caveat: ${m.caveat}</span>` : '');
+    (m.caveat ? `<span class="why" style="color:#d8bd93">Caveat: ${m.caveat}</span>` : '') +    (m.gwas ? `<span class="why" style="color:#8fc3f0">Putative disease link (GWAS Catalog): ${m.gwas}</span>` : '');
   document.getElementById('facts').innerHTML = facts(m);
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';
