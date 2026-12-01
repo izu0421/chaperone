@@ -63,14 +63,13 @@ hypothesis it was given.</p>
 
 <h2>Runs</h2>
 <a class="card" href="reports/hits/">
-  <b>Every verdict, and why &rarr;</b>
-  <span>Both arms, in three categories each, with the reason on every entry. Protein
-  verdicts come from the chaperone agent &mdash; six evidence databases assembled by an
-  LLM, the judgement handed to fixed code &mdash; and from the construct arm, which
-  refolds a pair as the molecule the cell releases against its own precursor and a
-  length-matched decoy. Metabolite verdicts come from two gates calibrated on 16 receptors
-  whose ligand is already known: confidence, and pose. A promiscuous pocket is carried as
-  a caveat, never as a rejection.</span></a>
+  <b>Verifying each interaction with the chaperone agent &rarr;</b>
+  <span>A confident fold is a prediction, not an interaction. Every candidate the
+  screen proposes &mdash; protein&ndash;protein and protein&ndash;ligand alike &mdash; is put
+  to an agent that assembles orthogonal evidence from six databases and hands the judgement
+  to fixed code. A pair is kept only if it is unreported, if the partner is somewhere it
+  could actually meet the receptor, and if the modelled interface sits on the extracellular
+  side of the membrane.</span></a>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px">
 <div class="hit" style="margin:0">
   <h3 style="font-size:13px">Proteins</h3>
@@ -352,86 +351,89 @@ every hit refolded on seeds 2 and 3.</p>
 
 <!-- GWAS-START -->
 <h2>Putative disease association</h2>
-<p>Every gene that passes the gate &mdash; both members of each of the
+<p>This is not a test of the screen &mdash; the pairs are decided by the folds and the
+controls above. It asks a separate question: <b>which of these genes already have human
+disease genetics behind them</b>, and so which pairing is worth taking into a disease
+model first. Every gene that passes the gate &mdash; both members of each of the
 14 protein pairs, and the receptor of each small-molecule pair
 &mdash; checked against the full GWAS Catalog through the
 <a href="https://github.com/izu0421/chaperone">cellsleuth</a> holdings: 1,124,004
 associations, every trait, at genome-wide significance (P &le; 5&times;10<sup>&minus;8</sup>).</p>
 
+<p><b>15 of 26 gate-passing genes carry a
+genome-wide disease association</b>, and 8 of the 12 genes in the
+confirmed set do.</p>
+
 <p class="note"><b>Most of what the catalog holds for these genes is not a disease.</b>
 GHRL's strongest association by far is with <em>ghrelin measurement</em>
 (P = 2&times;10<sup>&minus;290</sup>), a cis-pQTL for its own product; SLITRK3's is
 <em>SLIT and NTRK-like protein 3 measurement</em>. Those confirm the locus is real and say
-nothing about illness, so quantitative traits are counted separately from disease ones
-throughout.</p>
+nothing about illness, so only disease traits are counted in the first column. Disease is
+decided by the Catalog's own EFO parent category for each mapped trait, not by words in
+its name: an earlier keyword rule returned <em>body height</em> as the strongest disease
+association of both SST and MRGPRF.</p>
 
 <table>
 <tr><th>gene</th><th>disease</th><th>all</th><th>best P</th><th>vs other genes</th>
-  <th>traits</th></tr>
-<tr><td><b>MST1</b></td><td>24</td><td>67</td><td>3e&minus;140</td><td>88%</td><td>Abnormality of refraction; Crohn disease; ankylosing spondylitis, psoriasis, ulcerative colitis, Crohn disease, sclerosing cholangitis; central corneal thickness; educational attainment</td></tr>
-<tr><td><b>GRIA4</b></td><td>22</td><td>34</td><td>4e&minus;39</td><td>78%</td><td>Abnormality of refraction; Myopia; educational attainment; glioma; intelligence</td></tr>
-<tr><td><b>GPR158</b></td><td>20</td><td>30</td><td>1e&minus;40</td><td>75%</td><td>body height; bone tissue density; central corneal thickness; corneal resistance factor; diverticular disease</td></tr>
-<tr><td><b>VEGFC</b></td><td>13</td><td>42</td><td>2e&minus;22</td><td>81%</td><td>Alzheimer disease, family history of Alzheimer’s disease; brain attribute; chronic obstructive pulmonary disease; hematocrit; hypothyroidism</td></tr>
-<tr><td><b>GPR26</b></td><td>13</td><td>19</td><td>1e&minus;21</td><td>66%</td><td>Graves disease; acute myeloid leukemia; alcohol consumption quality; attention deficit-hyperactivity disorder, intelligence, autism spectrum disorder; body height</td></tr>
-<tr><td><b>NMS</b></td><td>11</td><td>12</td><td>2e&minus;17</td><td>55%</td><td>educational attainment; household income; intelligence; mathematical ability; self reported educational attainment</td></tr>
-<tr><td><b>GPR37</b></td><td>10</td><td>21</td><td>3e&minus;28</td><td>68%</td><td>Abnormality of refraction; B-cell chronic lymphocytic leukemia; chromosome, telomeric region length; cutaneous melanoma; lung adenocarcinoma</td></tr>
-<tr><td><b>SST</b></td><td>7</td><td>10</td><td>6e&minus;50</td><td>51%</td><td>acute pancreatitis; body height; breast cancer; obesity disorder; sweat gland disorder</td></tr>
+  <th>disease traits</th></tr>
+<tr><td><b>MST1</b></td><td>18</td><td>67</td><td>7e&minus;55</td><td>88%</td><td>Crohn disease; ankylosing spondylitis, psoriasis, ulcerative colitis, Crohn disease, sclerosing cholangitis; inflammatory bowel disease; sclerosing cholangitis; ulcerative colitis</td></tr>
+<tr><td><b>VEGFC</b></td><td>9</td><td>42</td><td>2e&minus;22</td><td>81%</td><td>Alzheimer disease, family history of Alzheimer’s disease; chronic obstructive pulmonary disease; hypothyroidism</td></tr>
+<tr><td><b>GPR158</b></td><td>8</td><td>30</td><td>1e&minus;40</td><td>75%</td><td>diverticular disease</td></tr>
+<tr><td><b>GRIA4</b></td><td>7</td><td>34</td><td>5e&minus;19</td><td>78%</td><td>glioma; primary angle-closure glaucoma; refractive error; refractive error, age at onset, Myopia; social inhibition quality, attention deficit-hyperactivity disorder, substance abuse</td></tr>
+<tr><td><b>GPR37</b></td><td>6</td><td>21</td><td>2e&minus;15</td><td>68%</td><td>B-cell chronic lymphocytic leukemia; cutaneous melanoma; lung adenocarcinoma; thyroid gland carcinoma</td></tr>
 <tr><td><b>GAST</b></td><td>6</td><td>6</td><td>1e&minus;22</td><td>40%</td><td>duodenal ulcer; peptic ulcer disease</td></tr>
 <tr><td><b>CCL11</b></td><td>5</td><td>22</td><td>1e&minus;26</td><td>69%</td><td>Crohn disease; inflammatory bowel disease</td></tr>
-<tr><td><b>MRGPRF</b></td><td>5</td><td>29</td><td>7e&minus;38</td><td>74%</td><td>body height; docosahexaenoic acid to total fatty acids percentage ; strand of hair color; type 2 diabetes mellitus</td></tr>
-<tr><td><b>GPR85</b></td><td>3</td><td>5</td><td>1e&minus;11</td><td>36%</td><td>cholelithiasis; smoking initiation</td></tr>
+<tr><td><b>SST</b></td><td>4</td><td>10</td><td>2e&minus;12</td><td>51%</td><td>acute pancreatitis; breast cancer; obesity disorder; sweat gland disorder</td></tr>
+<tr><td><b>GPR26</b></td><td>3</td><td>19</td><td>7e&minus;18</td><td>66%</td><td>Graves disease; acute myeloid leukemia; metabolic dysfunction-associated steatotic liver disease, type 2 diabetes mellitus</td></tr>
 <tr><td><b>GPR83</b></td><td>2</td><td>20</td><td>4e&minus;10</td><td>67%</td><td>colorectal cancer</td></tr>
-<tr><td><b>PF4</b></td><td>2</td><td>108</td><td>3e&minus;10</td><td>93%</td><td>coronary artery calcification; inflammatory bowel disease</td></tr>
-<tr><td><b>CADM4</b></td><td>2</td><td>11</td><td>9e&minus;9</td><td>53%</td><td>bacteroides seropositivity; body height</td></tr>
+<tr><td><b>GPR85</b></td><td>1</td><td>5</td><td>3e&minus;8</td><td>36%</td><td>cholelithiasis</td></tr>
+<tr><td><b>PF4</b></td><td>1</td><td>108</td><td>3e&minus;8</td><td>93%</td><td>inflammatory bowel disease</td></tr>
 <tr><td><b>GPR132</b></td><td>1</td><td>1</td><td>5e&minus;24</td><td>0%</td><td>atopic eczema</td></tr>
+<tr><td><b>MRGPRF</b></td><td>1</td><td>29</td><td>3e&minus;9</td><td>74%</td><td>type 2 diabetes mellitus</td></tr>
 <tr><td><b>GHRL</b></td><td>1</td><td>12</td><td>2e&minus;8</td><td>55%</td><td>schizophrenia, autism spectrum disorder</td></tr>
-<tr><td><b>GPR152</b></td><td>1</td><td>6</td><td>3e&minus;13</td><td>40%</td><td>Abnormality of refraction</td></tr>
-<tr><td><b>GPR101</b></td><td>0</td><td>4</td><td>&mdash;</td><td>32%</td><td><span class="mut">only molecular quantities</span></td></tr>
-<tr><td><b>GNRH2</b></td><td>0</td><td>6</td><td>&mdash;</td><td>40%</td><td><span class="mut">only molecular quantities</span></td></tr>
+<tr><td><b>CADM4</b></td><td>0</td><td>11</td><td>&mdash;</td><td>53%</td><td><span class="mut">only molecular quantities</span></td></tr>
 <tr><td><b>CTSG</b></td><td>0</td><td>3</td><td>&mdash;</td><td>25%</td><td><span class="mut">only molecular quantities</span></td></tr>
-<tr><td><b>GPR4</b></td><td>0</td><td>0</td><td>&mdash;</td><td>0%</td><td><span class="mut">nothing at all</span></td></tr>
+<tr><td><b>GNRH2</b></td><td>0</td><td>6</td><td>&mdash;</td><td>40%</td><td><span class="mut">only molecular quantities</span></td></tr>
+<tr><td><b>GPR152</b></td><td>0</td><td>6</td><td>&mdash;</td><td>40%</td><td><span class="mut">only molecular quantities</span></td></tr>
+<tr><td><b>GPR101</b></td><td>0</td><td>4</td><td>&mdash;</td><td>32%</td><td><span class="mut">only molecular quantities</span></td></tr>
 <tr><td><b>GPR87</b></td><td>0</td><td>3</td><td>&mdash;</td><td>25%</td><td><span class="mut">only molecular quantities</span></td></tr>
+<tr><td><b>GPR4</b></td><td>0</td><td>0</td><td>&mdash;</td><td>0%</td><td><span class="mut">nothing at all</span></td></tr>
+<tr><td><b>NMS</b></td><td>0</td><td>12</td><td>&mdash;</td><td>55%</td><td><span class="mut">only molecular quantities</span></td></tr>
 <tr><td><b>MRGPRX2</b></td><td>0</td><td>0</td><td>&mdash;</td><td>0%</td><td><span class="mut">nothing at all</span></td></tr>
 <tr><td><b>SPX</b></td><td>0</td><td>8</td><td>&mdash;</td><td>46%</td><td><span class="mut">only molecular quantities</span></td></tr>
 <tr><td><b>SLITRK3</b></td><td>0</td><td>5</td><td>&mdash;</td><td>36%</td><td><span class="mut">only molecular quantities</span></td></tr>
 </table>
 <p class="mut" style="font-size:12px;margin-top:8px">&ldquo;vs other genes&rdquo; is the
 share of the 32,410 catalog-mapped genes carrying fewer associations than this one. The
-median such gene carries 9.</p>
+median such gene carries 9. A high share means the gene is well covered by GWAS, not that
+it is more disease-relevant.</p>
 
-<h3>The pairs do not share a disease more than chance</h3>
-<p>If a predicted pair were real and disease-relevant, the obvious signature is both
-members associating with the same illness. 2 of
-14 pairs do:
-<b>GPR158 + NMS</b> on intelligence; <b>GPR37 + MST1</b> on Abnormality of refraction.
-Against 2,000 draws of random gene pairs matched on how many traits each member carries,
-the null expects <b>2.12</b>, so P = 0.71. Sharing a
-trait is what unrelated genes do when the catalog is full of highly polygenic phenotypes
-like body height, and 8 of the 14 pairs have both members
-associated with anything at all.</p>
-
-<h3>What does stand up</h3>
+<h3>Where to look first</h3>
 <p><b>MST1</b> is an established inflammatory-bowel-disease locus independent of this
 screen: Open Targets gives it a genetic score of 0.81 for ulcerative colitis and 0.77 for
-Crohn's disease. So <b>GPR37 + MST1</b> is the one pair with real disease genetics behind
-a partner. <b>CCL11</b> (Crohn disease, inflammatory bowel disease) and <b>GPR132</b>
-(psoriasis, Open Targets genetic score 0.48) follow it. <b>GAST</b> is associated only with
-duodenal and peptic ulcer disease, which is the biology gastrin is already known for, so it
-corroborates the gene and not the pairing with MRGPRX2.</p>
+Crohn's disease, so <b>GPR37 + MST1</b> is the pairing with the strongest existing disease
+genetics behind a partner. <b>CCL11</b> (Crohn disease, inflammatory bowel disease) and
+<b>GPR132</b> (atopic eczema; psoriasis, Open Targets genetic score 0.48) follow it. Within
+the confirmed set, <b>VEGFC</b> (Alzheimer disease, chronic obstructive pulmonary disease),
+<b>GPR26</b> (Graves disease, acute myeloid leukemia, metabolic dysfunction-associated
+steatotic liver disease), <b>PF4</b> (inflammatory bowel disease) and <b>MRGPRF</b>
+(type 2 diabetes mellitus) each put a confirmed pair in reach of a disease model.
+<b>GAST</b> is associated only with duodenal and peptic ulcer disease, which is the biology
+gastrin is already known for, so it corroborates the gene and not the pairing with
+MRGPRX2.</p>
 
-<p class="note"><b>Two negatives that are not evidence of absence.</b> 2 of
-26 genes carry no genome-wide association with anything, and they are GPR4 and
-MRGPRX2 &mdash; MRGPRX2 supplying four of the 14 confirmed pairs.
+<p class="note"><b>A gene with no hit here is not a gene without a role.</b> 2 of
+26 carry no genome-wide association with anything, and they are GPR4 and MRGPRX2
+&mdash; MRGPRX2 supplying four of the 14 confirmed pairs.
 MRGPRX2 sits in the highly polymorphic MRGPR cluster, which genotyping arrays cover poorly,
-so a null there reflects coverage as much as biology. Separately, the Open Targets table in
-this database holds only fourteen diseases, so absence from it means nothing. A further
-6 genes have associations but none with a disease.</p>
+so a blank there reflects coverage as much as biology. A further 9 genes
+have associations but none with a disease.</p>
 
 <p class="mut" style="font-size:12px">Generated from <code>results/gwas_gate_passing.csv</code>
-and <code>results/gwas_pair_sharing_null.json</code> on 2026-11-30;
-query in <code>cellsleuth/scripts/gwas_for_orphan_hits.py</code>. Associations are putative:
-a GWAS locus names a region, not a mechanism, and none of these has been fine-mapped to the
-gene here.</p>
+on 2026-12-01; query in
+<code>cellsleuth/scripts/gwas_for_orphan_hits.py</code>, trait categories from the GWAS
+Catalog's own <code>trait_mappings</code> endpoint. Associations are putative: a GWAS locus
+names a region, not a mechanism, and none of these has been fine-mapped to the gene here.</p>
 <!-- GWAS-END -->
 
 <h2>The screen re-run on molecules that exist</h2>

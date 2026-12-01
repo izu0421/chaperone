@@ -71,10 +71,25 @@ def main() -> int:
     n_conf = sum(1 for k in cf.values() if k[0] == "CONFIRMED") if cf else 0
     lost = [f"{a} + {b}" for (a, b), k in cf.items() if k[0] != "CONFIRMED"]
     lost_txt = ", ".join(lost) if lost else "none"
-    lost_sentence = (
-        f"{lost_txt} did not: its precursor caught up, so it is not refuted, "
-        f"which is exactly what a one-seed screen cannot tell you."
-        if lost else "")
+    # two different reasons now end a pair's run, and conflating them would
+    # tell a reader that a topologically impossible pose is merely unresolved
+    _v = {(r.receptor, r.partner): r for r in c.itertuples()} if cf else {}
+    _vetoed = [f"{a} + {b}" for (a, b), r in _v.items()
+               if getattr(r, "topology_veto", False)]
+    _caught = [f"{a} + {b}" for (a, b), r in _v.items()
+               if r.verdict != "CONFIRMED" and not getattr(r, "topology_veto", False)]
+    _parts = []
+    if _vetoed:
+        _parts.append(
+            f"{', '.join(_vetoed)} cleared the gate but <b>never reach the receptor's "
+            f"extracellular face</b>: every contact sits on the cytoplasmic side or in "
+            f"the lower half of the helix bundle, where a secreted peptide cannot go and "
+            f"a G protein does. The arm gated on interface PAE alone and never asked "
+            f"where the interface was")
+    if _caught:
+        _parts.append(f"{', '.join(_caught)} lost to its own precursor, so it is not "
+                      f"refuted, which is exactly what a one-seed screen cannot tell you")
+    lost_sentence = ("; ".join(_parts) + "." if _parts else "")
 
 
     def hrow(r, seeds_col=True):

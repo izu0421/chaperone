@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Every verdict, and why</title>
+<title>Verification of protein–protein or protein–ligand interactions with the chaperone agent</title>
 <style>
 :root{
   --bg:#000; --surface:#000; --surface-2:#0c0c0c; --rule:#242428;
@@ -85,8 +85,8 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 </style>
 
 <div class="mast"><div class="wrap">
-<h1>Every verdict, and why</h1>
-<p class="sub">Every candidate the orphan-GPCR screen reached a verdict on: 72 protein pairs and 112 receptor–metabolite pairs, each in one of three categories, each carrying the specific reason it is there. Protein verdicts come from the chaperone agent, which assembles evidence from six databases and hands the judgement to fixed code, and from the construct arm, which refolds a pair as the molecule the cell releases against its own precursor and a length-matched decoy. Metabolite verdicts come from two gates calibrated on 16 receptors whose ligand is already known. A promiscuous pocket is carried as a caveat on an entry, never as a rejection. <a href="../../" style="color:#8fc3f0">chaperone</a> &middot; <a href="https://www.yizhouyu.com/humanspatialatlas/" style="color:#8fc3f0">Human Spatial Atlas</a>. Click one to load it.</p>
+<h1>Verification of protein–protein or protein–ligand interactions with the chaperone agent</h1>
+<p class="sub">An AlphaFold3 co-folding screen proposes that two molecules can sit together. That is a prediction, not an interaction, so every candidate is put to an agent that assembles orthogonal evidence from six databases and hands the judgement to fixed code — because an agent that both gathers evidence and rules on it will rationalise the hypothesis it was given. 72 protein pairs and 112 receptor–metabolite pairs were verified this way. A pair is kept only if it is unreported, if the partner is somewhere it could actually meet the receptor, and if the modelled interface is on the extracellular side of the membrane. Every entry carries the measurement that placed it. <a href="../../" style="color:#8fc3f0">chaperone</a> &middot; <a href="https://www.yizhouyu.com/humanspatialatlas/" style="color:#8fc3f0">Human Spatial Atlas</a>. Click one to load it.</p>
 <div class="key">
   <span><i style="background:var(--tm)"></i>transmembrane</span>
   <span><i style="background:var(--ext)"></i>extracellular</span>
@@ -133,16 +133,16 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 // The groups are the argument. A candidate is only readable against a pose whose
 // answer is known, so the controls are on the same page and in the same viewer.
 const GROUPS = [
-  {role: "protein-confirmed", title: "Proteins \u2014 confirmed  (6)",
-   note: "Two instruments, stated per entry. The chaperone agent returns CONFIRMED_NOVEL when six evidence databases find the pair genuinely unreported and nothing contradicts the fold. The construct arm confirms differently: the partner folded as the molecule the cell actually releases clears the gate across three seeds, beats its own precursor, and beats a decoy cut of identical length."},
+  {role: "protein-confirmed", title: "Proteins \u2014 confirmed novel and plausible  (6)",
+   note: "Three things have to hold at once, and each is checked by a different instrument. NOVEL: six evidence databases find the pair genuinely unreported, so it is not an interaction someone has already described. BIOLOGICALLY PLAUSIBLE: the partner is where it would have to be to meet the receptor \u2014 secreted, or on the cell surface \u2014 which is the check that rejects a cytosolic or nuclear protein however well it folds. STRUCTURALLY PLAUSIBLE: the modelled interface is on the extracellular side of the membrane, measured as the majority of contacts lying in the outer half of an axis from the cytoplasmic centroid to the extracellular one. A pair failing any one of the three is not here. The construct arm adds a fourth test of its own: the partner folded as the molecule the cell actually releases clears the gate across three seeds, beats its own precursor, and beats a decoy cut of identical length. Its partners satisfy the biological test by construction: the arm only builds a partner UniProt annotates as processed into a released PEPTIDE or CHAIN, which is what makes it a molecule the cell can present to a receptor at all."},
   {role: "protein-tentative", title: "Proteins \u2014 mid/low confidence  (8)",
    note: "The agent calls these novel and nothing contradicts the fold, but it returns every one at low or medium confidence: the evidence databases are thin rather than silent, or the fold itself is marginal. They are hypotheses, kept apart from the construct arm's hits because that arm cleared three seeds against its own precursor and a length-matched decoy, which is a different quality of evidence."},
   {role: "protein-undecided", title: "Proteins \u2014 undecided  (2)",
    note: "Novel, and nothing independent supports or refutes them. The agent returns INSUFFICIENT_EVIDENCE when the databases are silent and the fold alone is carrying the claim. These are not weak hits; they are untested ones."},
   {role: "protein-rejected", title: "Proteins \u2014 rejected  (56)",
    note: "Rejected for a stated reason, not for a low score. Most are a post-translational modification or a glycan the fold could not know about, a subcomplex the partner belongs to, or a compartment the pair cannot share. The construct-arm retirements are different again: the real released molecule does worse than an arbitrary cut of the same size."},
-  {role: "ligand-confirmed", title: "Small molecules \u2014 confirmed  (4)",
-   note: "Clears both calibrated gates: confidence (ipTM and ligand pLDDT) and pose (enclosure, no clash, no cytoplasmic contact). Both are fitted on 16 receptors whose ligand is known against 189 non-binding pairs, never on the orphans themselves."},
+  {role: "ligand-confirmed", title: "Small molecules \u2014 confirmed novel and plausible  (4)",
+   note: "The same three, read for a small molecule. NOVEL: the receptor has no annotated ligand. BIOLOGICALLY PLAUSIBLE: an enzyme or transporter in the atlas makes or releases the metabolite, so there is a cell that could present it. STRUCTURALLY PLAUSIBLE: the molecule sits in the orthosteric pocket \u2014 enclosed, no clash, no cytoplasmic contact, and no deeper in the bundle than any of 16 known cognate ligands sits. Both calibrated gates are fitted on those 16 receptors, never on the orphans themselves."},
   {role: "ligand-tentative", title: "Small molecules \u2014 mid/low confidence  (2)",
    note: "These clear the sensitive operating point, which recovers 94% of the 16 known cognate ligands, but not the stricter one, which recovers 75% at higher precision. Their poses are clean and no deeper than a real ligand sits. They exist because the gate was opened to stop discarding a quarter of real ligands, and they carry the cost of that choice."},
   {role: "ligand-undecided", title: "Small molecules \u2014 undecided  (13)",

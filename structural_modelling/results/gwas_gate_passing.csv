@@ -1,27 +1,27 @@
 gene,n_assoc,n_traits,n_disease_assoc,n_disease_traits,best_p,best_disease_p,background_percentile,disease_traits,top_traits
-MST1,67,43,24,11,0.0,2.9999999999999997e-140,0.882,"Abnormality of refraction; Crohn disease; ankylosing spondylitis, psoriasis, ulcerative colitis, Crohn disease, sclerosing cholangitis; central corneal thickness; educational attainment",Abnormality of refraction; Crohn disease; DAG1/HBEGF protein level ratio in blood; alcohol dehydrogenase 1B measurement
-GRIA4,34,20,22,11,4.0000000000000004e-39,4.0000000000000004e-39,0.775,Abnormality of refraction; Myopia; educational attainment; glioma; intelligence,Abnormality of refraction; Myopia; age at first sexual intercourse measurement; body mass index
-GPR158,30,16,20,8,1e-40,1e-40,0.751,body height; bone tissue density; central corneal thickness; corneal resistance factor; diverticular disease,"Red cell distribution width; anxiety measurement, non-high density lipoprotein cholesterol measurement; blood protein amount; body height"
-VEGFC,42,21,13,5,5e-240,2e-22,0.811,"Alzheimer disease, family history of Alzheimer’s disease; brain attribute; chronic obstructive pulmonary disease; hematocrit; hypothyroidism","Alzheimer disease, family history of Alzheimer’s disease; BMI-adjusted waist-hip ratio; DKK1/VEGFC protein level ratio in blood; FEV/FVC ratio"
-GPR26,19,15,13,10,1e-21,1e-21,0.656,"Graves disease; acute myeloid leukemia; alcohol consumption quality; attention deficit-hyperactivity disorder, intelligence, autism spectrum disorder; body height","Graves disease; acute myeloid leukemia; alcohol consumption quality; attention deficit-hyperactivity disorder, intelligence, autism spectrum disorder"
-NMS,12,7,11,6,2e-17,2e-17,0.554,educational attainment; household income; intelligence; mathematical ability; self reported educational attainment,educational attainment; household income; intelligence; mathematical ability
-GPR37,21,15,10,6,1.0000000000000001e-34,3e-28,0.68,"Abnormality of refraction; B-cell chronic lymphocytic leukemia; chromosome, telomeric region length; cutaneous melanoma; lung adenocarcinoma","Abnormality of refraction; B-cell chronic lymphocytic leukemia; chromosome, telomeric region length; cutaneous melanoma"
-SST,10,8,7,5,6e-50,6e-50,0.513,acute pancreatitis; body height; breast cancer; obesity disorder; sweat gland disorder,acute pancreatitis; age at menarche; body height; breast cancer
+MST1,67,43,18,5,0.0,7e-55,0.882,"Crohn disease; ankylosing spondylitis, psoriasis, ulcerative colitis, Crohn disease, sclerosing cholangitis; inflammatory bowel disease; sclerosing cholangitis; ulcerative colitis",Abnormality of refraction; Crohn disease; DAG1/HBEGF protein level ratio in blood; alcohol dehydrogenase 1B measurement
+VEGFC,42,21,9,3,5e-240,2e-22,0.811,"Alzheimer disease, family history of Alzheimer’s disease; chronic obstructive pulmonary disease; hypothyroidism","Alzheimer disease, family history of Alzheimer’s disease; BMI-adjusted waist-hip ratio; DKK1/VEGFC protein level ratio in blood; FEV/FVC ratio"
+GPR158,30,16,8,1,1e-40,1e-40,0.751,diverticular disease,"Red cell distribution width; anxiety measurement, non-high density lipoprotein cholesterol measurement; blood protein amount; body height"
+GRIA4,34,20,7,5,4.0000000000000004e-39,5e-19,0.775,"glioma; primary angle-closure glaucoma; refractive error; refractive error, age at onset, Myopia; social inhibition quality, attention deficit-hyperactivity disorder, substance abuse",Abnormality of refraction; Myopia; age at first sexual intercourse measurement; body mass index
+GPR37,21,15,6,4,1.0000000000000001e-34,2e-15,0.68,B-cell chronic lymphocytic leukemia; cutaneous melanoma; lung adenocarcinoma; thyroid gland carcinoma,"Abnormality of refraction; B-cell chronic lymphocytic leukemia; chromosome, telomeric region length; cutaneous melanoma"
 GAST,6,2,6,2,1e-22,1e-22,0.4,duodenal ulcer; peptic ulcer disease,duodenal ulcer; peptic ulcer disease
 CCL11,22,10,5,2,0.0,9.999999999999999e-27,0.689,Crohn disease; inflammatory bowel disease,C-C motif chemokine 13 level; C-C motif chemokine 7 level; C-C motif chemokine 8 level; CCL13/CCL8 protein level ratio in blood
-MRGPRF,29,19,5,4,7e-38,7e-38,0.745,body height; docosahexaenoic acid to total fatty acids percentage ; strand of hair color; type 2 diabetes mellitus,"aspartate aminotransferase measurement, serum alanine aminotransferase amount; body height; calcium measurement; degree of unsaturation measurement "
-GPR85,5,4,3,2,7e-12,1e-11,0.362,cholelithiasis; smoking initiation,PHF-tau measurement; cholelithiasis; smoking initiation; triglyceride measurement
+SST,10,8,4,4,6e-50,2e-12,0.513,acute pancreatitis; breast cancer; obesity disorder; sweat gland disorder,acute pancreatitis; age at menarche; body height; breast cancer
+GPR26,19,15,3,3,1e-21,7e-18,0.656,"Graves disease; acute myeloid leukemia; metabolic dysfunction-associated steatotic liver disease, type 2 diabetes mellitus","Graves disease; acute myeloid leukemia; alcohol consumption quality; attention deficit-hyperactivity disorder, intelligence, autism spectrum disorder"
 GPR83,20,8,2,1,7e-46,4e-10,0.668,colorectal cancer,IGF-1 measurement; N-acetylaspartate (NAA) measurement; age at menarche; colorectal cancer
-PF4,108,31,2,2,0.0,3e-10,0.933,coronary artery calcification; inflammatory bowel disease,72 kDa inositol polyphosphate 5-phosphatase measurement; C-X-C motif chemokine 5 measurement; C-X-C motif chemokine 6 level; CD5 measurement
-CADM4,11,8,2,2,1e-55,9e-09,0.534,bacteroides seropositivity; body height,bacteroides seropositivity; body height; cD177 antigen measurement; health trait
+GPR85,5,4,1,1,7e-12,3e-08,0.362,cholelithiasis,PHF-tau measurement; cholelithiasis; smoking initiation; triglyceride measurement
+PF4,108,31,1,1,0.0,3e-08,0.933,inflammatory bowel disease,72 kDa inositol polyphosphate 5-phosphatase measurement; C-X-C motif chemokine 5 measurement; C-X-C motif chemokine 6 level; CD5 measurement
 GPR132,1,1,1,1,5e-24,5e-24,0.0,atopic eczema,atopic eczema
+MRGPRF,29,19,1,1,7e-38,3e-09,0.745,type 2 diabetes mellitus,"aspartate aminotransferase measurement, serum alanine aminotransferase amount; body height; calcium measurement; degree of unsaturation measurement "
 GHRL,12,3,1,1,1.9999999999999999e-290,2e-08,0.554,"schizophrenia, autism spectrum disorder","appetite-regulating hormone measurement; ghrelin measurement; schizophrenia, autism spectrum disorder"
-GPR152,6,4,1,1,3e-63,3e-13,0.4,Abnormality of refraction,Abnormality of refraction; erythrocyte volume; hematological measurement; mean corpuscular hemoglobin concentration
-GPR101,4,2,0,0,1e-14,,0.315,,body mass index; drug use measurement
-GNRH2,6,5,0,0,2e-134,,0.4,,blood protein amount; body mass index; oxytocin-neurophysin 1 measurement; progonadoliberin-2 measurement
+CADM4,11,8,0,0,1e-55,,0.534,,bacteroides seropositivity; body height; cD177 antigen measurement; health trait
 CTSG,3,3,0,0,2e-15,,0.253,,C-type lectin domain family 11 member A level; granzyme b measurement; level of tryptase alpha/beta-1 in blood
-GPR4,0,0,0,0,,,0.0,,
+GNRH2,6,5,0,0,2e-134,,0.4,,blood protein amount; body mass index; oxytocin-neurophysin 1 measurement; progonadoliberin-2 measurement
+GPR152,6,4,0,0,3e-63,,0.4,,Abnormality of refraction; erythrocyte volume; hematological measurement; mean corpuscular hemoglobin concentration
+GPR101,4,2,0,0,1e-14,,0.315,,body mass index; drug use measurement
 GPR87,3,1,0,0,5e-24,,0.253,,lymphocyte count
+GPR4,0,0,0,0,,,0.0,,
+NMS,12,7,0,0,2e-17,,0.554,,educational attainment; household income; intelligence; mathematical ability
 MRGPRX2,0,0,0,0,,,0.0,,
 SPX,8,7,0,0,3e-27,,0.464,,bilirubin measurement; cholesterol in medium HDL measurement ; cholesteryl esters in medium HDL measurement; glioma pathogenesis-related protein 1 measurement
 SLITRK3,5,3,0,0,3e-143,,0.362,,SLIT and NTRK-like protein 3 measurement; blood protein amount; level of eukaryotic translation initiation factor 2 subunit 2 in blood serum

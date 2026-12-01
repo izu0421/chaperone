@@ -328,12 +328,21 @@ def entries():
 
 
 GROUPS = [
-    ("protein-confirmed", "Proteins — confirmed",
-     "Two instruments, stated per entry. The chaperone agent returns CONFIRMED_NOVEL when "
-     "six evidence databases find the pair genuinely unreported and nothing contradicts the "
-     "fold. The construct arm confirms differently: the partner folded as the molecule the "
-     "cell actually releases clears the gate across three seeds, beats its own precursor, "
-     "and beats a decoy cut of identical length."),
+    ("protein-confirmed", "Proteins — confirmed novel and plausible",
+     "Three things have to hold at once, and each is checked by a different instrument. "
+     "NOVEL: six evidence databases find the pair genuinely unreported, so it is not an "
+     "interaction someone has already described. BIOLOGICALLY PLAUSIBLE: the partner is "
+     "where it would have to be to meet the receptor — secreted, or on the cell surface "
+     "— which is the check that rejects a cytosolic or nuclear protein however well it "
+     "folds. STRUCTURALLY PLAUSIBLE: the modelled interface is on the extracellular side "
+     "of the membrane, measured as the majority of contacts lying in the outer half of an "
+     "axis from the cytoplasmic centroid to the extracellular one. A pair failing any one "
+     "of the three is not here. The construct arm adds a fourth test of its own: the "
+     "partner folded as the molecule the cell actually releases clears the gate across "
+     "three seeds, beats its own precursor, and beats a decoy cut of identical length. "
+     "Its partners satisfy the biological test by construction: the arm only builds a "
+     "partner UniProt annotates as processed into a released PEPTIDE or CHAIN, which is "
+     "what makes it a molecule the cell can present to a receptor at all."),
     ("protein-tentative", "Proteins — mid/low confidence",
      "The agent calls these novel and nothing contradicts the fold, but it returns every "
      "one at low or medium confidence: the evidence databases are thin rather than silent, "
@@ -350,10 +359,14 @@ GROUPS = [
      "belongs to, or a compartment the pair cannot share. The construct-arm retirements are "
      "different again: the real released molecule does worse than an arbitrary cut of the "
      "same size."),
-    ("ligand-confirmed", "Small molecules — confirmed",
-     "Clears both calibrated gates: confidence (ipTM and ligand pLDDT) and pose (enclosure, "
-     "no clash, no cytoplasmic contact). Both are fitted on 16 receptors whose ligand is "
-     "known against 189 non-binding pairs, never on the orphans themselves."),
+    ("ligand-confirmed", "Small molecules — confirmed novel and plausible",
+     "The same three, read for a small molecule. NOVEL: the receptor has no annotated "
+     "ligand. BIOLOGICALLY PLAUSIBLE: an enzyme or transporter in the atlas makes or "
+     "releases the metabolite, so there is a cell that could present it. STRUCTURALLY "
+     "PLAUSIBLE: the molecule sits in the orthosteric pocket — enclosed, no clash, no "
+     "cytoplasmic contact, and no deeper in the bundle than any of 16 known cognate "
+     "ligands sits. Both calibrated gates are fitted on those 16 receptors, never on the "
+     "orphans themselves."),
     ("ligand-tentative", "Small molecules — mid/low confidence",
      "These clear the sensitive operating point, which recovers 94% of the 16 known "
      "cognate ligands, but not the stricter one, which recovers 75% at higher precision. "
@@ -596,27 +609,27 @@ def main() -> int:
         'class="tag t-${m.role}">${m.role}</span>',
         'class="tag t-${m.role}">${m.role.split("-")[1]}</span>')
     shell = shell.replace("<title>Which molecule holds the interface</title>",
-                          "<title>Every verdict, and why</title>")
+                          "<title>Verification of protein–protein or protein–ligand interactions with the chaperone agent</title>")
     shell = shell.replace("<h1>Which molecule holds the interface</h1>",
-                          "<h1>Every verdict, and why</h1>")
+                          "<h1>Verification of protein–protein or protein–ligand interactions with the chaperone agent</h1>")
     i = shell.index('<p class="sub">')
     j = shell.index("</p>", i) + 4
     n_p = sum(v for k, v in resolved.items() if k.startswith("protein"))
     n_l = sum(v for k, v in resolved.items() if k.startswith("ligand"))
     shell = shell[:i] + (
-        f'<p class="sub">Every candidate the orphan-GPCR screen reached a verdict on: '
-        f'{n_p} protein pairs and {n_l} receptor–metabolite pairs, each in one of three '
-        f'categories, each carrying the specific reason it is there. Protein verdicts come '
-        f'from the chaperone agent, which assembles evidence from six databases and hands '
-        f'the judgement to fixed code, and from the construct arm, which refolds a pair as '
-        f'the molecule the cell releases against its own precursor and a length-matched '
-        f'decoy. Metabolite verdicts come from two gates calibrated on 16 receptors whose '
-        f'ligand is already known. A promiscuous pocket is carried as a caveat on an entry, '
-        f'never as a rejection. '
+        f'<p class="sub">An AlphaFold3 co-folding screen proposes that two molecules '
+        f'can sit together. That is a prediction, not an interaction, so every candidate '
+        f'is put to an agent that assembles orthogonal evidence from six databases and '
+        f'hands the judgement to fixed code \u2014 because an agent that both gathers '
+        f'evidence and rules on it will rationalise the hypothesis it was given. '
+        f'{n_p} protein pairs and {n_l} receptor\u2013metabolite pairs were verified this '
+        f'way. A pair is kept only if it is unreported, if the partner is somewhere it '
+        f'could actually meet the receptor, and if the modelled interface is on the '
+        f'extracellular side of the membrane. Every entry carries the measurement that '
+        f'placed it. '
         f'<a href="../../" style="color:#8fc3f0">chaperone</a> &middot; '
         f'<a href="{HSA}" style="color:#8fc3f0">Human Spatial Atlas</a>. '
-        f'Click one to load it.</p>'
-    ) + shell[j:]
+        f'Click one to load it.</p>') + shell[j:]
     shell = shell.replace("<code>scripts/23_build_pose_viewer.py</code>",
                           "<code>scripts/78_build_verdict_viewer.py</code>")
     # the caveat line, under the reason

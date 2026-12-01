@@ -123,8 +123,13 @@ including INCONCLUSIVE_LOW_CONFIDENCE, which is a legitimate real answer \
 (defer to the wet-lab follow_up), not a failed call to retry. Never treat a \
 chain_pair_iptm below 0.5 as a weak positive signal, however biologically \
 suggestive the residue pattern looks — that threshold is the standard \
-AF-Multimer/AF3 convention for "not predicting a real interaction here", \
-full stop.
+AF-Multimer/AF3 convention for "not predicting a real interaction here". \
+That rule is about what AlphaFold3's own number means, and it does not \
+extend to a pair whose support comes from a DIFFERENT engine. Where a second \
+engine clears its own calibrated gate, a low ipTM means AlphaFold3 does not \
+corroborate the pair, not that the pair is refuted: say exactly that, and \
+judge on the remaining evidence. Two engines that disagree leave a pair \
+uncorroborated, which is a different finding from a pair both reject.
 
 For known-interaction / novelty ("is this ALREADY_KNOWN") always call ALL \
 THREE of string_known_interaction, cellphonedb_known_interaction (cellphonedb \
@@ -341,6 +346,54 @@ accessions and units intact. Do not compress them, do not drop a negation, and \
 do not replace a measurement with a characterisation of it."""
 
 
+# Two engines score these candidates and they disagree on this screen: over the
+# 4,769 folds of the v2 orphan screen, AlphaFold3 interface PAE and RF2-PPI
+# probability correlate at Spearman +0.061, where agreement would be NEGATIVE
+# (lower PAE is better, higher probability is better), and their shortlists
+# overlap on 2 pairs where chance predicts 3.8. A failing fold from one engine
+# therefore does not contradict the other. Showing AlphaFold3's number alone is
+# what sent 183 of 241 RF2-PPI candidates to INSUFFICIENT_EVIDENCE, 160 of them
+# citing both AF3 thresholds in the rationale.
+AF3_PAE_GATE = 3.76          # results/protein_thresholds.json, 2.6% decoy rate
+RF2_PROB_GATE = 0.240        # 95th centile of arm D's 2,000 benchmark decoys
+
+
+def _structural_block(candidate) -> str:
+    """What each engine says, and which of them clears its own gate."""
+    pae = candidate.pae_interaction
+    rf2 = (candidate.extra or {}).get("rf2ppi_prob")
+    try:
+        rf2 = float(rf2) if rf2 not in (None, "") else None
+    except (TypeError, ValueError):
+        rf2 = None
+    af3_clears = pae is not None and float(pae) <= AF3_PAE_GATE
+    rf2_clears = rf2 is not None and rf2 > RF2_PROB_GATE
+
+    out = ["Structural evidence -- TWO independent engines. Either one clearing its own",
+           "calibrated gate counts as structural support; a pair needs ONE, not both.",
+           "",
+           f"  AlphaFold3  ipTM={candidate.iptm}, pTM={candidate.ptm}, "
+           f"interface PAE={pae}",
+           f"              gate: interface PAE <= {AF3_PAE_GATE} A, fitted on the "
+           "published benchmark at a 2.6% decoy rate",
+           f"              -> {'CLEARS' if af3_clears else 'DOES NOT CLEAR'}"]
+    if rf2 is not None:
+        out += [f"  RF2-PPI     interaction probability={rf2:.3f}",
+                f"              gate: > {RF2_PROB_GATE}, the 95th centile of 2,000 "
+                "benchmark decoys, applied within",
+                "              partner-length decile because probability tracks length "
+                "at rho +0.511",
+                f"              -> {'CLEARS' if rf2_clears else 'DOES NOT CLEAR'}"]
+    else:
+        out.append("  RF2-PPI     not scored for this pair")
+    out += ["",
+            "The engines disagree across this screen, so a failing fold from one is NOT",
+            "evidence against a pair the other calls. Do not reject a pair solely because",
+            "AlphaFold3's ipTM is below 0.5 when RF2-PPI clears its gate: record that",
+            "AlphaFold3 does not corroborate it, and weigh the other evidence.", ""]
+    return "\n".join(out)
+
+
 @asynccontextmanager
 async def hpa_mcp_session():
     params = StdioServerParameters(command=sys.executable, args=["-m", "chaperone.sources.server"])
@@ -415,8 +468,7 @@ async def evaluate_candidate(
         )
     user_prompt = (
         header
-        + f"AF3 confidence: ipTM={candidate.iptm}, pTM={candidate.ptm}, "
-        f"PAE_interaction={candidate.pae_interaction}\n"
+        + _structural_block(candidate)
         + (f"Additional supplied evidence:\n{extra_lines}\n" if extra_lines else "")
         + "\nNote: n_samples_colocalized/prop_samples_colocalized, if given, are "
         "REAL observed spatial co-localization from actual samples (not "
