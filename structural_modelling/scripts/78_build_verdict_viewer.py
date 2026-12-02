@@ -72,7 +72,7 @@ CHAP = Path("/data/yzy21/yy/space_agent/chaperone")
 DEST = CHAP / "reports" / "hits"
 SHELL = ROOT / "assets" / "viewer_shell.html"
 LR = Path("/data/yzy21/yy/space_agent/lr_atlas")
-HSA = "https://humanspatialatlas.org/"
+HSA = "https://www.yizhouyu.com/humanspatialatlas/"
 CUT = 4.5
 # the shallowest pose any of 16 known cognate ligands adopts; a small molecule
 # deeper than this is below the pocket, in the G-protein cavity
