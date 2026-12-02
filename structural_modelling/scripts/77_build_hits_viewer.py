@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
 DEST = Path("/data/yzy21/yy/space_agent/chaperone/reports/hits")
 SHELL = ROOT / "assets" / "viewer_shell.html"
-HSA = "https://www.yizhouyu.com/humanspatialatlas/"
+HSA = "https://humanspatialatlas.org/"
 CUT = 4.5
 
 _s23 = iu.spec_from_file_location("b23", ROOT / "scripts" / "23_build_pose_viewer.py")
