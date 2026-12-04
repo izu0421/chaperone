@@ -1,0 +1,20 @@
+pair,confidence,interface_pae,summary,extracellular,transmembrane,cytoplasmic,orthosteric,refs_judged,best_overlap
+GPRC5C+IGF2,low,2.67,"the partner sits on the cytoplasmic face (13 intracellular contacts against 0 outside it), where no solved complex of this family binds a secreted ligand",0,0,13,,0,0
+MRGPRX2+GNRH2,medium,2.17,"the partner occupies the experimental ligand site in 7 of 7 structures carrying one, contacting 6.55, 7.39",23,26,0,"6.55,7.39",7,97
+GPR37+CADM4,low,12.72,"the partner sits on the cytoplasmic face (24 intracellular contacts against 2 outside it), where no solved complex of this family binds a secreted ligand",0,2,24,,0,0
+GPR158+NMS,low,2.99,"no experimental precedent could be tested: 8 structures tried, none carried a ligand with a trustworthy superposition",46,0,1,,0,0
+GPR65+TNFRSF8,low,16.6,the partner occupies the experimental ligand site in 1 of 1 structures carrying one,17,3,0,,1,62
+GPR132+CCL11,low,22.86,"the partner misses the experimental ligand site in all 7 structures carrying one: a site with no precedent, which is not the same as a refuted one",8,3,0,,7,4
+GPR83+GRIA4,low,2.22,the partner occupies the experimental ligand site in 6 of 7 structures carrying one,20,0,0,,7,101
+GPR82+OLR1,low,3.01,"the partner misses the experimental ligand site in all 5 structures carrying one: a site with no precedent, which is not the same as a refuted one",0,8,7,,5,0
+GPR83+SLITRK3,low,12.7,the partner occupies the experimental ligand site in 7 of 7 structures carrying one,30,5,0,,7,214
+GPR65+TNFRSF13B,low,9.69,"the partner misses the experimental ligand site in all 1 structures carrying one: a site with no precedent, which is not the same as a refuted one",0,11,6,,1,0
+MAS1L+CALCB,low,5.08,the partner occupies the experimental ligand site in 8 of 8 structures carrying one,26,12,0,,8,96
+GPR37+MST1,low,16.3,"no experimental precedent could be tested: 8 structures tried, none carried a ligand with a trustworthy superposition",21,3,0,,0,0
+GPR158+EPHA5,low,4.15,"the partner sits on the cytoplasmic face (25 intracellular contacts against 17 outside it), where no solved complex of this family binds a secreted ligand",0,17,25,,0,0
+GPR22+CLSTN1,low,14.65,"the partner sits on the cytoplasmic face (18 intracellular contacts against 15 outside it), where no solved complex of this family binds a secreted ligand",0,15,18,,0,0
+GPR4+FLT1,low,7.42,"the partner misses the experimental ligand site in all 4 structures carrying one: a site with no precedent, which is not the same as a refuted one",10,10,3,,4,0
+MRGPRX2+SPX,low,2.59,"the partner occupies the experimental ligand site in 7 of 7 structures carrying one, contacting 3.32, 6.55",11,22,0,"3.32,6.55",7,86
+GPR65+HCST,low,3.61,"the partner misses the experimental ligand site in all 1 structures carrying one: a site with no precedent, which is not the same as a refuted one",3,27,5,,1,0
+GPR31+TDGF1,low,5.21,"the partner misses the experimental ligand site in all 8 structures carrying one: a site with no precedent, which is not the same as a refuted one",0,15,5,,8,0
+GPR22+SLITRK2,low,7.07,"the partner sits on the cytoplasmic face (31 intracellular contacts against 17 outside it), where no solved complex of this family binds a secreted ligand",0,17,31,,0,0

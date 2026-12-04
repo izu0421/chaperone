@@ -12,6 +12,7 @@ from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
 from .fold_tool import make_fold_tool
+from .pdb_precedent_tool import make_pdb_precedent_tool
 from .resolve_ptm_artifact_tool import make_resolve_ptm_artifact_tool
 from .verdict_tool import make_record_verdict_tool
 from .models import AGENT_MODEL
@@ -432,6 +433,11 @@ async def evaluate_candidate(
             candidate.pair_id, candidate.protein_a, candidate.protein_b,
             fold_semaphore, fold_gpu_cycle, fold_state, tool_calls,
         ))
+        # The structural-precedent arm reads the fold the agent just ran and asks the
+        # PDB whether that pose is a binding mode the family actually uses. It shares
+        # fold_state for the same reason resolve_ptm_artifact does: the model is
+        # already on disk and the agent should not have to carry its path.
+        extra_tools.append(make_pdb_precedent_tool(candidate.pair_id, fold_state, tool_calls))
 
     extra_lines = "\n".join(
         f"{k}={v}" for k, v in candidate.extra.items() if v not in (None, "") and not k.endswith("_sequence")
