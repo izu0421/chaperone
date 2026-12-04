@@ -82,6 +82,28 @@ NEAR = 4.0              # two atoms this close share space, in angstrom
 OVERLAP_ATOMS = 10      # partner atoms in the ligand's space to call it the same site
 CONTACT = 4.5           # receptor residue within this of the partner
 
+# Every sequence alignment here goes through align(): BLOSUM62 with BLAST's gap penalties.
+# gemmi's default (match +1, mismatch -1, gap open -1, gap extend -1) makes gaps so cheap
+# that a global alignment scatters them to collect identities: two unrelated sequences
+# score about 27% identical under it, so a "% identical" printed from it has a floor.
+# Second trap: gemmi's BLOSUM62 is keyed on THREE-letter residue names. Handed one-letter
+# codes, every lookup misses and it falls back, silently, to match +1 / mismatch -4 with
+# gap open -11, which shatters any alignment below ~50% identity (MRGPRF v MRGPRX1:
+# 97 aligned pairs instead of 232). align() expands to three-letter names for that reason.
+# ligand_fold and script 95 import align(); do not call gemmi's aligner directly.
+SCORING = gemmi.AlignmentScoring("b")
+SCORING.gapo = -11
+SCORING.gape = -1
+_THREE = {gemmi.find_tabulated_residue(n).one_letter_code.upper(): n for n in (
+    "ALA", "ARG", "ASN", "ASP", "CYS", "GLN", "GLU", "GLY", "HIS", "ILE",
+    "LEU", "LYS", "MET", "PHE", "PRO", "SER", "THR", "TRP", "TYR", "VAL")}
+
+
+def align(seq_a: str, seq_b: str):
+    """Global BLOSUM62 alignment of two one-letter sequences (gemmi AlignmentResult)."""
+    return gemmi.align_string_sequences([_THREE.get(ch, "UNK") for ch in seq_a],
+                                        [_THREE.get(ch, "UNK") for ch in seq_b], [], SCORING)
+
 
 def _cached(url: str, name: str, ttl_days: int = 30, binary: bool = False):
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -106,7 +128,7 @@ def _seq(residues) -> str:
 def _matched_ca(res_a, res_b):
     """CA pairs between two chains, from a gemmi global alignment."""
     sa, sb = _seq(res_a), _seq(res_b)
-    aln = gemmi.align_string_sequences(list(sa), list(sb), [])
+    aln = align(sa, sb)
     pa, pb, i, j, same = [], [], 0, 0, 0
     for op in aln.cigar_str().replace("M", "M ").replace("I", "I ").replace("D", "D ").split():
         n, kind = int(op[:-1]), op[-1]
@@ -178,7 +200,7 @@ def _ligand_atoms(st, receptor_chain: str, desc: dict[str, str], receptor_seq: s
             scaffold = "coupled receptor" not in label and any(k in label for k in SCAFFOLD)
             if not scaffold and len(poly) >= 20 and receptor_seq:
                 other = _seq(poly)
-                aln = gemmi.align_string_sequences(list(receptor_seq), list(other), [])
+                aln = align(receptor_seq, other)
                 if aln.calculate_identity() > 90:      # a second protomer, not a ligand
                     scaffold = True
             if not scaffold and not _NANOBODY.search(label):
@@ -253,7 +275,7 @@ def references(gene: str, limit: int = 8) -> list[dict]:
     for r in rows:
         if r["receptor"] in ident_of or not r["sequence"] or not me_seq:
             continue
-        aln = gemmi.align_string_sequences(list(me_seq), list(r["sequence"]), [])
+        aln = align(me_seq, r["sequence"])
         ident_of[r["receptor"]] = aln.calculate_identity() / 100.0
     for r in rows:
         r["identity"] = 1.0 if r["own"] else ident_of.get(r["receptor"], 0.0)
@@ -304,7 +326,7 @@ def compare(cif: str | Path, receptor_gene: str, receptor_chain: str = "A",
     ex_pole = cy_pole = None
     if gp:
         gp_seq = "".join(x["amino_acid"] for x in gp)
-        aln = gemmi.align_string_sequences(list(_seq(rec)), list(gp_seq), [])
+        aln = align(_seq(rec), gp_seq)
         i = j = 0
         pos_of = {}
         for op in aln.cigar_str().replace("M", "M ").replace("I", "I ").replace("D", "D ").split():

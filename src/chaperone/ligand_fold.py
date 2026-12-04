@@ -83,13 +83,18 @@ MAX_SPAN = 1.6          # aligned span / aligned pairs; above this the alignment
 # precursor "aligned" to the 340-residue PAC1 receptor chain beside it at 45% identity
 # over 172 columns, and six partners were called mis-folded on comparisons like that.
 # BLOSUM62 with BLAST's gap penalties gives 0 matched columns for the same pair.
-SCORING = gemmi.AlignmentScoring("b")
-SCORING.gapo = -11
-SCORING.gape = -1
+from chaperone.compare_to_pdb import align  # noqa: E402  BLOSUM62 on 3-letter names, gapo -11, gape -1
 SS_BOND = 2.5           # SG-SG, angstrom
-NULL_TM95 = 0.215       # 95th pct of 348 length-matched non-homologous pairs, measured
+NULL_TM95 = 0.211       # 95th pct of 347 length-matched non-homologous pairs, measured
                         # by scripts/96 over this entry set; it warns if they diverge
 SAME_PROTEIN = 0.80     # identity at which a reference is our molecule, not a relative
+RELATED_Z = 8.0         # alignment score this many SDs above shuffles = a homologue.
+# Identity cannot make that call: a global BLOSUM62 alignment of two unrelated chains of
+# similar length runs 14-26% identical over its pairs (median 0.204 across the 352-chain
+# null pool), so the old "identity >= 0.20 is a relative" rule threw out 206 unrelated
+# chains and moved the null's 95th percentile from 0.21 to 0.41. The shuffle z separates
+# with a wide gap on the same pool: unrelated chains reach 4.98, the five trypsin-family
+# proteases drawn against cathepsin G start at 13.8.
 
 
 # ---------------------------------------------------------------- geometry
@@ -158,7 +163,7 @@ def tm_score(mobile: np.ndarray, target: np.ndarray, norm_len: int) -> tuple[flo
 def _pairs(res_a, res_b):
     """Aligned (index_a, index_b) for residues with a CA, from a global alignment."""
     sa, sb = _seq(res_a), _seq(res_b)
-    aln = gemmi.align_string_sequences(list(sa), list(sb), [], SCORING)
+    aln = align(sa, sb)
     out, i, j, same = [], 0, 0, 0
     cig = aln.cigar_str()
     tok, num = [], ""
@@ -514,6 +519,20 @@ def null_chains(length: int, n: int = 25) -> list[dict]:
         p.write_text(json.dumps(data))
     return [dict(pdb=h["identifier"].split("_")[0], entity=h["identifier"])
             for h in data.get("result_set", [])]
+
+
+def related_z(seq_a: str, seq_b: str, n: int = 20) -> float:
+    """Alignment score of a v b in SDs above a v shuffled b (deterministic shuffles)."""
+    import random
+    score = align(seq_a, seq_b).score
+    rnd = random.Random(len(seq_a) * 7919 + len(seq_b))
+    shuffled = []
+    for _ in range(n):
+        x = list(seq_b)
+        rnd.shuffle(x)
+        shuffled.append(align(seq_a, "".join(x)).score)
+    sd = float(np.std(shuffled)) or 1.0
+    return (score - float(np.mean(shuffled))) / sd
 
 
 def null_tm(ours_ca: np.ndarray, other_ca: np.ndarray) -> float:
