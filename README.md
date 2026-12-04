@@ -166,6 +166,17 @@ directory.
 - `chaperone.fold_candidate` / `chaperone.fold_tool` / `chaperone.analyze_fold`
   — real AF3 folding + structural analysis (interface residues, pLDDT,
   PTM/glycosylation overlap, membrane topology).
+- `chaperone.compare_to_pdb` / `chaperone.pdb_precedent_tool` — the pose arm:
+  superposes the model's RECEPTOR on solved structures of its GPCR family and
+  reports whether the modelled partner occupies the space their ligands
+  occupy, in GPCRdb generic numbering.
+- `chaperone.ligand_fold` / `chaperone.ligand_fold_tool` — the fold arm, which
+  asks the question the pose arm assumes an answer to: is the partner chain
+  the shape the PDB says it is? Superposes the PARTNER alone against solved
+  structures of that protein and its relatives and reports TM-score, backbone
+  RMSD and disulfide agreement. The receptor is absent from this fit, so a
+  wrong pose cannot make a fold look right and a right fold cannot rescue a
+  wrong pose. Its TM threshold is measured, not taken from the literature.
 - `chaperone.resolve_ptm_artifact` / `chaperone.resolve_ptm_artifact_tool` /
   `chaperone.glycan_lib` — a bounded (<=2 folds) attempt to actually RESOLVE
   a glycosylation-artifact concern instead of only labelling it: re-folds

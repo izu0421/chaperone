@@ -13,6 +13,7 @@ from mcp.client.stdio import StdioServerParameters, stdio_client
 
 from .fold_tool import make_fold_tool
 from .pdb_precedent_tool import make_pdb_precedent_tool
+from .ligand_fold_tool import make_ligand_fold_tool
 from .resolve_ptm_artifact_tool import make_resolve_ptm_artifact_tool
 from .verdict_tool import make_record_verdict_tool
 from .models import AGENT_MODEL
@@ -438,6 +439,11 @@ async def evaluate_candidate(
         # fold_state for the same reason resolve_ptm_artifact does: the model is
         # already on disk and the agent should not have to carry its path.
         extra_tools.append(make_pdb_precedent_tool(candidate.pair_id, fold_state, tool_calls))
+        # ...and the ligand-fold arm asks the prior question that arm assumes an answer
+        # to: whether the partner chain is the shape the PDB says it is. Separate tool
+        # rather than part of the other, because the receptor is deliberately absent
+        # from this superposition and the two must be able to disagree.
+        extra_tools.append(make_ligand_fold_tool(candidate.pair_id, fold_state, tool_calls))
 
     extra_lines = "\n".join(
         f"{k}={v}" for k, v in candidate.extra.items() if v not in (None, "") and not k.endswith("_sequence")

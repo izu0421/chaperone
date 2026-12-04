@@ -11,6 +11,7 @@
   --cyt:#B2182B;       /* cytoplasmic: the wrong side of the membrane */
   --lig:#E8C547;       /* the partner itself */
   --prec:#7FD99F;      /* where a ligand binds in a solved structure */
+  --fold:#D98FC0;      /* the same molecule as a solved structure folds it */
   --ok:#2E8B57; --bad:#B2182B;
 }
 *{box-sizing:border-box}
@@ -102,6 +103,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
   <span><i style="background:var(--cyt)"></i>cytoplasmic</span>
   <span><i style="background:var(--lig)"></i>partner</span>
   <span><i style="background:var(--prec)"></i>ligand of a solved structure</span>
+  <span><i style="background:var(--fold)"></i>this partner, as it was solved</span>
   <span>grey surface &middot; residues it contacts</span>
   <span><i style="background:var(--cyt);clip-path:polygon(50% 100%,0 0,100% 0)"></i>arrow
   &middot; points to cytoplasm</span>
@@ -122,11 +124,14 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
         <button data-act="topology" aria-pressed="true">topology</button>
         <button data-act="axis" aria-pressed="true">membrane axis</button>
         <button data-act="precedent" aria-pressed="true">known ligand</button>
+        <button data-act="ligandfold" aria-pressed="true">solved partner</button>
         <button data-act="spin" aria-pressed="false">spin</button>
       </div>
       <div class="facts" id="facts"></div>
       <div class="precbar" id="precbar"></div>
       <p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p>
+      <div class="precbar" id="foldbar"></div>
+      <p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p>
     </div>
     <p class="note" id="groupnote"></p>
   </div>
@@ -164,9 +169,10 @@ const GROUPS = [
    note: "Rejected on geometry, with the failing measurement named on each entry. The commonest reason by far is that the metabolite docks against the cytoplasmic face, where an orthosteric ligand cannot be: no cognate pair in the calibration set does this and 38% of known non-binders do."},
 ];
 
-let META = {}, PREC = {}, current = null, precIdx = 0, precModel = null;
+let META = {}, PREC = {}, LF = {}, current = null;
+let precIdx = 0, precModel = null, foldIdx = 0, foldModel = null;
 const state = {surface: true, topology: true, axis: true, precedent: true,
-               spin: false};
+               ligandfold: true, spin: false};
 let V = null, loading = null;
 
 function metric(m){
@@ -286,6 +292,7 @@ function paint(){
       backgroundOpacity: 0.85, borderThickness: 0, inFront: true});
   }
   precedentStyle();
+  ligandFoldStyle();
   V.render();
 }
 
@@ -305,6 +312,60 @@ function precedentStyle(){
     V.setStyle({chain: 'P'}, {});
     V.setStyle({chain: 'Q'}, {});
   }
+}
+
+function ligandFoldStyle(){
+  // Chain L is the SAME molecule as the gold partner, taken from a solved structure and
+  // superposed on our copy of it. The receptor took no part in that fit: this overlay
+  // answers whether the partner is the right shape, and the one above answers whether
+  // it is in the right place, and neither can be used to argue the other.
+  if (!V) return;
+  V.setStyle({chain: 'L'}, state.ligandfold
+    ? {cartoon: {color: '#D98FC0', thickness: 0.22, opacity: 0.9}}
+    : {});
+}
+
+function showLigandFold(job, idx){
+  const list = (LF[job] || {}).overlays || [];
+  foldIdx = idx;
+  document.querySelectorAll('#foldbar button').forEach((b, i) =>
+    b.setAttribute('aria-pressed', String(i === idx)));
+  const f = list[idx];
+  foldNote(job, f);
+  if (!V || !f || !f.file) return;
+  if (foldModel){ V.removeModel(foldModel); foldModel = null; }
+  const token = loading;
+  fetch(f.file).then(r => r.text()).then(txt => {
+    if (token !== loading) return;
+    foldModel = V.addModel(txt, 'pdb');
+    paint();
+    V.render();
+  }).catch(() => {});
+}
+
+function foldNote(job, f){
+  const el = document.getElementById('foldnote');
+  const rec = LF[job] || {};
+  if (!f){
+    el.textContent = rec.summary
+      ? 'Partner fold: ' + rec.summary
+      : 'The partner\u2019s own fold was not tested.';
+    return;
+  }
+  const ss = f.ss_possible
+    ? ` ${f.ss_matched} of ${f.ss_possible} disulfides reproduced`
+      + (f.ss_outside ? `, ${f.ss_outside} more cut out of the construct.` : '.')
+    : (f.ss_ref ? ` All ${f.ss_ref} of its disulfides lie outside this span.` : '');
+  const cov = f.n_aligned < rec.n_residues
+    ? ` Only ${f.n_aligned} of our ${rec.n_residues} residues exist in it.` : '';
+  el.innerHTML = `<b style="color:var(--ink)">${f.pdb}</b> chain ${f.chain} &middot; `
+    + `${f.same_protein ? 'this protein' : Math.round(f.identity * 100)
+       + '% identical'}, `
+    + (f.short ? '' : `TM <b style="color:var(--ink)">${f.tm}</b>, `)
+    + `backbone RMSD <b style="color:var(--ink)">${f.rmsd}</b> &#8491; over `
+    + `${f.n_aligned} residues.${ss}${cov}`
+    + (f.short ? ' A peptide this short has no fold of its own: this is the'
+                 + ' conformation it takes when bound, not a fold to reproduce.' : '');
 }
 
 function showPrecedent(job, idx){
@@ -369,6 +430,19 @@ function select(job){
       ? `No experimental precedent tested — ${why}.`
       : 'No experimental precedent could be tested for this receptor.';
   }
+  // the solved copies of the PARTNER itself, best fold agreement first
+  const flist = (LF[job] || {}).overlays || [];
+  const fbar = document.getElementById('foldbar');
+  fbar.innerHTML = flist.length
+    ? '<span class="lbl">partner solved in</span>' + flist.map((f, i) =>
+        `<button data-i="${i}" aria-pressed="${i === 0}">${f.pdb}`
+        + ` <span style="color:var(--mut)">${f.short ? f.rmsd + ' &#8491;'
+            : 'TM ' + f.tm}</span></button>`).join('')
+    : '';
+  fbar.querySelectorAll('button').forEach(b =>
+    b.onclick = () => showLigandFold(job, Number(b.dataset.i)));
+  if (!flist.length) foldNote(job, null);
+
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';
 
@@ -384,6 +458,7 @@ function select(job){
     V.removeAllModels();
     V.addModel(txt, 'pdb');
     precModel = null;
+    foldModel = null;
     paint();
     V.zoomTo({chain: m.ligand_chain});
     V.zoom(0.45);
@@ -393,6 +468,8 @@ function select(job){
     // in THIS model's frame by scripts/95_hits_precedent_overlay.py, so nothing the
     // reader is looking at has to move.
     if (((PREC[job] || {}).precedents || []).length) showPrecedent(job, 0);
+    if (((LF[job] || {}).overlays || []).length) showLigandFold(job, 0);
+    else foldNote(job, null);
   }).catch(() => {
     if (token === loading) el.classList.add('empty');
   });
@@ -400,6 +477,9 @@ function select(job){
 
 fetch('precedent.json').then(r => r.ok ? r.json() : {}).then(p => { PREC = p; })
   .catch(() => { PREC = {}; });
+
+fetch('ligand_fold.json').then(r => r.ok ? r.json() : {})
+  .then(p => { LF = p.entries || {}; }).catch(() => { LF = {}; });
 
 fetch('meta.json').then(r => r.json()).then(meta => {
   META = meta;
