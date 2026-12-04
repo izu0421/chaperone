@@ -1,374 +1,1195 @@
 {
  "ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227": {
   "tested": true,
-  "pdb": "7S8M",
-  "reference": "MRGPRX2",
-  "own": false,
-  "identity": 0.421,
-  "rmsd": 1.35,
-  "ligand": "A:cortistatin 14",
-  "ligand_names": "CORTISTATIN-14",
-  "atoms_in_ligand_space": 73,
-  "min_dist": 0.34,
-  "overlaps": true,
-  "file": "s/PREC_ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227.pdb"
+  "precedents": [
+   {
+    "pdb": "8DWG",
+    "reference": "MRGPRX1",
+    "own": false,
+    "identity": 0.404,
+    "rmsd": 1.59,
+    "state": "Active",
+    "ligand": "A:proenkephalin-a; U39",
+    "ligand_names": "CHEMBL5177388; bovine adrenal medulla peptide 8-22 (Human)",
+    "atoms_in_ligand_space": 130,
+    "min_dist": 0.22,
+    "overlaps": true,
+    "file": "s/PREC_ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227_8DWG.pdb"
+   },
+   {
+    "pdb": "8DWC",
+    "reference": "MRGPRX1",
+    "own": false,
+    "identity": 0.404,
+    "rmsd": 1.46,
+    "state": "Active",
+    "ligand": "A:proenkephalin-a",
+    "ligand_names": "bovine adrenal medulla peptide 8-22 (Human)",
+    "atoms_in_ligand_space": 116,
+    "min_dist": 0.32,
+    "overlaps": true,
+    "file": "s/PREC_ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227_8DWC.pdb"
+   },
+   {
+    "pdb": "8JGF",
+    "reference": "MRGPRX1",
+    "own": false,
+    "identity": 0.404,
+    "rmsd": 1.47,
+    "state": "Active",
+    "ligand": "L:bam8-22",
+    "ligand_names": "bovine adrenal medulla peptide 8-22 (Human)",
+    "atoms_in_ligand_space": 115,
+    "min_dist": 0.39,
+    "overlaps": true,
+    "file": "s/PREC_ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227_8JGF.pdb"
+   }
+  ]
  },
  "ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116": {
   "tested": true,
-  "pdb": "7VV4",
-  "reference": "MRGPRX2",
-  "own": true,
-  "identity": 1.0,
-  "rmsd": 0.91,
-  "ligand": "L:circular cortistatin-14",
-  "ligand_names": "linear cortistatin-14",
-  "atoms_in_ligand_space": 81,
-  "min_dist": 0.33,
-  "overlaps": true,
-  "file": "s/PREC_ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116.pdb"
+  "precedents": [
+   {
+    "pdb": "7VV4",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 0.91,
+    "state": "Active",
+    "ligand": "L:circular cortistatin-14",
+    "ligand_names": "linear cortistatin-14",
+    "atoms_in_ligand_space": 81,
+    "min_dist": 0.33,
+    "overlaps": true,
+    "file": "s/PREC_ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116_7VV4.pdb"
+   },
+   {
+    "pdb": "7S8L",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.05,
+    "state": "Active",
+    "ligand": "A:cortistatin 14",
+    "ligand_names": "CORTISTATIN-14",
+    "atoms_in_ligand_space": 74,
+    "min_dist": 0.4,
+    "overlaps": true,
+    "file": "s/PREC_ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116_7S8L.pdb"
+   },
+   {
+    "pdb": "7S8M",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 0.88,
+    "state": "Active",
+    "ligand": "A:cortistatin 14",
+    "ligand_names": "CORTISTATIN-14",
+    "atoms_in_ligand_space": 73,
+    "min_dist": 0.25,
+    "overlaps": true,
+    "file": "s/PREC_ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116_7S8M.pdb"
+   }
+  ]
  },
  "ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243": {
   "tested": true,
-  "pdb": "9JCO",
-  "reference": "GPR4",
-  "own": true,
-  "identity": 1.0,
-  "rmsd": 1.07,
-  "ligand": "A1L35; A1L35",
-  "ligand_names": "Lysophosphatidylcholine (LPC)",
-  "atoms_in_ligand_space": 0,
-  "min_dist": 27.15,
-  "overlaps": false,
-  "file": "s/PREC_ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243.pdb"
+  "precedents": [
+   {
+    "pdb": "9LMP",
+    "reference": "GPR4",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 0.95,
+    "state": "Active",
+    "ligand": "A1L1E",
+    "ligand_names": "NE 52-QQ57",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 8.2,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243_9LMP.pdb"
+   },
+   {
+    "pdb": "9JCO",
+    "reference": "GPR4",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.07,
+    "state": "Active",
+    "ligand": "A1L35; A1L35",
+    "ligand_names": "Lysophosphatidylcholine (LPC)",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 27.15,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243_9JCO.pdb"
+   },
+   {
+    "pdb": "9JCQ",
+    "reference": "GPR4",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.09,
+    "state": "Active",
+    "ligand": "A1L35; A1L35",
+    "ligand_names": "Lysophosphatidylcholine (LPC)",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 27.34,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243_9JCQ.pdb"
+   }
+  ]
  },
  "ARM_T2_GPR152__GHRL__Obestatin_76-98": {
-  "tested": false
+  "tested": false,
+  "precedents": []
  },
  "ARM_T2_GPR152__PF4__Platelet-factor-4,-short_48-101": {
-  "tested": false
+  "tested": false,
+  "precedents": []
  },
  "ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92": {
   "tested": true,
-  "pdb": "7S8L",
-  "reference": "MRGPRX2",
-  "own": true,
-  "identity": 1.0,
-  "rmsd": 1.15,
-  "ligand": "A:cortistatin 14",
-  "ligand_names": "CORTISTATIN-14",
-  "atoms_in_ligand_space": 45,
-  "min_dist": 0.16,
-  "overlaps": true,
-  "file": "s/PREC_ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92.pdb"
+  "precedents": [
+   {
+    "pdb": "7S8L",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.15,
+    "state": "Active",
+    "ligand": "A:cortistatin 14",
+    "ligand_names": "CORTISTATIN-14",
+    "atoms_in_ligand_space": 45,
+    "min_dist": 0.16,
+    "overlaps": true,
+    "file": "s/PREC_ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92_7S8L.pdb"
+   },
+   {
+    "pdb": "7VV4",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.01,
+    "state": "Active",
+    "ligand": "L:circular cortistatin-14",
+    "ligand_names": "linear cortistatin-14",
+    "atoms_in_ligand_space": 44,
+    "min_dist": 0.31,
+    "overlaps": true,
+    "file": "s/PREC_ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92_7VV4.pdb"
+   },
+   {
+    "pdb": "7S8M",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 0.97,
+    "state": "Active",
+    "ligand": "A:cortistatin 14",
+    "ligand_names": "CORTISTATIN-14",
+    "atoms_in_ligand_space": 41,
+    "min_dist": 0.52,
+    "overlaps": true,
+    "file": "s/PREC_ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92_7S8M.pdb"
+   }
+  ]
  },
  "ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35": {
   "tested": true,
-  "pdb": "8GY7",
-  "reference": "MC2R",
-  "own": false,
-  "identity": 0.38,
-  "rmsd": 4.62,
-  "ligand": "M:corticotropin; P:melanocortin-2 receptor accessory protei",
-  "ligand_names": "ACTH (Corticotropin); Calcium",
-  "atoms_in_ligand_space": 0,
-  "min_dist": 13.49,
-  "overlaps": false,
-  "file": "s/PREC_ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35.pdb"
+  "precedents": [
+   {
+    "pdb": "7NA7",
+    "reference": "GHSR",
+    "own": false,
+    "identity": 0.377,
+    "rmsd": 1.53,
+    "state": "Active",
+    "ligand": "L:ghrelin-27; 1IC",
+    "ligand_names": "Ghrelin-27",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 26.41,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35_7NA7.pdb"
+   },
+   {
+    "pdb": "8ZCJ",
+    "reference": "SSTR5",
+    "own": false,
+    "identity": 0.374,
+    "rmsd": 1.57,
+    "state": "Active",
+    "ligand": "A:004-dtr-lys-tyr-pha-hyp; 004; PHA",
+    "ligand_names": "pasireotide",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 25.82,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35_8ZCJ.pdb"
+   },
+   {
+    "pdb": "7F9Z",
+    "reference": "GHSR",
+    "own": false,
+    "identity": 0.377,
+    "rmsd": 1.58,
+    "state": "Active",
+    "ligand": "C:3-pyridin-4-yl-2,4-dihydro-indeno[1,2-.c; NH2",
+    "ligand_names": "GHRP-6",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 26.05,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR39__FGA__Fibrinopeptide-A_20-35_7F9Z.pdb"
+   }
+  ]
  },
  "ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120": {
-  "tested": false
+  "tested": true,
+  "precedents": [
+   {
+    "pdb": "8WZ2",
+    "reference": "QRFPR",
+    "own": false,
+    "identity": 0.359,
+    "rmsd": 1.44,
+    "state": "Active",
+    "ligand": "L:orexigenic neuropeptide qrfp",
+    "ligand_names": "26RFa",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 31.46,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120_8WZ2.pdb"
+   },
+   {
+    "pdb": "9P7Z",
+    "reference": "NTSR1",
+    "own": false,
+    "identity": 0.35,
+    "rmsd": 1.95,
+    "state": "Active",
+    "ligand": "L:nts(8-13)",
+    "ligand_names": "NTS8\u201313",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 38.9,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120_9P7Z.pdb"
+   }
+  ]
  },
  "ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44": {
   "tested": true,
-  "pdb": "8GY7",
-  "reference": "MC2R",
-  "own": false,
-  "identity": 0.38,
-  "rmsd": 4.48,
-  "ligand": "M:corticotropin; P:melanocortin-2 receptor accessory protei",
-  "ligand_names": "ACTH (Corticotropin); Calcium",
-  "atoms_in_ligand_space": 0,
-  "min_dist": 12.64,
-  "overlaps": false,
-  "file": "s/PREC_ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44.pdb"
+  "precedents": [
+   {
+    "pdb": "7F9Z",
+    "reference": "GHSR",
+    "own": false,
+    "identity": 0.377,
+    "rmsd": 1.45,
+    "state": "Active",
+    "ligand": "C:3-pyridin-4-yl-2,4-dihydro-indeno[1,2-.c; NH2",
+    "ligand_names": "GHRP-6",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 24.12,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44_7F9Z.pdb"
+   },
+   {
+    "pdb": "7NA7",
+    "reference": "GHSR",
+    "own": false,
+    "identity": 0.377,
+    "rmsd": 1.46,
+    "state": "Active",
+    "ligand": "L:ghrelin-27; 1IC",
+    "ligand_names": "Ghrelin-27",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 24.36,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44_7NA7.pdb"
+   },
+   {
+    "pdb": "8ZCJ",
+    "reference": "SSTR5",
+    "own": false,
+    "identity": 0.374,
+    "rmsd": 1.56,
+    "state": "Active",
+    "ligand": "A:004-dtr-lys-tyr-pha-hyp; 004; PHA",
+    "ligand_names": "pasireotide",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 23.85,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR39__FGB__Fibrinopeptide-B_31-44_8ZCJ.pdb"
+   }
+  ]
  },
  "ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103": {
   "tested": true,
-  "pdb": "8HN1",
-  "reference": "ADRA1A",
-  "own": false,
-  "identity": 0.384,
-  "rmsd": 1.65,
-  "ligand": "C:toxin adtx1",
-  "ligand_names": "&rho;-Da1a",
-  "atoms_in_ligand_space": 0,
-  "min_dist": 28.75,
-  "overlaps": false,
-  "file": "s/PREC_ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103.pdb"
+  "precedents": [
+   {
+    "pdb": "7NA7",
+    "reference": "GHSR",
+    "own": false,
+    "identity": 0.363,
+    "rmsd": 1.42,
+    "state": "Active",
+    "ligand": "L:ghrelin-27; 1IC",
+    "ligand_names": "Ghrelin-27",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 25.95,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103_7NA7.pdb"
+   },
+   {
+    "pdb": "8HN1",
+    "reference": "ADRA1A",
+    "own": false,
+    "identity": 0.384,
+    "rmsd": 1.65,
+    "state": "Inactive",
+    "ligand": "C:toxin adtx1",
+    "ligand_names": "&rho;-Da1a",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 28.75,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103_8HN1.pdb"
+   },
+   {
+    "pdb": "9KFI",
+    "reference": "RXFP3",
+    "own": false,
+    "identity": 0.368,
+    "rmsd": 1.66,
+    "state": "Active",
+    "ligand": "B:relaxin-3 b chain",
+    "ligand_names": "Relaxin-3 (chain B); Relaxin-3 (chain A)",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 25.7,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103_9KFI.pdb"
+   }
+  ]
  },
  "ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513": {
   "tested": true,
-  "pdb": "8HN1",
-  "reference": "ADRA1A",
-  "own": false,
-  "identity": 0.429,
-  "rmsd": 1.83,
-  "ligand": "C:toxin adtx1",
-  "ligand_names": "&rho;-Da1a",
-  "atoms_in_ligand_space": 0,
-  "min_dist": 31.42,
-  "overlaps": false,
-  "file": "s/PREC_ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513.pdb"
+  "precedents": [
+   {
+    "pdb": "8XIR",
+    "reference": "SSTR3",
+    "own": false,
+    "identity": 0.417,
+    "rmsd": 1.44,
+    "state": "Active",
+    "ligand": "F:pasireotide; 004; TY5; A1D5E",
+    "ligand_names": "pasireotide",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 28.54,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513_8XIR.pdb"
+   },
+   {
+    "pdb": "9KFI",
+    "reference": "RXFP3",
+    "own": false,
+    "identity": 0.404,
+    "rmsd": 1.62,
+    "state": "Active",
+    "ligand": "B:relaxin-3 b chain",
+    "ligand_names": "Relaxin-3 (chain B); Relaxin-3 (chain A)",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 28.52,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513_9KFI.pdb"
+   },
+   {
+    "pdb": "8IA7",
+    "reference": "CCKBR",
+    "own": false,
+    "identity": 0.411,
+    "rmsd": 1.65,
+    "state": "Active",
+    "ligand": "L:cck-8; NH2",
+    "ligand_names": "CCK-8 (Human)",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 28.41,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513_8IA7.pdb"
+   }
+  ]
  },
  "ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118": {
   "tested": true,
-  "pdb": "9X3Z",
-  "reference": "MAS1",
-  "own": false,
-  "identity": 0.428,
-  "rmsd": 1.56,
-  "ligand": "L:npff",
-  "ligand_names": "neuropeptide FF (Human)",
-  "atoms_in_ligand_space": 0,
-  "min_dist": 5.45,
-  "overlaps": false,
-  "file": "s/PREC_ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118.pdb"
+  "precedents": [
+   {
+    "pdb": "9X3Z",
+    "reference": "MAS1",
+    "own": false,
+    "identity": 0.428,
+    "rmsd": 1.56,
+    "state": "Active",
+    "ligand": "L:npff",
+    "ligand_names": "neuropeptide FF (Human)",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 5.45,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118_9X3Z.pdb"
+   },
+   {
+    "pdb": "9X3Y",
+    "reference": "MAS1",
+    "own": false,
+    "identity": 0.428,
+    "rmsd": 1.56,
+    "state": "Intermediate",
+    "ligand": "L:npff",
+    "ligand_names": "neuropeptide FF (Human)",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 5.45,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118_9X3Y.pdb"
+   },
+   {
+    "pdb": "8DWG",
+    "reference": "MRGPRX1",
+    "own": false,
+    "identity": 0.419,
+    "rmsd": 1.59,
+    "state": "Active",
+    "ligand": "A:proenkephalin-a; U39",
+    "ligand_names": "CHEMBL5177388; bovine adrenal medulla peptide 8-22 (Human)",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 7.22,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118_8DWG.pdb"
+   }
+  ]
  },
  "ARM_T2_MAS1L__TDGF1__Protein-Cripto_31-150": {
   "tested": true,
-  "pdb": "9X3Z",
-  "reference": "MAS1",
-  "own": false,
-  "identity": 0.428,
-  "rmsd": 1.54,
-  "ligand": "L:npff",
-  "ligand_names": "neuropeptide FF (Human)",
-  "atoms_in_ligand_space": 0,
-  "min_dist": 8.83,
-  "overlaps": false,
-  "file": "s/PREC_ARM_T2_MAS1L__TDGF1__Protein-Cripto_31-150.pdb"
+  "precedents": [
+   {
+    "pdb": "8JGB",
+    "reference": "MRGPRX1",
+    "own": false,
+    "identity": 0.419,
+    "rmsd": 1.5,
+    "state": "Active",
+    "ligand": "L:conorfamide-tx2",
+    "ligand_names": "Conorfamide-Tx2",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 9.69,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_MAS1L__TDGF1__Protein-Cripto_31-150_8JGB.pdb"
+   },
+   {
+    "pdb": "9X3Z",
+    "reference": "MAS1",
+    "own": false,
+    "identity": 0.428,
+    "rmsd": 1.54,
+    "state": "Active",
+    "ligand": "L:npff",
+    "ligand_names": "neuropeptide FF (Human)",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 8.83,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_MAS1L__TDGF1__Protein-Cripto_31-150_9X3Z.pdb"
+   },
+   {
+    "pdb": "9X3Y",
+    "reference": "MAS1",
+    "own": false,
+    "identity": 0.428,
+    "rmsd": 1.54,
+    "state": "Intermediate",
+    "ligand": "L:npff",
+    "ligand_names": "neuropeptide FF (Human)",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 8.83,
+    "overlaps": false,
+    "file": "s/PREC_ARM_T2_MAS1L__TDGF1__Protein-Cripto_31-150_9X3Y.pdb"
+   }
+  ]
  },
  "GPR65__TNFRSF8": {
-  "tested": false
+  "tested": true,
+  "precedents": [
+   {
+    "pdb": "8WZ2",
+    "reference": "QRFPR",
+    "own": false,
+    "identity": 0.359,
+    "rmsd": 1.46,
+    "state": "Active",
+    "ligand": "L:orexigenic neuropeptide qrfp",
+    "ligand_names": "26RFa",
+    "atoms_in_ligand_space": 130,
+    "min_dist": 0.46,
+    "overlaps": true,
+    "file": "s/PREC_GPR65__TNFRSF8_8WZ2.pdb"
+   },
+   {
+    "pdb": "9P7Z",
+    "reference": "NTSR1",
+    "own": false,
+    "identity": 0.35,
+    "rmsd": 1.9,
+    "state": "Active",
+    "ligand": "L:nts(8-13)",
+    "ligand_names": "NTS8\u201313",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 5.54,
+    "overlaps": false,
+    "file": "s/PREC_GPR65__TNFRSF8_9P7Z.pdb"
+   }
+  ]
  },
  "MRGPRX2__GNRH2": {
   "tested": true,
-  "pdb": "7VV4",
-  "reference": "MRGPRX2",
-  "own": true,
-  "identity": 1.0,
-  "rmsd": 0.85,
-  "ligand": "L:circular cortistatin-14",
-  "ligand_names": "linear cortistatin-14",
-  "atoms_in_ligand_space": 97,
-  "min_dist": 0.4,
-  "overlaps": true,
-  "file": "s/PREC_MRGPRX2__GNRH2.pdb"
+  "precedents": [
+   {
+    "pdb": "7VV4",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 0.85,
+    "state": "Active",
+    "ligand": "L:circular cortistatin-14",
+    "ligand_names": "linear cortistatin-14",
+    "atoms_in_ligand_space": 97,
+    "min_dist": 0.4,
+    "overlaps": true,
+    "file": "s/PREC_MRGPRX2__GNRH2_7VV4.pdb"
+   },
+   {
+    "pdb": "7S8L",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.01,
+    "state": "Active",
+    "ligand": "A:cortistatin 14",
+    "ligand_names": "CORTISTATIN-14",
+    "atoms_in_ligand_space": 96,
+    "min_dist": 0.5,
+    "overlaps": true,
+    "file": "s/PREC_MRGPRX2__GNRH2_7S8L.pdb"
+   },
+   {
+    "pdb": "7S8M",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 0.91,
+    "state": "Active",
+    "ligand": "A:cortistatin 14",
+    "ligand_names": "CORTISTATIN-14",
+    "atoms_in_ligand_space": 84,
+    "min_dist": 0.43,
+    "overlaps": true,
+    "file": "s/PREC_MRGPRX2__GNRH2_7S8M.pdb"
+   }
+  ]
  },
  "GPR65__HCST": {
-  "tested": false
+  "tested": true,
+  "precedents": [
+   {
+    "pdb": "8WZ2",
+    "reference": "QRFPR",
+    "own": false,
+    "identity": 0.359,
+    "rmsd": 1.48,
+    "state": "Active",
+    "ligand": "L:orexigenic neuropeptide qrfp",
+    "ligand_names": "26RFa",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 9.64,
+    "overlaps": false,
+    "file": "s/PREC_GPR65__HCST_8WZ2.pdb"
+   },
+   {
+    "pdb": "9P7Z",
+    "reference": "NTSR1",
+    "own": false,
+    "identity": 0.35,
+    "rmsd": 1.88,
+    "state": "Active",
+    "ligand": "L:nts(8-13)",
+    "ligand_names": "NTS8\u201313",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 10.59,
+    "overlaps": false,
+    "file": "s/PREC_GPR65__HCST_9P7Z.pdb"
+   }
+  ]
  },
  "GPR83__SLITRK3": {
   "tested": true,
-  "pdb": "8ZPT",
-  "reference": "PRLHR",
-  "own": false,
-  "identity": 0.422,
-  "rmsd": 1.84,
-  "ligand": "L:prolactin-releasing peptide prrp20; NH2",
-  "ligand_names": "PrRP20",
-  "atoms_in_ligand_space": 158,
-  "min_dist": 0.25,
-  "overlaps": true,
-  "file": "s/PREC_GPR83__SLITRK3.pdb"
+  "precedents": [
+   {
+    "pdb": "8ZPT",
+    "reference": "PRLHR",
+    "own": false,
+    "identity": 0.422,
+    "rmsd": 1.84,
+    "state": "Active",
+    "ligand": "L:prolactin-releasing peptide prrp20; NH2",
+    "ligand_names": "PrRP20",
+    "atoms_in_ligand_space": 158,
+    "min_dist": 0.25,
+    "overlaps": true,
+    "file": "s/PREC_GPR83__SLITRK3_8ZPT.pdb"
+   },
+   {
+    "pdb": "9K26",
+    "reference": "PRLHR",
+    "own": false,
+    "identity": 0.422,
+    "rmsd": 1.8,
+    "state": "Active",
+    "ligand": "F:prolactin-releasing peptide prrp31; NH2",
+    "ligand_names": "PrRP31",
+    "atoms_in_ligand_space": 148,
+    "min_dist": 0.48,
+    "overlaps": true,
+    "file": "s/PREC_GPR83__SLITRK3_9K26.pdb"
+   },
+   {
+    "pdb": "9K27",
+    "reference": "PRLHR",
+    "own": false,
+    "identity": 0.422,
+    "rmsd": 1.86,
+    "state": "Active",
+    "ligand": "F:prolactin-releasing peptide prrp31; NH2",
+    "ligand_names": "PrRP31",
+    "atoms_in_ligand_space": 148,
+    "min_dist": 0.48,
+    "overlaps": true,
+    "file": "s/PREC_GPR83__SLITRK3_9K27.pdb"
+   }
+  ]
  },
  "GPR4__FLT1": {
-  "tested": false
+  "tested": true,
+  "precedents": [
+   {
+    "pdb": "9LMP",
+    "reference": "GPR4",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.23,
+    "state": "Active",
+    "ligand": "A1L1E",
+    "ligand_names": "NE 52-QQ57",
+    "atoms_in_ligand_space": 4,
+    "min_dist": 1.93,
+    "overlaps": false,
+    "file": "s/PREC_GPR4__FLT1_9LMP.pdb"
+   },
+   {
+    "pdb": "9JFU",
+    "reference": "GPR4",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.61,
+    "state": "Active",
+    "ligand": "A1L1E",
+    "ligand_names": "NE 52-QQ57",
+    "atoms_in_ligand_space": 4,
+    "min_dist": 0.69,
+    "overlaps": false,
+    "file": "s/PREC_GPR4__FLT1_9JFU.pdb"
+   }
+  ]
  },
  "GPR31__TDGF1": {
   "tested": true,
-  "pdb": "8HN1",
-  "reference": "ADRA1A",
-  "own": false,
-  "identity": 0.429,
-  "rmsd": 1.74,
-  "ligand": "C:toxin adtx1",
-  "ligand_names": "&rho;-Da1a",
-  "atoms_in_ligand_space": 20,
-  "min_dist": 2.25,
-  "overlaps": true,
-  "file": "s/PREC_GPR31__TDGF1.pdb"
+  "precedents": [
+   {
+    "pdb": "8HN1",
+    "reference": "ADRA1A",
+    "own": false,
+    "identity": 0.429,
+    "rmsd": 1.74,
+    "state": "Inactive",
+    "ligand": "C:toxin adtx1",
+    "ligand_names": "&rho;-Da1a",
+    "atoms_in_ligand_space": 20,
+    "min_dist": 2.25,
+    "overlaps": true,
+    "file": "s/PREC_GPR31__TDGF1_8HN1.pdb"
+   },
+   {
+    "pdb": "9IQV",
+    "reference": "ADRA1A",
+    "own": false,
+    "identity": 0.429,
+    "rmsd": 1.71,
+    "state": "Inactive",
+    "ligand": "A:muscarinic toxin 3",
+    "ligand_names": "muscarinic toxin 3",
+    "atoms_in_ligand_space": 17,
+    "min_dist": 1.6,
+    "overlaps": true,
+    "file": "s/PREC_GPR31__TDGF1_9IQV.pdb"
+   },
+   {
+    "pdb": "8XIR",
+    "reference": "SSTR3",
+    "own": false,
+    "identity": 0.417,
+    "rmsd": 1.45,
+    "state": "Active",
+    "ligand": "F:pasireotide; 004; TY5; A1D5E",
+    "ligand_names": "pasireotide",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 15.25,
+    "overlaps": false,
+    "file": "s/PREC_GPR31__TDGF1_8XIR.pdb"
+   }
+  ]
  },
  "GPR158__NMS": {
-  "tested": false
+  "tested": false,
+  "precedents": []
  },
  "GPR132__CCL11": {
   "tested": true,
-  "pdb": "7F4F",
-  "reference": "MC1R",
-  "own": false,
-  "identity": 0.363,
-  "rmsd": 1.95,
-  "ligand": "F:afamelanotide",
-  "ligand_names": "Calcium; afamelanotide",
-  "atoms_in_ligand_space": 73,
-  "min_dist": 0.54,
-  "overlaps": true,
-  "file": "s/PREC_GPR132__CCL11.pdb"
+  "precedents": [
+   {
+    "pdb": "7F4F",
+    "reference": "MC1R",
+    "own": false,
+    "identity": 0.363,
+    "rmsd": 1.95,
+    "state": "Active",
+    "ligand": "F:afamelanotide",
+    "ligand_names": "Calcium; afamelanotide",
+    "atoms_in_ligand_space": 73,
+    "min_dist": 0.54,
+    "overlaps": true,
+    "file": "s/PREC_GPR132__CCL11_7F4F.pdb"
+   },
+   {
+    "pdb": "7F4H",
+    "reference": "MC1R",
+    "own": false,
+    "identity": 0.363,
+    "rmsd": 1.97,
+    "state": "Active",
+    "ligand": "F:afamelanotide",
+    "ligand_names": "afamelanotide; Calcium",
+    "atoms_in_ligand_space": 69,
+    "min_dist": 0.27,
+    "overlaps": true,
+    "file": "s/PREC_GPR132__CCL11_7F4H.pdb"
+   },
+   {
+    "pdb": "8HVI",
+    "reference": "GPR132",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 2.11,
+    "state": "Active",
+    "ligand": "NFI",
+    "ligand_names": "NOX-6-7",
+    "atoms_in_ligand_space": 50,
+    "min_dist": 0.18,
+    "overlaps": true,
+    "file": "s/PREC_GPR132__CCL11_8HVI.pdb"
+   }
+  ]
  },
  "GPR37__MST1": {
-  "tested": false
+  "tested": false,
+  "precedents": []
  },
  "GPR37__CADM4": {
-  "tested": false
+  "tested": false,
+  "precedents": []
  },
  "GPR83__GRIA4": {
   "tested": true,
-  "pdb": "8ZPT",
-  "reference": "PRLHR",
-  "own": false,
-  "identity": 0.422,
-  "rmsd": 1.71,
-  "ligand": "L:prolactin-releasing peptide prrp20; NH2",
-  "ligand_names": "PrRP20",
-  "atoms_in_ligand_space": 141,
-  "min_dist": 0.38,
-  "overlaps": true,
-  "file": "s/PREC_GPR83__GRIA4.pdb"
+  "precedents": [
+   {
+    "pdb": "8ZPT",
+    "reference": "PRLHR",
+    "own": false,
+    "identity": 0.422,
+    "rmsd": 1.71,
+    "state": "Active",
+    "ligand": "L:prolactin-releasing peptide prrp20; NH2",
+    "ligand_names": "PrRP20",
+    "atoms_in_ligand_space": 141,
+    "min_dist": 0.38,
+    "overlaps": true,
+    "file": "s/PREC_GPR83__GRIA4_8ZPT.pdb"
+   },
+   {
+    "pdb": "8ZPS",
+    "reference": "PRLHR",
+    "own": false,
+    "identity": 0.422,
+    "rmsd": 1.7,
+    "state": "Active",
+    "ligand": "L:prolactin-releasing peptide prrp20; NH2",
+    "ligand_names": "PrRP20",
+    "atoms_in_ligand_space": 124,
+    "min_dist": 0.32,
+    "overlaps": true,
+    "file": "s/PREC_GPR83__GRIA4_8ZPS.pdb"
+   },
+   {
+    "pdb": "9K27",
+    "reference": "PRLHR",
+    "own": false,
+    "identity": 0.422,
+    "rmsd": 1.75,
+    "state": "Active",
+    "ligand": "F:prolactin-releasing peptide prrp31; NH2",
+    "ligand_names": "PrRP31",
+    "atoms_in_ligand_space": 101,
+    "min_dist": 0.24,
+    "overlaps": true,
+    "file": "s/PREC_GPR83__GRIA4_9K27.pdb"
+   }
+  ]
  },
  "MRGPRX2__SPX": {
   "tested": true,
-  "pdb": "7VV4",
-  "reference": "MRGPRX2",
-  "own": true,
-  "identity": 1.0,
-  "rmsd": 0.87,
-  "ligand": "L:circular cortistatin-14",
-  "ligand_names": "linear cortistatin-14",
-  "atoms_in_ligand_space": 81,
-  "min_dist": 0.2,
-  "overlaps": true,
-  "file": "s/PREC_MRGPRX2__SPX.pdb"
+  "precedents": [
+   {
+    "pdb": "7VV4",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 0.87,
+    "state": "Active",
+    "ligand": "L:circular cortistatin-14",
+    "ligand_names": "linear cortistatin-14",
+    "atoms_in_ligand_space": 81,
+    "min_dist": 0.2,
+    "overlaps": true,
+    "file": "s/PREC_MRGPRX2__SPX_7VV4.pdb"
+   },
+   {
+    "pdb": "7VDL",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 0.93,
+    "state": "Active",
+    "ligand": "L:circular cortistatin-14",
+    "ligand_names": "CORTISTATIN-14",
+    "atoms_in_ligand_space": 74,
+    "min_dist": 0.46,
+    "overlaps": true,
+    "file": "s/PREC_MRGPRX2__SPX_7VDL.pdb"
+   },
+   {
+    "pdb": "7S8L",
+    "reference": "MRGPRX2",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 0.99,
+    "state": "Active",
+    "ligand": "A:cortistatin 14",
+    "ligand_names": "CORTISTATIN-14",
+    "atoms_in_ligand_space": 72,
+    "min_dist": 0.49,
+    "overlaps": true,
+    "file": "s/PREC_MRGPRX2__SPX_7S8L.pdb"
+   }
+  ]
  },
  "GPR179__NCR3LG1": {
-  "tested": false
+  "tested": false,
+  "precedents": []
  },
  "GPR142__ADCYAP1": {
-  "tested": false
+  "tested": false,
+  "precedents": []
  },
  "GPR26__SLC1A1": {
   "tested": true,
-  "pdb": "8I95",
-  "reference": "C3AR1",
-  "own": false,
-  "identity": 0.392,
-  "rmsd": 1.47,
-  "ligand": "D:ep54 ligand",
-  "ligand_names": "EP54",
-  "atoms_in_ligand_space": 9,
-  "min_dist": 1.62,
-  "overlaps": false,
-  "file": "s/PREC_GPR26__SLC1A1.pdb"
+  "precedents": [
+   {
+    "pdb": "9IQV",
+    "reference": "ADRA1A",
+    "own": false,
+    "identity": 0.368,
+    "rmsd": 2.37,
+    "state": "Inactive",
+    "ligand": "A:muscarinic toxin 3",
+    "ligand_names": "muscarinic toxin 3",
+    "atoms_in_ligand_space": 10,
+    "min_dist": 1.12,
+    "overlaps": true,
+    "file": "s/PREC_GPR26__SLC1A1_9IQV.pdb"
+   },
+   {
+    "pdb": "8I95",
+    "reference": "C3AR1",
+    "own": false,
+    "identity": 0.392,
+    "rmsd": 1.47,
+    "state": "Active",
+    "ligand": "D:ep54 ligand",
+    "ligand_names": "EP54",
+    "atoms_in_ligand_space": 9,
+    "min_dist": 1.62,
+    "overlaps": false,
+    "file": "s/PREC_GPR26__SLC1A1_8I95.pdb"
+   },
+   {
+    "pdb": "8J6D",
+    "reference": "C3AR1",
+    "own": false,
+    "identity": 0.392,
+    "rmsd": 1.49,
+    "state": "Active",
+    "ligand": "D:ep141 peptide agonist",
+    "ligand_names": "E7",
+    "atoms_in_ligand_space": 9,
+    "min_dist": 0.98,
+    "overlaps": false,
+    "file": "s/PREC_GPR26__SLC1A1_8J6D.pdb"
+   }
+  ]
  },
  "GPR85__DBH": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR26__SLC6A1": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR153__DBH": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR26__SLC10A4": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR150__GAD2": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPRC5C__SLC6A8": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR75__SLC1A3": {
-  "tested": false
+  "tested": false,
+  "precedents": []
  },
  "MRGPRF__DIO3": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR139__SLC1A7": {
   "tested": true,
-  "pdb": "9M42",
-  "reference": "GPR139",
-  "own": true,
-  "identity": 1.0,
-  "rmsd": 1.48,
-  "ligand": "A1L8O",
-  "ligand_names": "Compound 1.1(S)",
-  "atoms_in_ligand_space": 0,
-  "min_dist": 21.34,
-  "overlaps": false,
-  "file": "s/PREC_GPR139__SLC1A7.pdb"
+  "precedents": [
+   {
+    "pdb": "7VUG",
+    "reference": "GPR139",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.39,
+    "state": "Active",
+    "ligand": "7ZQ",
+    "ligand_names": "JNJ-63533054",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 19.6,
+    "overlaps": false,
+    "file": "s/PREC_GPR139__SLC1A7_7VUG.pdb"
+   },
+   {
+    "pdb": "7VUI",
+    "reference": "GPR139",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.43,
+    "state": "Active",
+    "ligand": "7ZQ",
+    "ligand_names": "JNJ-63533054",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 20.83,
+    "overlaps": false,
+    "file": "s/PREC_GPR139__SLC1A7_7VUI.pdb"
+   },
+   {
+    "pdb": "7VUJ",
+    "reference": "GPR139",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.43,
+    "state": "Active",
+    "ligand": "7ZQ",
+    "ligand_names": "JNJ-63533054",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 20.28,
+    "overlaps": false,
+    "file": "s/PREC_GPR139__SLC1A7_7VUJ.pdb"
+   }
+  ]
  },
  "GPR25__SLC6A6": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR22__DAGLA": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR87__SLC6A9": {
   "tested": true,
-  "pdb": "8J6D",
-  "reference": "C3AR1",
-  "own": false,
-  "identity": 0.399,
-  "rmsd": 1.86,
-  "ligand": "D:ep141 peptide agonist",
-  "ligand_names": "E7",
-  "atoms_in_ligand_space": 5,
-  "min_dist": 1.85,
-  "overlaps": false,
-  "file": "s/PREC_GPR87__SLC6A9.pdb"
+  "precedents": [
+   {
+    "pdb": "8I9A",
+    "reference": "C3AR1",
+    "own": false,
+    "identity": 0.399,
+    "rmsd": 1.82,
+    "state": "Active",
+    "ligand": "D:ep54 ligand",
+    "ligand_names": "EP54",
+    "atoms_in_ligand_space": 5,
+    "min_dist": 0.89,
+    "overlaps": false,
+    "file": "s/PREC_GPR87__SLC6A9_8I9A.pdb"
+   },
+   {
+    "pdb": "8J6D",
+    "reference": "C3AR1",
+    "own": false,
+    "identity": 0.399,
+    "rmsd": 1.86,
+    "state": "Active",
+    "ligand": "D:ep141 peptide agonist",
+    "ligand_names": "E7",
+    "atoms_in_ligand_space": 5,
+    "min_dist": 1.85,
+    "overlaps": false,
+    "file": "s/PREC_GPR87__SLC6A9_8J6D.pdb"
+   },
+   {
+    "pdb": "8I95",
+    "reference": "C3AR1",
+    "own": false,
+    "identity": 0.399,
+    "rmsd": 1.84,
+    "state": "Active",
+    "ligand": "D:ep54 ligand",
+    "ligand_names": "EP54",
+    "atoms_in_ligand_space": 4,
+    "min_dist": 2.13,
+    "overlaps": false,
+    "file": "s/PREC_GPR87__SLC6A9_8I95.pdb"
+   }
+  ]
  },
  "GPR101__SLC1A2": {
   "tested": true,
-  "pdb": "8W8R",
-  "reference": "GPR101",
-  "own": true,
-  "identity": 1.0,
-  "rmsd": 1.06,
-  "ligand": "U7D; U7D",
-  "ligand_names": "AA-14; AA-14",
-  "atoms_in_ligand_space": 0,
-  "min_dist": 14.13,
-  "overlaps": false,
-  "file": "s/PREC_GPR101__SLC1A2.pdb"
+  "precedents": [
+   {
+    "pdb": "8W8R",
+    "reference": "GPR101",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.06,
+    "state": "Active",
+    "ligand": "U7D; U7D",
+    "ligand_names": "AA-14; AA-14",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 14.13,
+    "overlaps": false,
+    "file": "s/PREC_GPR101__SLC1A2_8W8R.pdb"
+   },
+   {
+    "pdb": "8W8S",
+    "reference": "GPR101",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.18,
+    "state": "Active",
+    "ligand": "U7D; U7D",
+    "ligand_names": "AA-14; AA-14",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 14.0,
+    "overlaps": false,
+    "file": "s/PREC_GPR101__SLC1A2_8W8S.pdb"
+   }
+  ]
  },
  "MRGPRD__SLC1A7": {
   "tested": true,
-  "pdb": "9DQH",
-  "reference": "MRGPRD",
-  "own": true,
-  "identity": 1.0,
-  "rmsd": 1.45,
-  "ligand": "A1BE2",
-  "ligand_names": "EP-2825",
-  "atoms_in_ligand_space": 2,
-  "min_dist": 3.58,
-  "overlaps": false,
-  "file": "s/PREC_MRGPRD__SLC1A7.pdb"
+  "precedents": [
+   {
+    "pdb": "9DQH",
+    "reference": "MRGPRD",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.45,
+    "state": "Active",
+    "ligand": "A1BE2",
+    "ligand_names": "EP-2825",
+    "atoms_in_ligand_space": 2,
+    "min_dist": 3.58,
+    "overlaps": false,
+    "file": "s/PREC_MRGPRD__SLC1A7_9DQH.pdb"
+   },
+   {
+    "pdb": "8DWG",
+    "reference": "MRGPRX1",
+    "own": false,
+    "identity": 0.467,
+    "rmsd": 1.68,
+    "state": "Active",
+    "ligand": "A:proenkephalin-a; U39",
+    "ligand_names": "CHEMBL5177388; bovine adrenal medulla peptide 8-22 (Human)",
+    "atoms_in_ligand_space": 1,
+    "min_dist": 3.53,
+    "overlaps": false,
+    "file": "s/PREC_MRGPRD__SLC1A7_8DWG.pdb"
+   },
+   {
+    "pdb": "9DQJ",
+    "reference": "MRGPRD",
+    "own": true,
+    "identity": 1.0,
+    "rmsd": 1.41,
+    "state": "Active",
+    "ligand": "A1BEQ",
+    "ligand_names": "EP-3945",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 4.19,
+    "overlaps": false,
+    "file": "s/PREC_MRGPRD__SLC1A7_9DQJ.pdb"
+   }
+  ]
  },
  "GPR151__SLC6A1": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR22__DBH": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR82__PTGDS": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPRC5C__SLC29A2": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  },
  "GPR78__PTGDS": {
-  "error": "model lacks the named chains"
+  "tested": false,
+  "precedents": []
  }
 }
