@@ -90,6 +90,11 @@ h2:first-child{margin-top:0}
 .precbar button:hover{color:var(--ink)}
 .precbar button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 2px 0 var(--prec)}
 .precbar .lbl{color:var(--mut);padding:7px 11px;font-size:11px}
+.precbar button .sw{display:inline-block;width:9px;height:9px;border-radius:2px;
+  margin-right:6px;vertical-align:-1px;opacity:.35}
+.precbar button[aria-pressed="true"] .sw{opacity:1}
+#foldbar button[aria-pressed="true"]{box-shadow:inset 0 2px 0 var(--fold)}
+#foldbar .act{margin-left:auto;border-left:1px solid var(--rule)}
 footer{color:var(--mut);font-size:12px;padding:28px 0 50px}
 code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12px}
 </style>
@@ -170,7 +175,10 @@ const GROUPS = [
 ];
 
 let META = {}, PREC = {}, LF = {}, current = null;
-let precIdx = 0, precModel = null, foldIdx = 0, foldModel = null;
+let precIdx = 0, precModel = null;
+// several solved copies of the partner can be on screen at once: index -> 3Dmol model
+let foldModels = {};
+const FOLD_COLOURS = ['#D98FC0', '#A98BE0', '#F0A07A', '#7FC8E8', '#E8D27F'];
 const state = {surface: true, topology: true, axis: true, precedent: true,
                ligandfold: true, spin: false};
 let V = null, loading = null;
@@ -320,45 +328,94 @@ function ligandFoldStyle(){
   // answers whether the partner is the right shape, and the one above answers whether
   // it is in the right place, and neither can be used to argue the other.
   if (!V) return;
-  V.setStyle({chain: 'L'}, state.ligandfold
-    ? {cartoon: {color: '#D98FC0', thickness: 0.22, opacity: 0.9}}
-    : {});
+  for (const [i, mdl] of Object.entries(foldModels)){
+    V.setStyle({model: mdl, chain: 'L'}, state.ligandfold
+      ? {cartoon: {color: FOLD_COLOURS[i % FOLD_COLOURS.length],
+                   thickness: 0.22, opacity: 0.9}}
+      : {});
+  }
 }
 
-function showLigandFold(job, idx){
+function foldPressed(){
+  return [...document.querySelectorAll('#foldbar button[data-i]')]
+    .filter(b => b.getAttribute('aria-pressed') === 'true').map(b => Number(b.dataset.i));
+}
+
+function focusPartner(){
+  // bring the partner and every solved copy of it to the middle of the stage
+  if (!V) return;
+  V.zoomTo({chain: ['B', 'L']}, 600);
+  V.render();
+}
+
+function toggleLigandFold(job, idx, on, focus){
+  // Each button adds or removes ONE solved copy; the others stay. Comparing two
+  // copies side by side is how a reader sees whether the disagreement is ours or
+  // the record's: two crystal forms that differ from each other as much as from the
+  // model are not evidence against it.
   const list = (LF[job] || {}).overlays || [];
-  foldIdx = idx;
-  document.querySelectorAll('#foldbar button').forEach((b, i) =>
-    b.setAttribute('aria-pressed', String(i === idx)));
   const f = list[idx];
-  foldNote(job, f);
-  if (!V || !f || !f.file) return;
-  if (foldModel){ V.removeModel(foldModel); foldModel = null; }
+  const btn = document.querySelector(`#foldbar button[data-i="${idx}"]`);
+  if (on === undefined) on = !(btn && btn.getAttribute('aria-pressed') === 'true');
+  if (btn) btn.setAttribute('aria-pressed', String(on));
+  if (!on){
+    if (foldModels[idx]){ V.removeModel(foldModels[idx]); delete foldModels[idx]; }
+    foldNote(job);
+    paint(); V.render();
+    return Promise.resolve();
+  }
+  if (!state.ligandfold){            // asking to see a copy turns the layer back on
+    state.ligandfold = true;
+    const c = document.querySelector('.ctrls button[data-act="ligandfold"]');
+    if (c) c.setAttribute('aria-pressed', 'true');
+  }
+  foldNote(job);
+  if (!V || !f || !f.file || foldModels[idx]) return Promise.resolve();
   const token = loading;
-  fetch(f.file).then(r => r.text()).then(txt => {
+  return fetch(f.file).then(r => r.text()).then(txt => {
     if (token !== loading) return;
-    foldModel = V.addModel(txt, 'pdb');
+    const still = document.querySelector(`#foldbar button[data-i="${idx}"]`);
+    if (!still || still.getAttribute('aria-pressed') !== 'true') return;
+    foldModels[idx] = V.addModel(txt, 'pdb');
     paint();
-    V.render();
+    if (focus) focusPartner(); else V.render();
   }).catch(() => {});
 }
 
-function foldNote(job, f){
+function setAllFolds(job, on){
+  const list = (LF[job] || {}).overlays || [];
+  list.forEach((_, i) => toggleLigandFold(job, i, on, false));
+  if (on) setTimeout(focusPartner, 400);
+}
+
+function foldNote(job){
   const el = document.getElementById('foldnote');
   const rec = LF[job] || {};
-  if (!f){
-    el.textContent = rec.summary
-      ? 'Partner fold: ' + rec.summary
-      : 'The partner\u2019s own fold was not tested.';
+  const list = rec.overlays || [];
+  const on = foldPressed();
+  if (!on.length){
+    el.innerHTML = list.length
+      ? (rec.summary ? 'Partner fold: ' + rec.summary + ' ' : '')
+        + '<span style="color:var(--ink)">Click a structure above to overlay it on '
+        + 'the partner; click several to compare them.</span>'
+      : (rec.summary ? 'Partner fold: ' + rec.summary
+                     : 'The partner\u2019s own fold was not tested.');
     return;
   }
+  el.innerHTML = on.map(i => foldLine(rec, list[i], i)).join('<br>');
+}
+
+function foldLine(rec, f, i){
+  if (!f) return '';
   const ss = f.ss_possible
     ? ` ${f.ss_matched} of ${f.ss_possible} disulfides reproduced`
       + (f.ss_outside ? `, ${f.ss_outside} more cut out of the construct.` : '.')
     : (f.ss_ref ? ` All ${f.ss_ref} of its disulfides lie outside this span.` : '');
   const cov = f.n_aligned < rec.n_residues
     ? ` Only ${f.n_aligned} of our ${rec.n_residues} residues exist in it.` : '';
-  el.innerHTML = `<b style="color:var(--ink)">${f.pdb}</b> chain ${f.chain} &middot; `
+  const sw = `<i class="sw" style="display:inline-block;width:9px;height:9px;`
+    + `border-radius:2px;margin-right:6px;background:${FOLD_COLOURS[i % FOLD_COLOURS.length]}"></i>`;
+  return sw + `<b style="color:var(--ink)">${f.pdb}</b> chain ${f.chain} &middot; `
     + `${f.same_protein ? 'this protein' : Math.round(f.identity * 100)
        + '% identical'}, `
     + (f.short ? '' : `TM <b style="color:var(--ink)">${f.tm}</b>, `)
@@ -435,13 +492,22 @@ function select(job){
   const fbar = document.getElementById('foldbar');
   fbar.innerHTML = flist.length
     ? '<span class="lbl">partner solved in</span>' + flist.map((f, i) =>
-        `<button data-i="${i}" aria-pressed="${i === 0}">${f.pdb}`
-        + ` <span style="color:var(--mut)">${f.short ? f.rmsd + ' &#8491;'
+        `<button data-i="${i}" aria-pressed="${i === 0}" title="click to add or remove">`
+        + `<i class="sw" style="background:${FOLD_COLOURS[i % FOLD_COLOURS.length]}"></i>`
+        + `${f.pdb} <span style="color:var(--mut)">${f.short ? f.rmsd + ' &#8491;'
             : 'TM ' + f.tm}</span></button>`).join('')
+      + '<button class="act" data-fold="all">all</button>'
+      + '<button data-fold="none">none</button>'
+      + '<button data-fold="focus">focus partner</button>'
     : '';
-  fbar.querySelectorAll('button').forEach(b =>
-    b.onclick = () => showLigandFold(job, Number(b.dataset.i)));
-  if (!flist.length) foldNote(job, null);
+  fbar.querySelectorAll('button[data-i]').forEach(b =>
+    b.onclick = () => toggleLigandFold(job, Number(b.dataset.i), undefined, true));
+  const act = (k, fn) => { const b = fbar.querySelector(`button[data-fold="${k}"]`);
+                           if (b) b.onclick = fn; };
+  act('all', () => setAllFolds(job, true));
+  act('none', () => setAllFolds(job, false));
+  act('focus', focusPartner);
+  if (!flist.length) foldNote(job);
 
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';
@@ -458,7 +524,9 @@ function select(job){
     V.removeAllModels();
     V.addModel(txt, 'pdb');
     precModel = null;
-    foldModel = null;
+    foldModels = {};
+    // clicking the gold partner in the stage centres it with its solved copies
+    V.setClickable({chain: m.ligand_chain}, true, () => focusPartner());
     paint();
     V.zoomTo({chain: m.ligand_chain});
     V.zoom(0.45);
@@ -468,20 +536,26 @@ function select(job){
     // in THIS model's frame by scripts/95_hits_precedent_overlay.py, so nothing the
     // reader is looking at has to move.
     if (((PREC[job] || {}).precedents || []).length) showPrecedent(job, 0);
-    if (((LF[job] || {}).overlays || []).length) showLigandFold(job, 0);
-    else foldNote(job, null);
+    // the best-agreeing copy is shown first; the others are a click away
+    if (((LF[job] || {}).overlays || []).length) toggleLigandFold(job, 0, true, false);
+    else foldNote(job);
   }).catch(() => {
     if (token === loading) el.classList.add('empty');
   });
 }
 
-fetch('precedent.json').then(r => r.ok ? r.json() : {}).then(p => { PREC = p; })
-  .catch(() => { PREC = {}; });
-
-fetch('ligand_fold.json').then(r => r.ok ? r.json() : {})
-  .then(p => { LF = p.entries || {}; }).catch(() => { LF = {}; });
-
-fetch('meta.json').then(r => r.json()).then(meta => {
+// All three load before anything is selected. Fetched independently, the first entry
+// opened on page load could beat the overlay files to it and come up with an empty
+// precedent bar and no solved partner, and clicking it again did nothing because it
+// was already the current entry.
+const optional = (url, pick) => fetch(url).then(r => r.ok ? r.json() : {})
+  .then(pick).catch(() => ({}));
+Promise.all([
+  fetch('meta.json').then(r => r.json()),
+  optional('precedent.json', p => p),
+  optional('ligand_fold.json', p => p.entries || {}),
+]).then(([meta, prec, lf]) => {
+  PREC = prec; LF = lf;
   META = meta;
   buildMenu();
   document.querySelectorAll('.ctrls button').forEach(b =>
