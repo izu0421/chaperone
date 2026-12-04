@@ -183,6 +183,90 @@ let foldModels = {};
 // and, when asked for, the rest of each solved entry: index -> 3Dmol model
 let complexModels = {};
 let showComplex = false;
+// how the rest of a solved complex is coloured, and whether its subunits are named
+let complexBySubunit = false, complexLabels = false;
+// one colour per subunit NAME, shared by every copy on screen, so VEGFR-2 is the same
+// colour in 2X1W and 2X1X and a reader can match subunits across entries by eye
+const SUBUNIT_COLOURS = ['#4E79A7', '#F28E2B', '#59A14F', '#E15759', '#76B7B2',
+  '#EDC948', '#B07AA1', '#9C755F', '#FF9DA7', '#BAB0AC', '#86BCB6', '#D37295'];
+let subunitColour = new Map();
+
+function subunitName(part, resn){
+  if (resn) return 'bound ' + resn;
+  return (part && part.what ? part.what : 'chain ' + (part ? part.chain : '?'))
+    .toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+function colourOfSubunit(name){
+  if (!subunitColour.has(name))
+    subunitColour.set(name, SUBUNIT_COLOURS[subunitColour.size % SUBUNIT_COLOURS.length]);
+  return subunitColour.get(name);
+}
+
+function colourComplex(idx){
+  // written onto the atoms: on a CA-only trace 3Dmol ignores style colours
+  const mdl = complexModels[idx];
+  const f = ((LF[current] || {}).overlays || [])[idx];
+  if (!mdl || !f) return;
+  const parts = new Map((f.complex_parts || []).map(q => [q.id, q]));
+  const copy = parseInt(FOLD_COLOURS[idx % FOLD_COLOURS.length].slice(1), 16);
+  mdl.selectedAtoms({}).forEach(a => {
+    a.color = !complexBySubunit ? copy
+      : parseInt(colourOfSubunit(subunitName(parts.get(a.chain),
+                                             a.hetflag ? a.resn : null)).slice(1), 16);
+  });
+}
+
+function shortName(name, max){
+  // shorten from the middle: related subunits share a prefix ("vascular endothelial
+  // growth factor ...") and differ at the end ("... c" vs "... receptor 2")
+  if (name.length <= max) return name;
+  const w = name.split(' ');
+  let head = [], tail = [];
+  while (w.length && (tail.join(' ').length + w[w.length - 1].length + 1) <= max * 0.6)
+    tail.unshift(w.pop());
+  while (w.length && (head.join(' ').length + w[0].length + tail.join(' ').length + 3) <= max)
+    head.push(w.shift());
+  if (!tail.length) return name.slice(0, max - 1) + '\u2026';
+  return (head.length ? head.join(' ') + ' \u2026 ' : '\u2026 ') + tail.join(' ');
+}
+
+function labelComplex(idx){
+  // one label per chain, at the chain's centre, named by the entry's own description
+  const mdl = complexModels[idx];
+  const f = ((LF[current] || {}).overlays || [])[idx];
+  if (!mdl || !f) return;
+  for (const part of (f.complex_parts || [])){
+    const atoms = mdl.selectedAtoms({chain: part.id, hetflag: false});
+    const use = atoms.length ? atoms : mdl.selectedAtoms({chain: part.id});
+    if (!use.length) continue;
+    const c = use.reduce((t, a) => ({x: t.x + a.x, y: t.y + a.y, z: t.z + a.z}),
+                         {x: 0, y: 0, z: 0});
+    const pos = {x: c.x / use.length, y: c.y / use.length, z: c.z / use.length};
+    const name = atoms.length ? subunitName(part)
+      : 'bound ' + [...new Set(use.map(a => a.resn))].join(', ');
+    const short = shortName(name, 34);
+    const col = complexBySubunit ? colourOfSubunit(atoms.length ? name : subunitName(null, use[0].resn))
+      : FOLD_COLOURS[idx % FOLD_COLOURS.length];
+    V.addLabel(`${short} \u00b7 ${f.pdb} ${part.chain}`, {position: pos, fontSize: 10,
+      fontColor: '#fff', backgroundColor: col, backgroundOpacity: 0.78,
+      borderThickness: 0, inFront: true, alignment: 'center'});
+  }
+}
+
+function setComplexOption(job, key){
+  if (key === 'subunit') complexBySubunit = !complexBySubunit;
+  if (key === 'labels') complexLabels = !complexLabels;
+  const b1 = document.querySelector('#foldbar button[data-fold="subunit"]');
+  const b2 = document.querySelector('#foldbar button[data-fold="labels"]');
+  if (b1) b1.setAttribute('aria-pressed', String(complexBySubunit));
+  if (b2) b2.setAttribute('aria-pressed', String(complexLabels));
+  // either option only means something with the complex on, so asking turns it on
+  if (!showComplex){ setComplex(job, true); return; }
+  Object.keys(complexModels).forEach(i => colourComplex(Number(i)));
+  foldNote(job);
+  paint(); V.render();
+}
 const FOLD_COLOURS = ['#D98FC0', '#A98BE0', '#F0A07A', '#7FC8E8', '#E8D27F'];
 const state = {surface: true, topology: true, axis: true, precedent: true,
                ligandfold: true, receptor: true, partner: true, spin: false};
@@ -355,6 +439,7 @@ function ligandFoldStyle(){
                {cartoon: {style: 'trace', thickness: 0.4, opacity: 0.8}});
     V.setStyle({model: mdl, hetflag: true},
                {stick: {radius: 0.16}});
+    if (complexLabels) labelComplex(Number(i));
   }
 }
 
@@ -380,9 +465,8 @@ function loadComplex(job, idx){
     // On a CA-only chain 3Dmol draws the trace from each atom's own colour and ignores
     // both `color` and `colorfunc` in the style, which came out grey. Writing the
     // copy's colour onto the atoms is the one route every renderer honours.
-    const col = parseInt(FOLD_COLOURS[idx % FOLD_COLOURS.length].slice(1), 16);
-    mdl.selectedAtoms({}).forEach(a => { a.color = col; });
     complexModels[idx] = mdl;
+    colourComplex(idx);
     V.setHoverable({model: mdl}, true,
       atom => { complexLabel(atom, idx); V.render(); },
       atom => { if (atom.label){ V.removeLabel(atom.label); delete atom.label; V.render(); } });
@@ -488,8 +572,12 @@ function complexLine(f){
     by.get(k).chains.push(p.chain);
     (p.ligands || []).forEach(l => by.get(k).ligs.add(l));
   }
+  const sw = k => complexBySubunit
+    ? `<i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 2px;`
+      + `vertical-align:-1px;background:${colourOfSubunit(k.toLowerCase().replace(/\s+/g, ' ').trim())}"></i>`
+    : '';
   const items = [...by.entries()].map(([k, v]) =>
-    `${k.toLowerCase()} (${v.chains.length > 1 ? 'chains ' : 'chain '}${v.chains.join(', ')})`
+    `${sw(k)}${k.toLowerCase()} (${v.chains.length > 1 ? 'chains ' : 'chain '}${v.chains.join(', ')})`
     + (v.ligs.size ? ` with ${[...v.ligs].join(', ')}` : ''));
   return ` <span style="color:var(--ink)">Solved with:</span> ${items.join('; ')}.`
     + (f.complex_dropped ? ` ${f.complex_dropped} more distant chains not drawn.` : '');
@@ -592,6 +680,10 @@ function select(job){
       + '<button data-fold="focus">focus partner</button>'
       + `<button data-fold="complex" aria-pressed="${showComplex}" `
       + `title="draw everything else the partner was solved with">solved complex</button>`
+      + `<button data-fold="subunit" aria-pressed="${complexBySubunit}" `
+      + `title="one colour per subunit name, the same across copies">colour by subunit</button>`
+      + `<button data-fold="labels" aria-pressed="${complexLabels}" `
+      + `title="name every chain of the solved complex">labels</button>`
     : '';
   fbar.querySelectorAll('button[data-i]').forEach(b =>
     b.onclick = () => toggleLigandFold(job, Number(b.dataset.i), undefined, true));
@@ -601,6 +693,8 @@ function select(job){
   act('none', () => setAllFolds(job, false));
   act('focus', focusPartner);
   act('complex', () => setComplex(job, !showComplex));
+  act('subunit', () => setComplexOption(job, 'subunit'));
+  act('labels', () => setComplexOption(job, 'labels'));
   if (!flist.length) foldNote(job);
 
   const g = GROUPS.find(x => x.role === m.role);
@@ -620,6 +714,7 @@ function select(job){
     precModel = null;
     foldModels = {};
     complexModels = {};
+    subunitColour = new Map();
     // clicking the gold partner in the stage centres it with its solved copies
     V.setClickable({chain: m.ligand_chain}, true, () => focusPartner());
     paint();
