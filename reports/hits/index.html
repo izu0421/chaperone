@@ -125,6 +125,8 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
       <div class="hd" id="hd"><b>&nbsp;</b></div>
       <div class="vp empty" id="vp"></div>
       <div class="ctrls">
+        <button data-act="receptor" aria-pressed="true">our receptor</button>
+        <button data-act="partner" aria-pressed="true">our partner</button>
         <button data-act="surface" aria-pressed="true">contact surface</button>
         <button data-act="topology" aria-pressed="true">topology</button>
         <button data-act="axis" aria-pressed="true">membrane axis</button>
@@ -178,9 +180,12 @@ let META = {}, PREC = {}, LF = {}, current = null;
 let precIdx = 0, precModel = null;
 // several solved copies of the partner can be on screen at once: index -> 3Dmol model
 let foldModels = {};
+// and, when asked for, the rest of each solved entry: index -> 3Dmol model
+let complexModels = {};
+let showComplex = false;
 const FOLD_COLOURS = ['#D98FC0', '#A98BE0', '#F0A07A', '#7FC8E8', '#E8D27F'];
 const state = {surface: true, topology: true, axis: true, precedent: true,
-               ligandfold: true, spin: false};
+               ligandfold: true, receptor: true, partner: true, spin: false};
 let V = null, loading = null;
 
 function metric(m){
@@ -247,7 +252,10 @@ function paint(){
   if (!V || !m) return;
   V.removeAllSurfaces(); V.removeAllShapes(); V.removeAllLabels(); V.setStyle({}, {});
   const R = {chain: m.receptor_chain}, L = {chain: m.ligand_chain};
-  if (state.topology){
+  if (!state.receptor){
+    // hidden: nothing of ours on the receptor side is drawn, its contact surface
+    // included, so a solved complex underneath can be read on its own
+  } else if (state.topology){
     // colour each residue by the topological domain it belongs to, so "inside the
     // bundle" and "on the cytoplasmic face" are visible without reading a number
     const tm = new Set(), cyt = new Set(), ext = new Set();
@@ -260,13 +268,15 @@ function paint(){
   } else {
     V.setStyle(R, {cartoon: {color: '#5a5a62', thickness: 0.3}});
   }
-  if (m.is_ppi){
+  if (!state.partner){
+    // hidden, so the solved copies of it and their complexes stand alone
+  } else if (m.is_ppi){
     V.setStyle(L, {cartoon: {color: css('--lig'), thickness: 0.4}});
   } else {
     V.setStyle(L, {stick: {colorscheme: 'yellowCarbon', radius: 0.21},
                    sphere: {colorscheme: 'yellowCarbon', scale: 0.26}});
   }
-  if (state.surface && m.contacts.length){
+  if (state.surface && state.receptor && m.contacts.length){
     V.addSurface($3Dmol.SurfaceType.MS, {color: '#9a9aa2', opacity: 0.55},
                  {chain: m.receptor_chain, resi: m.contacts}, R);
   }
@@ -334,6 +344,65 @@ function ligandFoldStyle(){
                    thickness: 0.22, opacity: 0.9}}
       : {});
   }
+  // The rest of the solved entry: its protein chains as a thin trace in the copy's
+  // colour, so it reads as belonging to that copy and stays behind our own model,
+  // and anything bound in it as sticks.
+  for (const [i, mdl] of Object.entries(complexModels)){
+    const col = FOLD_COLOURS[i % FOLD_COLOURS.length];
+    V.setStyle({model: mdl}, {});
+    if (!state.ligandfold || !showComplex) continue;
+    V.setStyle({model: mdl, hetflag: false},
+               {cartoon: {style: 'trace', thickness: 0.4, opacity: 0.8}});
+    V.setStyle({model: mdl, hetflag: true},
+               {stick: {radius: 0.16}});
+  }
+}
+
+function complexLabel(atom, i){
+  // hovering a solved chain names it, from the entry's own entity description
+  const job = current, f = ((LF[job] || {}).overlays || [])[i];
+  const part = f && (f.complex_parts || []).find(p => p.id === atom.chain);
+  if (!part || atom.label) return;
+  const what = atom.hetflag ? `${atom.resn} (bound in ${f.pdb})`
+    : `${part.what || 'chain ' + part.chain} \u00b7 ${f.pdb} chain ${part.chain}`;
+  atom.label = V.addLabel(what, {position: atom, fontSize: 11,
+    fontColor: '#fff', backgroundColor: '#1d1d22', backgroundOpacity: 0.85,
+    borderThickness: 0, inFront: true});
+}
+
+function loadComplex(job, idx){
+  const f = ((LF[job] || {}).overlays || [])[idx];
+  if (!V || !f || !f.complex || complexModels[idx]) return Promise.resolve();
+  const token = loading;
+  return fetch(f.complex).then(r => r.text()).then(txt => {
+    if (token !== loading || !showComplex || !foldModels[idx]) return;
+    const mdl = V.addModel(txt, 'pdb');
+    // On a CA-only chain 3Dmol draws the trace from each atom's own colour and ignores
+    // both `color` and `colorfunc` in the style, which came out grey. Writing the
+    // copy's colour onto the atoms is the one route every renderer honours.
+    const col = parseInt(FOLD_COLOURS[idx % FOLD_COLOURS.length].slice(1), 16);
+    mdl.selectedAtoms({}).forEach(a => { a.color = col; });
+    complexModels[idx] = mdl;
+    V.setHoverable({model: mdl}, true,
+      atom => { complexLabel(atom, idx); V.render(); },
+      atom => { if (atom.label){ V.removeLabel(atom.label); delete atom.label; V.render(); } });
+    paint(); V.render();
+  }).catch(() => {});
+}
+
+function dropComplex(idx){
+  if (complexModels[idx]){ V.removeModel(complexModels[idx]); delete complexModels[idx]; }
+}
+
+function setComplex(job, on){
+  showComplex = on;
+  const b = document.querySelector('#foldbar button[data-fold="complex"]');
+  if (b) b.setAttribute('aria-pressed', String(on));
+  if (on) foldPressed().forEach(i => loadComplex(job, i));
+  else Object.keys(complexModels).forEach(dropComplex);
+  foldNote(job);
+  paint(); V.render();
+  if (on) setTimeout(() => { if (V){ V.zoomTo({}, 600); V.render(); } }, 500);
 }
 
 function foldPressed(){
@@ -360,6 +429,7 @@ function toggleLigandFold(job, idx, on, focus){
   if (btn) btn.setAttribute('aria-pressed', String(on));
   if (!on){
     if (foldModels[idx]){ V.removeModel(foldModels[idx]); delete foldModels[idx]; }
+    dropComplex(idx);
     foldNote(job);
     paint(); V.render();
     return Promise.resolve();
@@ -379,6 +449,7 @@ function toggleLigandFold(job, idx, on, focus){
     foldModels[idx] = V.addModel(txt, 'pdb');
     paint();
     if (focus) focusPartner(); else V.render();
+    if (showComplex) loadComplex(job, idx);
   }).catch(() => {});
 }
 
@@ -405,6 +476,25 @@ function foldNote(job){
   el.innerHTML = on.map(i => foldLine(rec, list[i], i)).join('<br>');
 }
 
+function complexLine(f){
+  if (!showComplex) return '';
+  const parts = f.complex_parts || [];
+  if (!parts.length) return ' <i>Solved alone: nothing else is in this entry.</i>';
+  // group chains by what they are, so a tetramer reads as one item with four chains
+  const by = new Map();
+  for (const p of parts){
+    const k = p.what || (p.residues ? 'unnamed chain' : 'bound ligand');
+    if (!by.has(k)) by.set(k, {chains: [], ligs: new Set()});
+    by.get(k).chains.push(p.chain);
+    (p.ligands || []).forEach(l => by.get(k).ligs.add(l));
+  }
+  const items = [...by.entries()].map(([k, v]) =>
+    `${k.toLowerCase()} (${v.chains.length > 1 ? 'chains ' : 'chain '}${v.chains.join(', ')})`
+    + (v.ligs.size ? ` with ${[...v.ligs].join(', ')}` : ''));
+  return ` <span style="color:var(--ink)">Solved with:</span> ${items.join('; ')}.`
+    + (f.complex_dropped ? ` ${f.complex_dropped} more distant chains not drawn.` : '');
+}
+
 function foldLine(rec, f, i){
   if (!f) return '';
   const ss = f.ss_possible
@@ -422,7 +512,8 @@ function foldLine(rec, f, i){
     + `backbone RMSD <b style="color:var(--ink)">${f.rmsd}</b> &#8491; over `
     + `${f.n_aligned} residues.${ss}${cov}`
     + (f.short ? ' A peptide this short has no fold of its own: this is the'
-                 + ' conformation it takes when bound, not a fold to reproduce.' : '');
+                 + ' conformation it takes when bound, not a fold to reproduce.' : '')
+    + complexLine(f);
 }
 
 function showPrecedent(job, idx){
@@ -499,6 +590,8 @@ function select(job){
       + '<button class="act" data-fold="all">all</button>'
       + '<button data-fold="none">none</button>'
       + '<button data-fold="focus">focus partner</button>'
+      + `<button data-fold="complex" aria-pressed="${showComplex}" `
+      + `title="draw everything else the partner was solved with">solved complex</button>`
     : '';
   fbar.querySelectorAll('button[data-i]').forEach(b =>
     b.onclick = () => toggleLigandFold(job, Number(b.dataset.i), undefined, true));
@@ -507,6 +600,7 @@ function select(job){
   act('all', () => setAllFolds(job, true));
   act('none', () => setAllFolds(job, false));
   act('focus', focusPartner);
+  act('complex', () => setComplex(job, !showComplex));
   if (!flist.length) foldNote(job);
 
   const g = GROUPS.find(x => x.role === m.role);
@@ -525,6 +619,7 @@ function select(job){
     V.addModel(txt, 'pdb');
     precModel = null;
     foldModels = {};
+    complexModels = {};
     // clicking the gold partner in the stage centres it with its solved copies
     V.setClickable({chain: m.ligand_chain}, true, () => focusPartner());
     paint();

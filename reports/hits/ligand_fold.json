@@ -159,6 +159,71 @@
      "pdb": "2X1W",
      "chain": "D",
      "file": "s/LF_ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227_2X1W.pdb",
+     "complex": "s/LFX_ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227_2X1W.pdb",
+     "complex_atoms": 1057,
+     "complex_parts": [
+      {
+       "id": "2",
+       "chain": "C",
+       "residues": 97,
+       "ligands": [
+        "CS"
+       ],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR C",
+       "dist": 9.4
+      },
+      {
+       "id": "5",
+       "chain": "O",
+       "residues": 193,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 2",
+       "dist": 18.9
+      },
+      {
+       "id": "6",
+       "chain": "L",
+       "residues": 196,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 2",
+       "dist": 19.4
+      },
+      {
+       "id": "9",
+       "chain": "N",
+       "residues": 194,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 2",
+       "dist": 31.2
+      },
+      {
+       "id": "e",
+       "chain": "A",
+       "residues": 98,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR C",
+       "dist": 37.1
+      },
+      {
+       "id": "g",
+       "chain": "B",
+       "residues": 98,
+       "ligands": [
+        "CS"
+       ],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR C",
+       "dist": 43.3
+      },
+      {
+       "id": "h",
+       "chain": "M",
+       "residues": 179,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 2",
+       "dist": 52.2
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 1.92,
      "atoms": 396,
      "tm": 0.885,
@@ -180,6 +245,19 @@
      "pdb": "4BSK",
      "chain": "C",
      "file": "s/LF_ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227_4BSK.pdb",
+     "complex": "s/LFX_ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227_4BSK.pdb",
+     "complex_atoms": 172,
+     "complex_parts": [
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 172,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 3",
+       "dist": 24.1
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.24,
      "atoms": 392,
      "tm": 0.862,
@@ -201,6 +279,21 @@
      "pdb": "2X1X",
      "chain": "E",
      "file": "s/LF_ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227_2X1X.pdb",
+     "complex": "s/LFX_ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227_2X1X.pdb",
+     "complex_atoms": 202,
+     "complex_parts": [
+      {
+       "id": "3",
+       "chain": "R",
+       "residues": 201,
+       "ligands": [
+        "HG"
+       ],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 2",
+       "dist": 18.6
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 2.86,
      "atoms": 412,
      "tm": 0.852,
@@ -379,6 +472,51 @@
      "pdb": "7XAT",
      "chain": "F",
      "file": "s/LF_ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116_7XAT.pdb",
+     "complex": "s/LFX_ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116_7XAT.pdb",
+     "complex_atoms": 1141,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "A",
+       "residues": 286,
+       "ligands": [],
+       "what": "Somatostatin receptor type 2,LargeBit",
+       "dist": 8.4
+      },
+      {
+       "id": "2",
+       "chain": "B",
+       "residues": 222,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(i) subunit alpha-1",
+       "dist": 38.7
+      },
+      {
+       "id": "3",
+       "chain": "C",
+       "residues": 342,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 50.3
+      },
+      {
+       "id": "4",
+       "chain": "D",
+       "residues": 58,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 54.6
+      },
+      {
+       "id": "5",
+       "chain": "E",
+       "residues": 233,
+       "ligands": [],
+       "what": "ScFv16",
+       "dist": 57.7
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 5.26,
      "atoms": 48,
      "tm": 0.17,
@@ -400,6 +538,51 @@
      "pdb": "7WJ5",
      "chain": "S",
      "file": "s/LF_ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116_7WJ5.pdb",
+     "complex": "s/LFX_ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116_7WJ5.pdb",
+     "complex_atoms": 1117,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 282,
+       "ligands": [],
+       "what": "Soluble cytochrome b562,Somatostatin receptor type 2",
+       "dist": 5.9
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 214,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(i) subunit alpha-1",
+       "dist": 40.9
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 336,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 51.9
+      },
+      {
+       "id": "4",
+       "chain": "E",
+       "residues": 232,
+       "ligands": [],
+       "what": "Gai1 antibody (scfv16)",
+       "dist": 58.7
+      },
+      {
+       "id": "5",
+       "chain": "C",
+       "residues": 53,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 59.2
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 4.99,
      "atoms": 48,
      "tm": 0.129,
@@ -421,6 +604,10 @@
      "pdb": "2MI1",
      "chain": "A",
      "file": "s/LF_ARM_T2_MRGPRX2__SST__Somatostatin-14_103-116_2MI1.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 8.13,
      "atoms": 56,
      "tm": 0.192,
@@ -599,6 +786,67 @@
      "pdb": "6VTM",
      "chain": "A",
      "file": "s/LF_ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243_6VTM.pdb",
+     "complex": "s/LFX_ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243_6VTM.pdb",
+     "complex_atoms": 1053,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "B",
+       "residues": 96,
+       "ligands": [],
+       "what": "MAP domain-containing protein",
+       "dist": 8.9
+      },
+      {
+       "id": "2",
+       "chain": "D",
+       "residues": 223,
+       "ligands": [],
+       "what": "Cathepsin G",
+       "dist": 20.2
+      },
+      {
+       "id": "3",
+       "chain": "C",
+       "residues": 223,
+       "ligands": [],
+       "what": "Cathepsin G",
+       "dist": 22.0
+      },
+      {
+       "id": "4",
+       "chain": "E",
+       "residues": 96,
+       "ligands": [],
+       "what": "MAP domain-containing protein",
+       "dist": 22.9
+      },
+      {
+       "id": "5",
+       "chain": "G",
+       "residues": 223,
+       "ligands": [],
+       "what": "Cathepsin G",
+       "dist": 27.1
+      },
+      {
+       "id": "6",
+       "chain": "F",
+       "residues": 96,
+       "ligands": [],
+       "what": "MAP domain-containing protein",
+       "dist": 29.1
+      },
+      {
+       "id": "7",
+       "chain": "H",
+       "residues": 96,
+       "ligands": [],
+       "what": "MAP domain-containing protein",
+       "dist": 48.1
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 0.46,
      "atoms": 892,
      "tm": 0.994,
@@ -620,6 +868,21 @@
      "pdb": "7H6G",
      "chain": "A",
      "file": "s/LF_ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243_7H6G.pdb",
+     "complex": "s/LFX_ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243_7H6G.pdb",
+     "complex_atoms": 264,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "B",
+       "residues": 227,
+       "ligands": [
+        "A1AOS"
+       ],
+       "what": "Cathepsin G",
+       "dist": 15.3
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 0.57,
      "atoms": 904,
      "tm": 0.99,
@@ -641,6 +904,21 @@
      "pdb": "1KYN",
      "chain": "A",
      "file": "s/LF_ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243_1KYN.pdb",
+     "complex": "s/LFX_ARM_T2_GPR4__CTSG__Cathepsin-G,-C-terminal-_21-243_1KYN.pdb",
+     "complex_atoms": 252,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "B",
+       "residues": 225,
+       "ligands": [
+        "KTP"
+       ],
+       "what": "cathepsin G",
+       "dist": 25.8
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 0.79,
      "atoms": 892,
      "tm": 0.986,
@@ -739,6 +1017,10 @@
      "pdb": "2JSJ",
      "chain": "A",
      "file": "s/LF_ARM_T2_GPR152__GHRL__Obestatin_76-98_2JSJ.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 7.33,
      "atoms": 92,
      "tm": 0.094,
@@ -760,6 +1042,10 @@
      "pdb": "2JSH",
      "chain": "A",
      "file": "s/LF_ARM_T2_GPR152__GHRL__Obestatin_76-98_2JSH.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 11.32,
      "atoms": 92,
      "tm": 0.203,
@@ -938,6 +1224,35 @@
      "pdb": "1F9Q",
      "chain": "A",
      "file": "s/LF_ARM_T2_GPR152__PF4__Platelet-factor-4,-short_48-101_1F9Q.pdb",
+     "complex": "s/LFX_ARM_T2_GPR152__PF4__Platelet-factor-4,-short_48-101_1F9Q.pdb",
+     "complex_atoms": 190,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "D",
+       "residues": 66,
+       "ligands": [],
+       "what": "PLATELET FACTOR 4",
+       "dist": 8.0
+      },
+      {
+       "id": "2",
+       "chain": "B",
+       "residues": 62,
+       "ligands": [],
+       "what": "PLATELET FACTOR 4",
+       "dist": 8.4
+      },
+      {
+       "id": "3",
+       "chain": "C",
+       "residues": 62,
+       "ligands": [],
+       "what": "PLATELET FACTOR 4",
+       "dist": 12.6
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 5.36,
      "atoms": 256,
      "tm": 0.69,
@@ -959,6 +1274,35 @@
      "pdb": "1RHP",
      "chain": "A",
      "file": "s/LF_ARM_T2_GPR152__PF4__Platelet-factor-4,-short_48-101_1RHP.pdb",
+     "complex": "s/LFX_ARM_T2_GPR152__PF4__Platelet-factor-4,-short_48-101_1RHP.pdb",
+     "complex_atoms": 192,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "B",
+       "residues": 64,
+       "ligands": [],
+       "what": "PLATELET FACTOR 4",
+       "dist": 8.4
+      },
+      {
+       "id": "2",
+       "chain": "C",
+       "residues": 64,
+       "ligands": [],
+       "what": "PLATELET FACTOR 4",
+       "dist": 9.1
+      },
+      {
+       "id": "3",
+       "chain": "D",
+       "residues": 64,
+       "ligands": [],
+       "what": "PLATELET FACTOR 4",
+       "dist": 15.3
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 5.8,
      "atoms": 256,
      "tm": 0.67,
@@ -980,6 +1324,33 @@
      "pdb": "4R9W",
      "chain": "B",
      "file": "s/LF_ARM_T2_GPR152__PF4__Platelet-factor-4,-short_48-101_4R9W.pdb",
+     "complex": "s/LFX_ARM_T2_GPR152__PF4__Platelet-factor-4,-short_48-101_4R9W.pdb",
+     "complex_atoms": 153,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "A",
+       "residues": 62,
+       "ligands": [],
+       "what": "Platelet factor 4",
+       "dist": 9.5
+      },
+      {
+       "id": "2",
+       "chain": "C",
+       "residues": 0,
+       "ligands": [
+        "BDP",
+        "IDS",
+        "SGN",
+        "SUS",
+        "ZDO"
+       ],
+       "what": "2-deoxy-6-O-sulfo-2-(sulfoamino)-alpha-D-glucopyranose-(1-4)",
+       "dist": 17.5
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 5.55,
      "atoms": 256,
      "tm": 0.66,
@@ -1109,6 +1480,51 @@
      "pdb": "7F8W",
      "chain": "E",
      "file": "s/LF_ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92_7F8W.pdb",
+     "complex": "s/LFX_ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92_7F8W.pdb",
+     "complex_atoms": 1070,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 275,
+       "ligands": [],
+       "what": "Gastrin/cholecystokinin type B receptor",
+       "dist": 5.6
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 224,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(q) subunit alpha",
+       "dist": 43.1
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 306,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 57.7
+      },
+      {
+       "id": "4",
+       "chain": "C",
+       "residues": 33,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 62.2
+      },
+      {
+       "id": "5",
+       "chain": "D",
+       "residues": 232,
+       "ligands": [],
+       "what": "scFv16",
+       "dist": 63.7
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.75,
      "atoms": 64,
      "tm": 0.159,
@@ -1130,6 +1546,43 @@
      "pdb": "7F8V",
      "chain": "E",
      "file": "s/LF_ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92_7F8V.pdb",
+     "complex": "s/LFX_ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92_7F8V.pdb",
+     "complex_atoms": 831,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 275,
+       "ligands": [],
+       "what": "Gastrin/cholecystokinin type B receptor",
+       "dist": 3.6
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 217,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(i) subunit alpha-2",
+       "dist": 42.8
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 306,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 54.6
+      },
+      {
+       "id": "4",
+       "chain": "C",
+       "residues": 33,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 58.4
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.95,
      "atoms": 64,
      "tm": 0.141,
@@ -1151,6 +1604,51 @@
      "pdb": "7XOW",
      "chain": "L",
      "file": "s/LF_ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92_7XOW.pdb",
+     "complex": "s/LFX_ARM_T2_MRGPRX2__GAST__Gastrin-6_87-92_7XOW.pdb",
+     "complex_atoms": 1114,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 276,
+       "ligands": [],
+       "what": "Gastrin/cholecystokinin type B receptor",
+       "dist": 5.4
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 219,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(q) subunit alpha",
+       "dist": 39.2
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 338,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 52.4
+      },
+      {
+       "id": "4",
+       "chain": "E",
+       "residues": 230,
+       "ligands": [],
+       "what": "scfv16",
+       "dist": 61.1
+      },
+      {
+       "id": "5",
+       "chain": "C",
+       "residues": 51,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 63.3
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 5.92,
      "atoms": 32,
      "tm": 0.166,
@@ -1387,6 +1885,51 @@
      "pdb": "7VL9",
      "chain": "L",
      "file": "s/LF_ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120_7VL9.pdb",
+     "complex": "s/LFX_ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120_7VL9.pdb",
+     "complex_atoms": 1149,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 302,
+       "ligands": [],
+       "what": "C-C chemokine receptor type 1",
+       "dist": 8.6
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 218,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(i) subunit alpha-1",
+       "dist": 55.4
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 339,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 67.0
+      },
+      {
+       "id": "4",
+       "chain": "S",
+       "residues": 232,
+       "ligands": [],
+       "what": "scFv16",
+       "dist": 68.2
+      },
+      {
+       "id": "5",
+       "chain": "G",
+       "residues": 58,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 71.9
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 2.24,
      "atoms": 260,
      "tm": 0.791,
@@ -1408,6 +1951,51 @@
      "pdb": "7VLA",
      "chain": "L",
      "file": "s/LF_ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120_7VLA.pdb",
+     "complex": "s/LFX_ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120_7VLA.pdb",
+     "complex_atoms": 1158,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 302,
+       "ligands": [],
+       "what": "C-C chemokine receptor type 1",
+       "dist": 8.8
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 225,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(i) subunit alpha-1",
+       "dist": 56.0
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 339,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 67.9
+      },
+      {
+       "id": "4",
+       "chain": "S",
+       "residues": 234,
+       "ligands": [],
+       "what": "scFv16",
+       "dist": 69.4
+      },
+      {
+       "id": "5",
+       "chain": "G",
+       "residues": 58,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 73.0
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 2.26,
      "atoms": 256,
      "tm": 0.777,
@@ -1429,6 +2017,10 @@
      "pdb": "2HCC",
      "chain": "A",
      "file": "s/LF_ARM_T1_GPR65__CCL23__CCL23(27-99)_48-120_2HCC.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 2.88,
      "atoms": 264,
      "tm": 0.756,
@@ -1672,6 +2264,51 @@
      "pdb": "7EZM",
      "chain": "P",
      "file": "s/LF_ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103_7EZM.pdb",
+     "complex": "s/LFX_ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103_7EZM.pdb",
+     "complex_atoms": 1162,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "D",
+       "residues": 304,
+       "ligands": [],
+       "what": "Cholecystokinin receptor type A",
+       "dist": 2.3
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 227,
+       "ligands": [],
+       "what": "fusion protein of Guanine nucleotide-binding protein G(i) su",
+       "dist": 38.3
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 339,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 52.4
+      },
+      {
+       "id": "4",
+       "chain": "H",
+       "residues": 233,
+       "ligands": [],
+       "what": "scFv16",
+       "dist": 58.6
+      },
+      {
+       "id": "5",
+       "chain": "G",
+       "residues": 59,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 59.2
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.67,
      "atoms": 33,
      "tm": 0.047,
@@ -1693,6 +2330,43 @@
      "pdb": "7EZK",
      "chain": "P",
      "file": "s/LF_ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103_7EZK.pdb",
+     "complex": "s/LFX_ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103_7EZK.pdb",
+     "complex_atoms": 913,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "D",
+       "residues": 294,
+       "ligands": [],
+       "what": "Cholecystokinin receptor type A",
+       "dist": 3.1
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 227,
+       "ligands": [],
+       "what": "Chimera of Guanine nucleotide-binding protein G(i) subunit a",
+       "dist": 38.6
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 339,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 50.0
+      },
+      {
+       "id": "4",
+       "chain": "G",
+       "residues": 53,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 55.4
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.8,
      "atoms": 33,
      "tm": 0.047,
@@ -1714,6 +2388,51 @@
      "pdb": "7MBX",
      "chain": "P",
      "file": "s/LF_ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103_7MBX.pdb",
+     "complex": "s/LFX_ARM_T2_GPR45__CCK__Cholecystokinin-8_96-103_7MBX.pdb",
+     "complex_atoms": 1057,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 292,
+       "ligands": [],
+       "what": "Cholecystokinin receptor type A",
+       "dist": 3.2
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 240,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(s) subunit alpha isofor",
+       "dist": 40.1
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 339,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 53.5
+      },
+      {
+       "id": "4",
+       "chain": "G",
+       "residues": 58,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 58.6
+      },
+      {
+       "id": "5",
+       "chain": "N",
+       "residues": 128,
+       "ligands": [],
+       "what": "Nanobody35",
+       "dist": 65.9
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 4.89,
      "atoms": 32,
      "tm": 0.077,
@@ -1892,6 +2611,51 @@
      "pdb": "9MIR",
      "chain": "E",
      "file": "s/LF_ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513_9MIR.pdb",
+     "complex": "s/LFX_ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513_9MIR.pdb",
+     "complex_atoms": 472,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "B",
+       "residues": 104,
+       "ligands": [],
+       "what": "Bone Morphogenetic Protein 6 (BMP6)",
+       "dist": 2.4
+      },
+      {
+       "id": "3",
+       "chain": "D",
+       "residues": 92,
+       "ligands": [],
+       "what": "receptor protein serine/threonine kinase",
+       "dist": 12.0
+      },
+      {
+       "id": "4",
+       "chain": "A",
+       "residues": 92,
+       "ligands": [],
+       "what": "ActRIIB",
+       "dist": 13.6
+      },
+      {
+       "id": "5",
+       "chain": "C",
+       "residues": 92,
+       "ligands": [],
+       "what": "receptor protein serine/threonine kinase",
+       "dist": 17.1
+      },
+      {
+       "id": "7",
+       "chain": "F",
+       "residues": 92,
+       "ligands": [],
+       "what": "ActRIIB",
+       "dist": 24.8
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 0.71,
      "atoms": 416,
      "tm": 0.966,
@@ -1913,6 +2677,19 @@
      "pdb": "6OMO",
      "chain": "I",
      "file": "s/LF_ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513_6OMO.pdb",
+     "complex": "s/LFX_ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513_6OMO.pdb",
+     "complex_atoms": 104,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "J",
+       "residues": 104,
+       "ligands": [],
+       "what": "Bone morphogenetic protein 6",
+       "dist": 2.6
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 0.91,
      "atoms": 416,
      "tm": 0.948,
@@ -1934,6 +2711,19 @@
      "pdb": "2QCW",
      "chain": "A",
      "file": "s/LF_ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513_2QCW.pdb",
+     "complex": "s/LFX_ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513_2QCW.pdb",
+     "complex_atoms": 104,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "B",
+       "residues": 104,
+       "ligands": [],
+       "what": "Bone morphogenetic protein 6",
+       "dist": 2.7
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 0.95,
      "atoms": 416,
      "tm": 0.945,
@@ -2098,6 +2888,59 @@
      "pdb": "6E3Y",
      "chain": "P",
      "file": "s/LF_ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118_6E3Y.pdb",
+     "complex": "s/LFX_ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118_6E3Y.pdb",
+     "complex_atoms": 1160,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 346,
+       "ligands": [],
+       "what": "Calcitonin gene-related peptide type 1 receptor",
+       "dist": 6.5
+      },
+      {
+       "id": "2",
+       "chain": "E",
+       "residues": 115,
+       "ligands": [],
+       "what": "Receptor activity-modifying protein 1",
+       "dist": 15.9
+      },
+      {
+       "id": "3",
+       "chain": "A",
+       "residues": 188,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(s) subunit alpha isofor",
+       "dist": 42.8
+      },
+      {
+       "id": "4",
+       "chain": "B",
+       "residues": 336,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 54.7
+      },
+      {
+       "id": "5",
+       "chain": "G",
+       "residues": 49,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 58.5
+      },
+      {
+       "id": "6",
+       "chain": "N",
+       "residues": 126,
+       "ligands": [],
+       "what": "Nanobody 35",
+       "dist": 70.0
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 24.77,
      "atoms": 136,
      "tm": 0.378,
@@ -2119,6 +2962,51 @@
      "pdb": "7TYI",
      "chain": "P",
      "file": "s/LF_ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118_7TYI.pdb",
+     "complex": "s/LFX_ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118_7TYI.pdb",
+     "complex_atoms": 1117,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 367,
+       "ligands": [],
+       "what": "Calcitonin receptor",
+       "dist": 4.4
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 228,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(s) subunit alpha isofor",
+       "dist": 43.4
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 339,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 56.5
+      },
+      {
+       "id": "4",
+       "chain": "G",
+       "residues": 55,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 64.1
+      },
+      {
+       "id": "5",
+       "chain": "N",
+       "residues": 128,
+       "ligands": [],
+       "what": "Nanobody 35",
+       "dist": 71.2
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 23.94,
      "atoms": 148,
      "tm": 0.369,
@@ -2140,6 +3028,62 @@
      "pdb": "7TYF",
      "chain": "P",
      "file": "s/LF_ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118_7TYF.pdb",
+     "complex": "s/LFX_ARM_T2_MAS1L__CALCB__Calcitonin-gene-related-_82-118_7TYF.pdb",
+     "complex_atoms": 1331,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 367,
+       "ligands": [
+        "P42",
+        "PTY"
+       ],
+       "what": "Calcitonin receptor",
+       "dist": 5.9
+      },
+      {
+       "id": "2",
+       "chain": "E",
+       "residues": 112,
+       "ligands": [],
+       "what": "Receptor activity-modifying protein 1",
+       "dist": 18.6
+      },
+      {
+       "id": "3",
+       "chain": "A",
+       "residues": 228,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(s) subunit alpha isofor",
+       "dist": 41.6
+      },
+      {
+       "id": "4",
+       "chain": "B",
+       "residues": 339,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 55.1
+      },
+      {
+       "id": "5",
+       "chain": "G",
+       "residues": 55,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 62.6
+      },
+      {
+       "id": "6",
+       "chain": "N",
+       "residues": 128,
+       "ligands": [],
+       "what": "Nanobody 35",
+       "dist": 66.1
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 23.81,
      "atoms": 148,
      "tm": 0.359,
@@ -2248,6 +3192,10 @@
      "pdb": "2J5H",
      "chain": "A",
      "file": "s/LF_ARM_T2_MAS1L__TDGF1__Protein-Cripto_31-150_2J5H.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 8.66,
      "atoms": 156,
      "tm": 0.262,
@@ -2356,6 +3304,27 @@
      "pdb": "13HA",
      "chain": "A",
      "file": "s/LF_GPR65__TNFRSF8_13HA.pdb",
+     "complex": "s/LFX_GPR65__TNFRSF8_13HA.pdb",
+     "complex_atoms": 434,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "B",
+       "residues": 222,
+       "ligands": [],
+       "what": "FabS1CE2_C1 heavy chain",
+       "dist": 11.8
+      },
+      {
+       "id": "2",
+       "chain": "C",
+       "residues": 212,
+       "ligands": [],
+       "what": "FabS1CE2_C1 light chain (Trastuzumab Fab Light Chain)",
+       "dist": 15.5
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 0.69,
      "atoms": 336,
      "tm": 0.962,
@@ -2550,6 +3519,19 @@
      "pdb": "4RCA",
      "chain": "B",
      "file": "s/LF_GPR83__SLITRK3_4RCA.pdb",
+     "complex": "s/LFX_GPR83__SLITRK3_4RCA.pdb",
+     "complex_atoms": 300,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "A",
+       "residues": 300,
+       "ligands": [],
+       "what": "Receptor-type tyrosine-protein phosphatase delta",
+       "dist": 12.5
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 2.55,
      "atoms": 964,
      "tm": 0.966,
@@ -2571,6 +3553,19 @@
      "pdb": "4Y61",
      "chain": "B",
      "file": "s/LF_GPR83__SLITRK3_4Y61.pdb",
+     "complex": "s/LFX_GPR83__SLITRK3_4Y61.pdb",
+     "complex_atoms": 391,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "A",
+       "residues": 391,
+       "ligands": [],
+       "what": "Receptor-type tyrosine-protein phosphatase delta",
+       "dist": 13.9
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 9.13,
      "atoms": 940,
      "tm": 0.927,
@@ -2592,6 +3587,35 @@
      "pdb": "5O0Q",
      "chain": "A",
      "file": "s/LF_GPR83__SLITRK3_5O0Q.pdb",
+     "complex": "s/LFX_GPR83__SLITRK3_5O0Q.pdb",
+     "complex_atoms": 873,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "C",
+       "residues": 290,
+       "ligands": [],
+       "what": "Reticulon-4 receptor",
+       "dist": 22.0
+      },
+      {
+       "id": "2",
+       "chain": "D",
+       "residues": 292,
+       "ligands": [],
+       "what": "Reticulon-4 receptor",
+       "dist": 34.2
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 291,
+       "ligands": [],
+       "what": "Reticulon-4 receptor",
+       "dist": 50.8
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 1.68,
      "atoms": 1160,
      "tm": 0.559,
@@ -2756,6 +3780,10 @@
      "pdb": "1Y6A",
      "chain": "A",
      "file": "s/LF_GPR4__FLT1_1Y6A.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 1.81,
      "atoms": 1044,
      "tm": 0.933,
@@ -2777,6 +3805,10 @@
      "pdb": "3VHK",
      "chain": "A",
      "file": "s/LF_GPR4__FLT1_3VHK.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.21,
      "atoms": 1188,
      "tm": 0.931,
@@ -2798,6 +3830,10 @@
      "pdb": "3HNG",
      "chain": "A",
      "file": "s/LF_GPR4__FLT1_3HNG.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.24,
      "atoms": 1152,
      "tm": 0.931,
@@ -2876,6 +3912,10 @@
      "pdb": "2J5H",
      "chain": "A",
      "file": "s/LF_GPR31__TDGF1_2J5H.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 8.6,
      "atoms": 156,
      "tm": 0.278,
@@ -2894,34 +3934,6 @@
      "n_res": 188
     }
    ]
-  },
-  "GPR158__NMS": {
-   "chain": "B",
-   "n_residues": 153,
-   "sequence": "MKHLRPQFPLILAIYCFCMLQIPSSGFPQPLADPSDGLDIVQLEQLAYCLSQWAPLSRQPKDNQDIYKRFLFHYSRTQEATHPVKTGFPPVHPLMHLAAKLANRRMKRILQRGSGTAAVDFTKKDHTATWGRPFFLFRPRNGRNIEDEAQIQW",
-   "via_gene": false,
-   "mean_plddt": 44.5,
-   "ss_model": 0,
-   "references": [
-    {
-     "pdb": "7W56",
-     "entity": "7W56_3",
-     "score": 1.0,
-     "error": "no chain of ours in this entry"
-    },
-    {
-     "pdb": "7W57",
-     "entity": "7W57_3",
-     "score": 1.0,
-     "error": "no chain of ours in this entry"
-    }
-   ],
-   "n_scored": 0,
-   "call": "no_reference",
-   "summary": "153 residues; no solved structure of this protein or a relative could be aligned, so the fold is untested",
-   "label": "GPR158 + NMS",
-   "partner": "NMS",
-   "overlays": []
   },
   "GPR132__CCL11": {
    "chain": "B",
@@ -3082,6 +4094,19 @@
      "pdb": "7SCS",
      "chain": "B",
      "file": "s/LF_GPR132__CCL11_7SCS.pdb",
+     "complex": "s/LFX_GPR132__CCL11_7SCS.pdb",
+     "complex_atoms": 87,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "A",
+       "residues": 87,
+       "ligands": [],
+       "what": "Evasin P1243",
+       "dist": 8.6
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 2.73,
      "atoms": 260,
      "tm": 0.921,
@@ -3103,6 +4128,35 @@
      "pdb": "7S59",
      "chain": "4",
      "file": "s/LF_GPR132__CCL11_7S59.pdb",
+     "complex": "s/LFX_GPR132__CCL11_7S59.pdb",
+     "complex_atoms": 235,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "3",
+       "residues": 84,
+       "ligands": [],
+       "what": "Evasin P974",
+       "dist": 9.4
+      },
+      {
+       "id": "2",
+       "chain": "1",
+       "residues": 83,
+       "ligands": [],
+       "what": "Evasin P974",
+       "dist": 11.9
+      },
+      {
+       "id": "3",
+       "chain": "2",
+       "residues": 68,
+       "ligands": [],
+       "what": "chimera protein of C-C motif chemokine 7 and C-C motif chemo",
+       "dist": 22.3
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 4.43,
      "atoms": 284,
      "tm": 0.833,
@@ -3124,6 +4178,10 @@
      "pdb": "2EOT",
      "chain": "A",
      "file": "s/LF_GPR132__CCL11_2EOT.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 4.41,
      "atoms": 296,
      "tm": 0.766,
@@ -3142,6 +4200,34 @@
      "n_res": 97
     }
    ]
+  },
+  "GPR158__NMS": {
+   "chain": "B",
+   "n_residues": 153,
+   "sequence": "MKHLRPQFPLILAIYCFCMLQIPSSGFPQPLADPSDGLDIVQLEQLAYCLSQWAPLSRQPKDNQDIYKRFLFHYSRTQEATHPVKTGFPPVHPLMHLAAKLANRRMKRILQRGSGTAAVDFTKKDHTATWGRPFFLFRPRNGRNIEDEAQIQW",
+   "via_gene": false,
+   "mean_plddt": 44.5,
+   "ss_model": 0,
+   "references": [
+    {
+     "pdb": "7W56",
+     "entity": "7W56_3",
+     "score": 1.0,
+     "error": "no chain of ours in this entry"
+    },
+    {
+     "pdb": "7W57",
+     "entity": "7W57_3",
+     "score": 1.0,
+     "error": "no chain of ours in this entry"
+    }
+   ],
+   "n_scored": 0,
+   "call": "no_reference",
+   "summary": "153 residues; no solved structure of this protein or a relative could be aligned, so the fold is untested",
+   "label": "GPR158 + NMS",
+   "partner": "NMS",
+   "overlays": []
   },
   "GPR37__MST1": {
    "chain": "B",
@@ -3260,6 +4346,46 @@
      "pdb": "7MO7",
      "chain": "A",
      "file": "s/LF_GPR37__MST1_7MO7.pdb",
+     "complex": "s/LFX_GPR37__MST1_7MO7.pdb",
+     "complex_atoms": 1789,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "B",
+       "residues": 699,
+       "ligands": [],
+       "what": "Hepatocyte growth factor receptor",
+       "dist": 6.0
+      },
+      {
+       "id": "2",
+       "chain": "F",
+       "residues": 0,
+       "ligands": [
+        "IDS",
+        "SGN"
+       ],
+       "what": "",
+       "dist": 45.8
+      },
+      {
+       "id": "3",
+       "chain": "E",
+       "residues": 688,
+       "ligands": [],
+       "what": "Hepatocyte growth factor receptor",
+       "dist": 62.3
+      },
+      {
+       "id": "4",
+       "chain": "D",
+       "residues": 305,
+       "ligands": [],
+       "what": "Hepatocyte growth factor",
+       "dist": 70.5
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 35.08,
      "atoms": 2548,
      "tm": 0.474,
@@ -3281,6 +4407,30 @@
      "pdb": "7MO8",
      "chain": "A",
      "file": "s/LF_GPR37__MST1_7MO8.pdb",
+     "complex": "s/LFX_GPR37__MST1_7MO8.pdb",
+     "complex_atoms": 710,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "B",
+       "residues": 613,
+       "ligands": [],
+       "what": "Hepatocyte growth factor receptor",
+       "dist": 4.0
+      },
+      {
+       "id": "2",
+       "chain": "D",
+       "residues": 0,
+       "ligands": [
+        "IDS",
+        "SGN"
+       ],
+       "what": "",
+       "dist": 45.6
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 34.99,
      "atoms": 2548,
      "tm": 0.474,
@@ -3302,6 +4452,49 @@
      "pdb": "7MOA",
      "chain": "D",
      "file": "s/LF_GPR37__MST1_7MOA.pdb",
+     "complex": "s/LFX_GPR37__MST1_7MOA.pdb",
+     "complex_atoms": 1136,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "E",
+       "residues": 688,
+       "ligands": [],
+       "what": "Hepatocyte growth factor receptor",
+       "dist": 17.3
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 254,
+       "ligands": [],
+       "what": "Hepatocyte growth factor",
+       "dist": 31.0
+      },
+      {
+       "id": "3",
+       "chain": "J",
+       "residues": 0,
+       "ligands": [
+        "IDS",
+        "SGN"
+       ],
+       "what": "",
+       "dist": 42.9
+      },
+      {
+       "id": "4",
+       "chain": "F",
+       "residues": 0,
+       "ligands": [
+        "IDS",
+        "SGN"
+       ],
+       "what": "",
+       "dist": 44.9
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 57.19,
      "atoms": 2552,
      "tm": 0.462,
@@ -3452,6 +4645,35 @@
      "pdb": "3M45",
      "chain": "A",
      "file": "s/LF_GPR37__CADM4_3M45.pdb",
+     "complex": "s/LFX_GPR37__CADM4_3M45.pdb",
+     "complex_atoms": 295,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "D",
+       "residues": 97,
+       "ligands": [],
+       "what": "Cell adhesion molecule 2",
+       "dist": 12.4
+      },
+      {
+       "id": "2",
+       "chain": "B",
+       "residues": 101,
+       "ligands": [],
+       "what": "Cell adhesion molecule 2",
+       "dist": 19.8
+      },
+      {
+       "id": "3",
+       "chain": "C",
+       "residues": 97,
+       "ligands": [],
+       "what": "Cell adhesion molecule 2",
+       "dist": 23.9
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 0.98,
      "atoms": 404,
      "tm": 0.945,
@@ -3473,6 +4695,10 @@
      "pdb": "5ZO1",
      "chain": "A",
      "file": "s/LF_GPR37__CADM4_5ZO1.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 1.93,
      "atoms": 1152,
      "tm": 0.929,
@@ -3494,6 +4720,19 @@
      "pdb": "4H5S",
      "chain": "B",
      "file": "s/LF_GPR37__CADM4_4H5S.pdb",
+     "complex": "s/LFX_GPR37__CADM4_4H5S.pdb",
+     "complex_atoms": 96,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "A",
+       "residues": 96,
+       "ligands": [],
+       "what": "Cytotoxic and regulatory T-cell molecule",
+       "dist": 13.4
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.33,
      "atoms": 400,
      "tm": 0.926,
@@ -3658,6 +4897,35 @@
      "pdb": "9IGZ",
      "chain": "D",
      "file": "s/LF_GPR83__GRIA4_9IGZ.pdb",
+     "complex": "s/LFX_GPR83__GRIA4_9IGZ.pdb",
+     "complex_atoms": 1110,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "A",
+       "residues": 368,
+       "ligands": [],
+       "what": "Isoform 2 of Glutamate receptor 4",
+       "dist": 21.4
+      },
+      {
+       "id": "2",
+       "chain": "B",
+       "residues": 374,
+       "ligands": [],
+       "what": "Isoform 2 of Glutamate receptor 4",
+       "dist": 29.8
+      },
+      {
+       "id": "3",
+       "chain": "C",
+       "residues": 368,
+       "ligands": [],
+       "what": "Isoform 2 of Glutamate receptor 4",
+       "dist": 54.1
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 1.24,
      "atoms": 1496,
      "tm": 0.972,
@@ -3679,6 +4947,73 @@
      "pdb": "9RMS",
      "chain": "D",
      "file": "s/LF_GPR83__GRIA4_9RMS.pdb",
+     "complex": "s/LFX_GPR83__GRIA4_9RMS.pdb",
+     "complex_atoms": 1987,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "A",
+       "residues": 401,
+       "ligands": [
+        "E2Q"
+       ],
+       "what": "Isoform 2 of Glutamate receptor 4",
+       "dist": 16.7
+      },
+      {
+       "id": "2",
+       "chain": "E",
+       "residues": 181,
+       "ligands": [],
+       "what": "Voltage-dependent calcium channel gamma-2 subunit",
+       "dist": 19.7
+      },
+      {
+       "id": "3",
+       "chain": "F",
+       "residues": 175,
+       "ligands": [],
+       "what": "Voltage-dependent calcium channel gamma-2 subunit",
+       "dist": 20.5
+      },
+      {
+       "id": "4",
+       "chain": "B",
+       "residues": 399,
+       "ligands": [
+        "E2Q"
+       ],
+       "what": "Isoform 2 of Glutamate receptor 4",
+       "dist": 25.2
+      },
+      {
+       "id": "5",
+       "chain": "C",
+       "residues": 403,
+       "ligands": [
+        "E2Q"
+       ],
+       "what": "Isoform 2 of Glutamate receptor 4",
+       "dist": 26.1
+      },
+      {
+       "id": "6",
+       "chain": "H",
+       "residues": 179,
+       "ligands": [],
+       "what": "Voltage-dependent calcium channel gamma-2 subunit",
+       "dist": 41.8
+      },
+      {
+       "id": "7",
+       "chain": "G",
+       "residues": 180,
+       "ligands": [],
+       "what": "Voltage-dependent calcium channel gamma-2 subunit",
+       "dist": 43.1
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 11.56,
      "atoms": 1624,
      "tm": 0.776,
@@ -3700,6 +5035,73 @@
      "pdb": "9QDN",
      "chain": "D",
      "file": "s/LF_GPR83__GRIA4_9QDN.pdb",
+     "complex": "s/LFX_GPR83__GRIA4_9QDN.pdb",
+     "complex_atoms": 2024,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "H",
+       "residues": 181,
+       "ligands": [],
+       "what": "Voltage-dependent calcium channel gamma-2 subunit",
+       "dist": 16.7
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 401,
+       "ligands": [
+        "E2Q"
+       ],
+       "what": "Isoform 2 of Glutamate receptor 4",
+       "dist": 17.3
+      },
+      {
+       "id": "3",
+       "chain": "E",
+       "residues": 193,
+       "ligands": [],
+       "what": "Voltage-dependent calcium channel gamma-2 subunit",
+       "dist": 19.2
+      },
+      {
+       "id": "4",
+       "chain": "C",
+       "residues": 401,
+       "ligands": [
+        "E2Q"
+       ],
+       "what": "Isoform 2 of Glutamate receptor 4",
+       "dist": 22.2
+      },
+      {
+       "id": "5",
+       "chain": "B",
+       "residues": 405,
+       "ligands": [
+        "E2Q"
+       ],
+       "what": "Isoform 2 of Glutamate receptor 4",
+       "dist": 29.9
+      },
+      {
+       "id": "6",
+       "chain": "F",
+       "residues": 181,
+       "ligands": [],
+       "what": "Voltage-dependent calcium channel gamma-2 subunit",
+       "dist": 43.2
+      },
+      {
+       "id": "7",
+       "chain": "G",
+       "residues": 193,
+       "ligands": [],
+       "what": "Voltage-dependent calcium channel gamma-2 subunit",
+       "dist": 45.5
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 11.9,
      "atoms": 1620,
      "tm": 0.764,
@@ -3780,6 +5182,51 @@
      "pdb": "7XJL",
      "chain": "A",
      "file": "s/LF_MRGPRX2__SPX_7XJL.pdb",
+     "complex": "s/LFX_MRGPRX2__SPX_7XJL.pdb",
+     "complex_atoms": 1123,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "F",
+       "residues": 278,
+       "ligands": [],
+       "what": "Galanin receptor type 2",
+       "dist": 9.0
+      },
+      {
+       "id": "2",
+       "chain": "B",
+       "residues": 226,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(q) subunit alpha",
+       "dist": 42.3
+      },
+      {
+       "id": "3",
+       "chain": "C",
+       "residues": 338,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 52.7
+      },
+      {
+       "id": "4",
+       "chain": "D",
+       "residues": 51,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 60.3
+      },
+      {
+       "id": "5",
+       "chain": "E",
+       "residues": 230,
+       "ligands": [],
+       "what": "single-chain variable fragment (scFv16)",
+       "dist": 61.2
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.47,
      "atoms": 56,
      "tm": 0.54,
@@ -3930,6 +5377,10 @@
      "pdb": "3PV7",
      "chain": "A",
      "file": "s/LF_GPR179__NCR3LG1_3PV7.pdb",
+     "complex": null,
+     "complex_atoms": 0,
+     "complex_parts": [],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.09,
      "atoms": 848,
      "tm": 0.953,
@@ -3951,6 +5402,19 @@
      "pdb": "3PV6",
      "chain": "A",
      "file": "s/LF_GPR179__NCR3LG1_3PV6.pdb",
+     "complex": "s/LFX_GPR179__NCR3LG1_3PV6.pdb",
+     "complex_atoms": 112,
+     "complex_parts": [
+      {
+       "id": "2",
+       "chain": "B",
+       "residues": 112,
+       "ligands": [],
+       "what": "Natural cytotoxicity triggering receptor 3",
+       "dist": 30.4
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 2.69,
      "atoms": 856,
      "tm": 0.948,
@@ -3972,6 +5436,43 @@
      "pdb": "6YJP",
      "chain": "D",
      "file": "s/LF_GPR179__NCR3LG1_6YJP.pdb",
+     "complex": "s/LFX_GPR179__NCR3LG1_6YJP.pdb",
+     "complex_atoms": 661,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "E",
+       "residues": 214,
+       "ligands": [],
+       "what": "Natural cytotoxicity triggering receptor 3 ligand 1",
+       "dist": 9.7
+      },
+      {
+       "id": "2",
+       "chain": "C",
+       "residues": 225,
+       "ligands": [],
+       "what": "Natural cytotoxicity triggering receptor 3 ligand 1",
+       "dist": 16.5
+      },
+      {
+       "id": "3",
+       "chain": "A",
+       "residues": 111,
+       "ligands": [],
+       "what": "Natural cytotoxicity triggering receptor 3",
+       "dist": 43.9
+      },
+      {
+       "id": "4",
+       "chain": "B",
+       "residues": 111,
+       "ligands": [],
+       "what": "Natural cytotoxicity triggering receptor 3",
+       "dist": 64.7
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 3.19,
      "atoms": 856,
      "tm": 0.92,
@@ -4150,6 +5651,51 @@
      "pdb": "6LPB",
      "chain": "P",
      "file": "s/LF_GPR142__ADCYAP1_6LPB.pdb",
+     "complex": "s/LFX_GPR142__ADCYAP1_6LPB.pdb",
+     "complex_atoms": 1078,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 331,
+       "ligands": [],
+       "what": "Pituitary adenylate cyclase-activating polypeptide type I re",
+       "dist": 6.2
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 223,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(s) subunit alpha isofor",
+       "dist": 44.6
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 340,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 56.9
+      },
+      {
+       "id": "4",
+       "chain": "G",
+       "residues": 56,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 62.3
+      },
+      {
+       "id": "5",
+       "chain": "N",
+       "residues": 128,
+       "ligands": [],
+       "what": "nanobody Nb35",
+       "dist": 72.0
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 5.21,
      "atoms": 112,
      "tm": 0.689,
@@ -4171,6 +5717,51 @@
      "pdb": "6P9Y",
      "chain": "P",
      "file": "s/LF_GPR142__ADCYAP1_6P9Y.pdb",
+     "complex": "s/LFX_GPR142__ADCYAP1_6P9Y.pdb",
+     "complex_atoms": 971,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 258,
+       "ligands": [],
+       "what": "Pituitary adenylate cyclase-activating polypeptide type I re",
+       "dist": 9.3
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 194,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(s) subunit alpha isofor",
+       "dist": 42.5
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 338,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(T) subunit be",
+       "dist": 55.6
+      },
+      {
+       "id": "4",
+       "chain": "G",
+       "residues": 55,
+       "ligands": [],
+       "what": "Guanine nucleotide-binding protein G(I)/G(S)/G(O) subunit ga",
+       "dist": 62.7
+      },
+      {
+       "id": "5",
+       "chain": "N",
+       "residues": 126,
+       "ligands": [],
+       "what": "Nanobody 35",
+       "dist": 69.2
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 4.87,
      "atoms": 108,
      "tm": 0.589,
@@ -4192,6 +5783,43 @@
      "pdb": "27EM",
      "chain": "P",
      "file": "s/LF_GPR142__ADCYAP1_27EM.pdb",
+     "complex": "s/LFX_GPR142__ADCYAP1_27EM.pdb",
+     "complex_atoms": 1123,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "R",
+       "residues": 377,
+       "ligands": [],
+       "what": "Pituitary adenylate cyclase-activating polypeptide type I re",
+       "dist": 8.2
+      },
+      {
+       "id": "2",
+       "chain": "B",
+       "residues": 334,
+       "ligands": [],
+       "what": "Beta-arrestin-1",
+       "dist": 42.9
+      },
+      {
+       "id": "3",
+       "chain": "C",
+       "residues": 205,
+       "ligands": [],
+       "what": "Fab30H",
+       "dist": 70.1
+      },
+      {
+       "id": "4",
+       "chain": "E",
+       "residues": 207,
+       "ligands": [],
+       "what": "Fab30L",
+       "dist": 81.0
+      }
+     ],
+     "complex_dropped": 0,
      "rmsd_in_place": 5.21,
      "atoms": 108,
      "tm": 0.571,
@@ -5913,139 +7541,6 @@
    "their_len": 223
   },
   {
-   "partner": "GPR158__NMS",
-   "pdb": "3X2M",
-   "tm": 0.1464,
-   "our_len": 153,
-   "their_len": 180
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "2VB1",
-   "tm": 0.1683,
-   "our_len": 153,
-   "their_len": 129
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "4ZM7",
-   "tm": 0.1441,
-   "our_len": 153,
-   "their_len": 180
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "6S2M",
-   "tm": 0.1551,
-   "our_len": 153,
-   "their_len": 133
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "2WFI",
-   "tm": 0.1474,
-   "our_len": 153,
-   "their_len": 172
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "2WFJ",
-   "tm": 0.1415,
-   "our_len": 153,
-   "their_len": 172
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "7FEZ",
-   "tm": 0.1499,
-   "our_len": 153,
-   "their_len": 133
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "44PS",
-   "tm": 0.1762,
-   "our_len": 153,
-   "their_len": 169
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "5YCE",
-   "tm": 0.1657,
-   "our_len": 153,
-   "their_len": 151
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "7KR0",
-   "tm": 0.1767,
-   "our_len": 153,
-   "their_len": 169
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "32OA",
-   "tm": 0.1459,
-   "our_len": 153,
-   "their_len": 150
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "7R2H",
-   "tm": 0.1584,
-   "our_len": 153,
-   "their_len": 164
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "1W0N",
-   "tm": 0.1605,
-   "our_len": 153,
-   "their_len": 120
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "8ZST",
-   "tm": 0.1538,
-   "our_len": 153,
-   "their_len": 129
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "9CY0",
-   "tm": 0.1603,
-   "our_len": 153,
-   "their_len": 168
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "9M1X",
-   "tm": 0.1499,
-   "our_len": 153,
-   "their_len": 133
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "9M22",
-   "tm": 0.15,
-   "our_len": 153,
-   "their_len": 133
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "7WKB",
-   "tm": 0.1495,
-   "our_len": 153,
-   "their_len": 133
-  },
-  {
-   "partner": "GPR158__NMS",
-   "pdb": "5HB7",
-   "tm": 0.1765,
-   "our_len": 153,
-   "their_len": 125
-  },
-  {
    "partner": "GPR132__CCL11",
    "pdb": "5D8V",
    "tm": 0.1399,
@@ -6184,6 +7679,139 @@
    "tm": 0.1639,
    "our_len": 97,
    "their_len": 99
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "3X2M",
+   "tm": 0.1464,
+   "our_len": 153,
+   "their_len": 180
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "2VB1",
+   "tm": 0.1683,
+   "our_len": 153,
+   "their_len": 129
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "4ZM7",
+   "tm": 0.1441,
+   "our_len": 153,
+   "their_len": 180
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "6S2M",
+   "tm": 0.1551,
+   "our_len": 153,
+   "their_len": 133
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "2WFI",
+   "tm": 0.1474,
+   "our_len": 153,
+   "their_len": 172
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "2WFJ",
+   "tm": 0.1415,
+   "our_len": 153,
+   "their_len": 172
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "7FEZ",
+   "tm": 0.1499,
+   "our_len": 153,
+   "their_len": 133
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "44PS",
+   "tm": 0.1762,
+   "our_len": 153,
+   "their_len": 169
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "5YCE",
+   "tm": 0.1657,
+   "our_len": 153,
+   "their_len": 151
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "7KR0",
+   "tm": 0.1767,
+   "our_len": 153,
+   "their_len": 169
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "32OA",
+   "tm": 0.1459,
+   "our_len": 153,
+   "their_len": 150
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "7R2H",
+   "tm": 0.1584,
+   "our_len": 153,
+   "their_len": 164
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "1W0N",
+   "tm": 0.1605,
+   "our_len": 153,
+   "their_len": 120
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "8ZST",
+   "tm": 0.1538,
+   "our_len": 153,
+   "their_len": 129
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "9CY0",
+   "tm": 0.1603,
+   "our_len": 153,
+   "their_len": 168
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "9M1X",
+   "tm": 0.1499,
+   "our_len": 153,
+   "their_len": 133
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "9M22",
+   "tm": 0.15,
+   "our_len": 153,
+   "their_len": 133
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "7WKB",
+   "tm": 0.1495,
+   "our_len": 153,
+   "their_len": 133
+  },
+  {
+   "partner": "GPR158__NMS",
+   "pdb": "5HB7",
+   "tm": 0.1765,
+   "our_len": 153,
+   "their_len": 125
   },
   {
    "partner": "GPR37__MST1",
