@@ -92,6 +92,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
   <span><i style="background:var(--ext)"></i>extracellular</span>
   <span><i style="background:var(--cyt)"></i>cytoplasmic</span>
   <span><i style="background:var(--lig)"></i>partner</span>
+  <span><i style="background:var(--prec)"></i>ligand of a solved structure</span>
   <span>grey surface &middot; residues it contacts</span>
   <span><i style="background:var(--cyt);clip-path:polygon(50% 100%,0 0,100% 0)"></i>arrow
   &middot; points to cytoplasm</span>
@@ -111,9 +112,12 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
         <button data-act="surface" aria-pressed="true">contact surface</button>
         <button data-act="topology" aria-pressed="true">topology</button>
         <button data-act="axis" aria-pressed="true">membrane axis</button>
+        <button data-act="precedent" aria-pressed="true">known ligand</button>
         <button data-act="spin" aria-pressed="false">spin</button>
       </div>
       <div class="facts" id="facts"></div>
+      <p class="note" id="precnote" style="padding:9px 14px 11px;margin:0;
+         border-top:1px solid var(--rule)"></p>
     </div>
     <p class="note" id="groupnote"></p>
   </div>
@@ -151,8 +155,9 @@ const GROUPS = [
    note: "Rejected on geometry, with the failing measurement named on each entry. The commonest reason by far is that the metabolite docks against the cytoplasmic face, where an orthosteric ligand cannot be: no cognate pair in the calibration set does this and 38% of known non-binders do."},
 ];
 
-let META = {}, current = null;
-const state = {surface: true, topology: true, axis: true, spin: false};
+let META = {}, PREC = {}, current = null;
+const state = {surface: true, topology: true, axis: true, precedent: true,
+               spin: false};
 let V = null, loading = null;
 
 function metric(m){
@@ -271,7 +276,21 @@ function paint(){
       fontColor: css('--ext'), backgroundColor: css('--surface-2'),
       backgroundOpacity: 0.85, borderThickness: 0, inFront: true});
   }
+  precedentStyle();
   V.render();
+}
+
+function precedentStyle(){
+  // The experimental ligand is a second model in the same viewer, and paint() clears
+  // every style on every model, so its style is re-applied here after each repaint.
+  if (!V) return;
+  const sel = {chain: 'P'};
+  if (state.precedent){
+    V.setStyle(sel, {stick: {radius: 0.17, color: '#7FD99F'},
+                     sphere: {radius: 0.32, color: '#7FD99F'}});
+  } else {
+    V.setStyle(sel, {});
+  }
 }
 
 function select(job){
@@ -285,6 +304,22 @@ function select(job){
      <span class="why">${m.why}</span>` +
     (m.caveat ? `<span class="why" style="color:#d8bd93">Caveat: ${m.caveat}</span>` : '') +    (m.gwas ? `<span class="why" style="color:#8fc3f0">Putative disease link (GWAS Catalog): ${m.gwas}</span>` : '');
   document.getElementById('facts').innerHTML = facts(m);
+  // what the experimental record says about this pose, under the reason
+  const pr = PREC[job] || {};
+  const pnote = document.getElementById('precnote');
+  if (pr.tested){
+    const where = pr.overlaps
+      ? `sits where the ligand of ${pr.pdb} sits (${pr.atoms_in_ligand_space} atoms within 4 &#8491;)`
+      : `misses the ligand site of ${pr.pdb} by ${pr.min_dist} &#8491;`;
+    pnote.innerHTML = `Against the experimental record: the partner ${where}. `
+      + `${pr.pdb} is ${pr.own ? 'this receptor' : pr.reference + ', ' +
+         Math.round(pr.identity * 100) + '% identical'}, `
+      + `superposed at ${pr.rmsd} &#8491;; bound there: ${pr.ligand_names || pr.ligand}.`;
+  } else {
+    pnote.textContent = pr.why
+      ? `No experimental precedent tested — ${pr.why}.`
+      : 'No experimental precedent could be tested for this receptor.';
+  }
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';
 
@@ -299,6 +334,17 @@ function select(job){
     if (!V) V = $3Dmol.createViewer(el, {backgroundAlpha: 0, antialias: true});
     V.removeAllModels();
     V.addModel(txt, 'pdb');
+    const pr = PREC[job];
+    if (pr && pr.file){
+      // the ligand of a solved structure, already placed in THIS model's frame by
+      // scripts/95_hits_precedent_overlay.py, so neither structure has to be moved here
+      fetch(pr.file).then(r => r.text()).then(lig => {
+        if (token !== loading) return;
+        V.addModel(lig, 'pdb');
+        paint();
+        V.render();
+      }).catch(() => {});
+    }
     paint();
     V.zoomTo({chain: m.ligand_chain});
     V.zoom(0.45);
@@ -308,6 +354,9 @@ function select(job){
     if (token === loading) el.classList.add('empty');
   });
 }
+
+fetch('precedent.json').then(r => r.ok ? r.json() : {}).then(p => { PREC = p; })
+  .catch(() => { PREC = {}; });
 
 fetch('meta.json').then(r => r.json()).then(meta => {
   META = meta;
