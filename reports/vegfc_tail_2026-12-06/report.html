@@ -1,0 +1,273 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The VEGF-C tail &mdash; chaperone</title>
+<style>
+:root{--bg:#000;--surface:#0c0c0c;--rule:#242428;--ink:#f2f2f4;--mut:#8b8b93;--acc:#2166AC;
+      --warm:#c98f2e;--bad:#b2182b;--good:#2a9d5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:46px 22px 70px}
+h1{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
+.tag{color:var(--mut);margin:0 0 10px}
+.back{display:inline-block;color:var(--acc);text-decoration:none;font-size:13px;margin:0 0 26px}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
+  margin:38px 0 10px;font-weight:600}
+h3{font-size:15px;margin:22px 0 6px;letter-spacing:-.01em}
+p{max-width:74ch}
+a{color:var(--acc)}
+code{background:var(--surface);padding:1px 5px;border-radius:3px;font-size:13px}
+table{border-collapse:collapse;font-size:13px;margin:10px 0 0;width:100%}
+td,th{border-bottom:1px solid var(--rule);padding:6px 14px 6px 0;text-align:left;
+  vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.dead{color:var(--bad);font-weight:600}
+.live{color:var(--good);font-weight:600}
+figure{margin:16px 0 0;background:var(--surface);border:1px solid var(--rule);padding:12px}
+figure img{display:block;width:100%;background:#fff;border:1px solid var(--rule);padding:8px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{color:var(--mut);font-size:12px;margin-top:10px;line-height:1.55;max-width:76ch}
+figcaption b{color:var(--ink)}
+.note{border-left:2px solid var(--acc);padding:2px 0 2px 13px;margin:16px 0;color:var(--mut);
+  font-size:13.5px;line-height:1.6}
+.note b{color:var(--ink)}
+.note.warn{border-left-color:var(--warm)}
+.note.kill{border-left-color:var(--bad)}
+footer{color:var(--mut);font-size:13px;margin-top:46px;border-top:1px solid var(--rule);
+  padding-top:18px}
+footer a{margin-right:14px}
+@media(max-width:620px){table,tr,td{display:block;width:auto}
+  tr{border-bottom:1px solid var(--rule);padding:8px 0}th{display:none}}
+</style>
+<div class="wrap">
+<h1>The VEGF-C tail</h1>
+<p class="tag">Why MRGPRF&nbsp;+&nbsp;VEGF-C was confirmed, what deleting twelve residues did
+to it, and what the solved structure says those twelve residues actually do.</p>
+<a class="back" href="../../">&larr; chaperone</a>
+
+<h2>The object in question</h2>
+<figure>
+<svg viewBox="0 0 720 168" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Helvetica,Arial,sans-serif">
+  <path d="M210 44 L210 36 L368 36 L368 44" stroke="#8b8b93" fill="none" stroke-width="1.2"/>
+  <text x="289" y="28" fill="#8b8b93" font-size="11.5" text-anchor="middle">every solved structure of VEGF-C stops here</text>
+
+  <rect x="40"  y="52" width="46"  height="26" fill="#2a2a30"/>
+  <rect x="86"  y="52" width="124" height="26" fill="#3b3b42"/>
+  <rect x="210" y="52" width="159" height="26" fill="#2166AC"/>
+  <rect x="369" y="52" width="17"  height="26" fill="#c98f2e"/>
+  <rect x="386" y="52" width="294" height="26" fill="#3b3b42"/>
+  <rect x="40"  y="52" width="640" height="26" fill="none" stroke="#242428"/>
+  <text x="63"  y="69" fill="#8b8b93" font-size="10"   text-anchor="middle">sig</text>
+  <text x="148" y="69" fill="#f2f2f4" font-size="11"   text-anchor="middle">N-propeptide</text>
+  <text x="289" y="69" fill="#fff"    font-size="11.5" text-anchor="middle">VHD (the folded core)</text>
+  <text x="533" y="69" fill="#f2f2f4" font-size="11"   text-anchor="middle">C-propeptide</text>
+
+  <text x="40"  y="92" fill="#8b8b93" font-size="10">1</text>
+  <text x="210" y="92" fill="#8b8b93" font-size="10" text-anchor="middle">112</text>
+  <text x="680" y="92" fill="#8b8b93" font-size="10" text-anchor="end">419</text>
+
+  <path d="M386 80 L386 100 L428 100" stroke="#2a9d5c" fill="none" stroke-width="1.2"/>
+  <text x="434" y="104" fill="#2a9d5c" font-size="11">proprotein convertase cuts here,</text>
+  <text x="434" y="118" fill="#2a9d5c" font-size="11">making the free Arg227 carboxylate</text>
+
+  <path d="M377 80 L377 130 L336 130" stroke="#c98f2e" fill="none" stroke-width="1.2"/>
+  <text x="330" y="126" fill="#c98f2e" font-size="11.5" text-anchor="end">216&ndash;227<tspan fill="#f2f2f4">  DVYRQVHSIIRR</tspan></text>
+  <text x="330" y="141" fill="#8b8b93" font-size="10.5" text-anchor="end">disordered, charged, ends in Arg-Arg</text>
+  <text x="330" y="155" fill="#8b8b93" font-size="10.5" text-anchor="end">&mdash; and it is the entire MRGPRF interface</text>
+</svg>
+<figcaption><b>VEGF-C is cut twice, and the second cut creates the thing that binds.</b>
+Folded as the mature product the cell releases &mdash; the VEGF homology domain,
+112&ndash;227 &mdash; MRGPRF&nbsp;+&nbsp;VEGF-C reaches <b>1.95&nbsp;&#8491;</b> interface PAE
+pooled over three seeds, beating both the 419-residue precursor (2.31) and a decoy that cuts
+the same twelve residues from the opposite end (12.34). That is the construct arm&rsquo;s
+test, and the pair passed it to become one of six confirmed protein hits. Note that the
+precursor scores well too &mdash; it also contains the tail. What neither arm asked is
+whether anything <i>except</i> the tail was binding, and those twelve residues appear in no
+PDB entry of VEGF-C: every crystallised construct stops at Leu215, because a charged
+disordered tail does not order in a lattice.</figcaption>
+</figure>
+
+<table>
+<tr><th>what was folded with MRGPRF</th><th>interface PAE</th><th>&nbsp;</th></tr>
+<tr><td>precursor, 32&ndash;419 &mdash; what the screen folded first</td>
+    <td class="num">2.31 &#8491;</td><td>contains the tail</td></tr>
+<tr><td><b>mature VHD, 112&ndash;227</b> &mdash; the product the cell releases</td>
+    <td class="num live">1.95 &#8491;</td><td>the confirmed hit</td></tr>
+<tr><td>decoy, the same twelve residues cut from the other end</td>
+    <td class="num">12.34 &#8491;</td><td>the arm&rsquo;s own floor</td></tr>
+<tr><td><b>112&ndash;215</b> &mdash; tail deleted, this run</td>
+    <td class="num dead">18.60 &#8491;</td><td>no interface at all</td></tr>
+</table>
+
+<p class="note warn"><b>So the hit rested on a segment no experiment has ever seen in place.</b>
+Three things had to be settled, and only the first was about the model.
+<b>(1)</b> Is the interface real, or is the tail a disordered segment AlphaFold3 parks against
+the nearest groove? <b>(2)</b> Does the tail exist on the secreted protein, uncut and
+unoccluded? <b>(3)</b> If it does bind, is binding MRGPRF specific, or is this what that
+tail does to any pocket?</p>
+
+<h2>1. Delete the tail and refold</h2>
+<p>The construct arm varies where the partner is <i>cut</i>; it never deletes an interior
+piece of the winning product, so it cannot see a hit that is one segment. The test is a
+re-fold of MRGPRF with VEGF-C <b>112&ndash;215</b>, tail removed, 3 seeds &times; 5 samples.
+Both arms read <b>one</b> MSA, sliced column by column from the same alignment, so they
+differ in twelve residues and nothing else. This is a fresh run, so the full construct is
+re-scored here too and lands at 2.50&nbsp;&#8491; rather than the arm&rsquo;s 1.95; the
+comparison that matters is within this run, where both arms share the alignment.</p>
+
+<table>
+<tr><th>&nbsp;</th><th>112&ndash;227 (the hit)</th><th>112&ndash;215 (tail deleted)</th></tr>
+<tr><td>interface PAE, best model</td><td class="num live">2.50 &#8491;</td>
+    <td class="num dead">18.60 &#8491;</td></tr>
+<tr><td>interface PAE, median</td><td class="num">2.60</td><td class="num">20.40</td></tr>
+<tr><td>ipTM, median</td><td class="num">0.55</td><td class="num">0.14</td></tr>
+<tr><td>interface contacts, median</td><td class="num">66</td><td class="num">15</td></tr>
+<tr><td>models clearing the 3.76&nbsp;&#8491; gate</td><td class="num">10 of 15</td>
+    <td class="num dead">0 of 15</td></tr>
+<tr><td>consensus receptor surface (&ge;8 of 15 models)</td><td class="num">35 residues</td>
+    <td class="num">2 residues</td></tr>
+<tr><td>partner fold vs crystal 2X1W, TM</td><td class="num">0.956</td>
+    <td class="num">0.950</td></tr>
+</table>
+
+<p style="margin-top:14px">18.60&nbsp;&#8491; is not a weakened interface. It is past the
+screen&rsquo;s own span-matched decoy cut (12.34) and past the 95th percentile of 168
+labelled non-binding folds (13.56): the regime of two chains that never formed an interface
+at all. The two surfaces share a Jaccard of <b>0.057</b> &mdash; the truncated construct is
+not even in the same place on the receptor.</p>
+
+<p class="note"><b>Not a folding artefact, checked rather than assumed.</b> A truncation can
+abolish an interface by breaking the domain. The cut partner superposes on the VEGF-C
+crystal at TM <b>0.950</b> against 0.956 for the full construct, with a null of 0.211, and
+a separate arm folds it to 0.857&ndash;0.871 against solved entries at 0.99 identity. The
+core is intact; the interface is gone.</p>
+
+<figure>
+<img src="tailtest.png" alt="Seven-panel tail test figure">
+<figcaption><b>The decisive run.</b> Per-model interface PAE, ipTM, contacts and consensus
+surfaces for both arms across 3 seeds &times; 5 samples. Contacts in the truncated arm
+scatter hard &mdash; one model finds 0, another 35 &mdash; which is what a chain with no
+preferred binding site looks like. The full construct&rsquo;s 35-residue consensus surface
+collapses to 2.</figcaption>
+</figure>
+
+<figure>
+<img src="ensemble_side_by_side.png" alt="All fifteen models of each arm, superposed">
+<figcaption><b>All fifteen models of each arm, superposed on the receptor.</b> One alignment
+and one camera for both panels, so the comparison is not about framing. Left, with the
+tail: every model places the partner in the same groove. Right, tail deleted: the partner
+drifts over the whole extracellular face with no agreement between samples.</figcaption>
+</figure>
+
+<h2>2. Does the tail exist on the real secreted protein?</h2>
+<p>The tail test says the interface is the tail. That makes the hit depend on a fact about
+VEGF-C biology, not about AlphaFold3: the mature protein has to carry residues 216&ndash;227,
+and carry them free.</p>
+
+<p>It does. The convertase cut after Arg227 is what <i>creates</i> this terminus &mdash; the
+tail is not lost in processing, it is produced by it, ending in the Arg226-Arg227 pair.
+Solvent accessibility of the twelve residues in the mature VHD homodimer, the form the cell
+secretes, is <b>1360.9&nbsp;&#8491;&sup2;</b>, 113.4&nbsp;&#8491;&sup2; per residue, with
+<b>0.0% buried</b> by dimerisation and zero contacts with the partner protomer. The tail
+hangs off the dimer into solvent.</p>
+
+<p class="note"><b>One thing here is unresolved, and the model cannot settle it.</b> The
+convertase cut separates the VHD from the C-propeptide but leaves them <i>disulfide-tethered</i>,
+so in the pro-form the propeptide may sit over the tail. My precursor model shows it exposed,
+but the tail&rsquo;s pLDDT there is 41.4 &mdash; too low to quote, so I am not quoting it.
+The literature reports that pro-VEGF-C already binds neuropilin-2, which argues the tail is
+reachable before full maturation, but that is an inference about a different receptor.</p>
+
+<h2>3. What the solved structure says the tail does</h2>
+<p>The tail is not merely present on the real protein; its terminus has a known, crystallised
+job. <b>PDB 6TJT</b>, at 1.31&nbsp;&#8491;, is the neuropilin-2 b1 domain with VEGF-C
+225&ndash;227 bound by the <i>C-end rule</i>: the free carboxylate of Arg227 and its
+guanidinium insert into a basic pocket. That is the one interaction this segment is known to
+make, so it is the right yardstick for the MRGPRF pose.</p>
+
+<table>
+<tr><th>Ile225-Arg226-Arg227</th><th>6TJT crystal, NRP2 b1</th><th>MRGPRF, 15 AF3 models</th></tr>
+<tr><td>backbone RMSD to the crystal tripeptide</td><td class="num">&mdash;</td>
+    <td class="num">median <b>0.86 &#8491;</b> (0.17&ndash;0.93)</td></tr>
+<tr><td>terminal carboxylate buried</td><td class="num">96.7%</td>
+    <td class="num">median 62.6%</td></tr>
+<tr><td>Arg227 guanidinium buried</td><td class="num">85.7%</td>
+    <td class="num">median 71.4%</td></tr>
+<tr><td>terminal OXT modelled</td><td class="num">yes</td><td class="num">yes</td></tr>
+<tr><td>pocket residues contacted</td><td class="num">11</td><td class="num">13&ndash;21</td></tr>
+</table>
+
+<figure>
+<img src="cendr_comparison.png" alt="The CendR pocket in 6TJT beside the MRGPRF model">
+<figcaption><b>Left: the real thing.</b> Neuropilin-2 b1 holding VEGF-C Ile225-Arg226-Arg227,
+1.31&nbsp;&#8491;. The terminal carboxylate (sphere) is 96.7% buried against Tyr299, Trp304,
+Thr319, Asp323, Ser349, Glu351, Thr352, Asn354, Tyr356, Gly417 and Ile418.
+<b>Right: the MRGPRF model,</b> superposed on the crystal tripeptide alone. AlphaFold3 puts
+the same three residues in nearly the same conformation (0.86&nbsp;&#8491; median backbone
+RMSD; 0.19&nbsp;&#8491; for the best model) and buries the carboxylate against a different
+set of residues in a shallower GPCR groove.</figcaption>
+</figure>
+
+<p class="note warn"><b>Read the burial numbers honestly.</b> 62.6% is a median over fifteen
+models whose individual values run 0.0% to 89.0% &mdash; one model places the terminus nowhere
+at all. The crystal&rsquo;s 96.7% is a single refined structure. So the comparison supports a
+narrow claim: the chemistry AlphaFold3 reproduces is real CendR chemistry, correctly
+recognising a free C-terminal arginine. It does not say the MRGPRF pocket is as good a
+CendR receptor as neuropilin-2, and the spread says the model is not confident about it.</p>
+
+<p class="note"><b>A second entry contains the sequence but not the interaction.</b> PDB 4QDQ
+(NRP2 b1b2, 1.95&nbsp;&#8491;) is listed as carrying VEGF-C 223&ndash;227, but the peptide is
+<i>fused</i> to the construct&rsquo;s own C-terminus, and a symmetry-aware contact search
+finds it in no pocket &mdash; zero partner residues within 4.5&nbsp;&#8491;, crystal
+neighbours included. Reporting its burial as &ldquo;0%&rdquo; beside 6TJT&rsquo;s 96.7% would
+read as a weak interaction instead of none, so it is excluded and said so.</p>
+
+<h2>The verdict, and why it is a rejection</h2>
+<p>Every factual question came back in the lead&rsquo;s favour. The tail exists on the
+secreted protein, it is fully solvent-exposed in the mature dimer, its free C-terminal
+arginine is a crystallographically established binding element, and AlphaFold3 reproduces
+that element&rsquo;s real geometry to 0.86&nbsp;&#8491;. The pair is nonetheless rejected,
+on the one question that was never about the tail.</p>
+
+<p class="note kill"><b>The pocket is promiscuous, and that is measured rather than
+asserted.</b> Across <b>255</b> MRGPRF co-fold structures from every arm of this project,
+<b>96</b> place something in the pocket the VEGF-C tail occupies and <b>20</b> place a
+<i>C-terminus</i> there. Nine partners besides VEGF-C do it &mdash; ADGRA2, LGR6, COL21A1,
+RARRES2, VASN, AXL, CCL26, CD248 and the NPFF peptides &mdash; and ADGRA2 and LGR6 each put
+seven C-terminal residues in that pocket, exactly as many as VEGF-C does.
+Of the 16 receptor residues the MRGPRF&nbsp;+&nbsp;triiodothyronine entry touches &mdash;
+an entry this same screen <i>rejected</i> &mdash; <b>14</b> are also in the VEGF-C
+interface: 99, 120, 124, 127, 178, 198, 201, 205, 206, 255, 259, 273, 277, 280. A thyroid
+hormone and a 12-residue basic tail (three arginines and a histidine) are not the same
+chemistry, and they land in the same
+place. The NPFF precursor passes the confirming test outright: its three products score
+4.30, 4.31 and 5.63&nbsp;&#8491; against their own length-matched decoys at 6.94, 14.54 and
+16.02, which is the identical &ldquo;beats its own decoy&rdquo; pattern that confirmed
+VEGF-C. The groove, not the ligand, is doing the work.</p>
+
+<p>The pair is therefore published as <b>rejected on the tail test</b>, with the tail-deleted
+structure published beside it so the absent interface can be inspected rather than taken on
+the numbers. What the arc actually bought is a check the screen did not have: a confirmation
+that rests on one segment is now re-folded without that segment before it is allowed to
+stand.</p>
+
+<p class="note"><b>And it corrected my own earlier audit.</b> I had argued the hit was weak
+because the receptor <i>core</i> sits at 8.8&ndash;9.2&nbsp;&#8491; interface PAE against a
+3.76&nbsp;&#8491; gate. Calibrating that statistic on 1,325 models of 265 labelled folds
+showed a high interface PAE carries a likelihood ratio of 0.58, about 1.7:1 &mdash; a hint,
+not the knockout I treated it as. Only the deletion settled it.</p>
+
+<footer>
+<a href="../../">chaperone</a>
+<a href="../hits/">the hits viewer</a>
+<a href="tailtest_score.json">tailtest_score.json</a>
+<a href="tailtest_fold_check.json">fold check</a>
+<a href="cendr_vs_mrgprf.json">cendr_vs_mrgprf.json</a>
+<a href="vegfc_tail_accessibility.json">tail accessibility</a>
+<p style="margin:12px 0 0">Scripts 98&ndash;103 in <code>structural_modelling/scripts/</code>;
+notebooks <code>s3_vegfc_tail</code>, <code>s4_pae_calibration</code>,
+<code>s5_tail_test</code>. Solved structures: 6TJT, 4QDQ, 2X1W. 2026-12-06.</p>
+</footer>
+</div>

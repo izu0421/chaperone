@@ -1,0 +1,45 @@
+{
+ "tail": [
+  216,
+  227
+ ],
+ "probe": 1.4,
+ "states": {
+  "precursor 32-419 + MRGPRF": {
+   "chains": [
+    "A",
+    "B"
+   ],
+   "partner_chain": "B",
+   "n_tail_residues": 12,
+   "sasa_chain_alone": 1318.1,
+   "sasa_in_assembly": 347.8,
+   "buried_pct": 73.6,
+   "sasa_per_residue": 29.0
+  },
+  "mature VHD 112-227 + MRGPRF": {
+   "chains": [
+    "A",
+    "B"
+   ],
+   "partner_chain": "B",
+   "n_tail_residues": 12,
+   "sasa_chain_alone": 1442.2,
+   "sasa_in_assembly": 333.4,
+   "buried_pct": 76.9,
+   "sasa_per_residue": 27.8
+  },
+  "mature VHD homodimer (alone)": {
+   "chains": [
+    "A",
+    "B"
+   ],
+   "partner_chain": "A",
+   "n_tail_residues": 12,
+   "sasa_chain_alone": 1360.9,
+   "sasa_in_assembly": 1360.9,
+   "buried_pct": 0.0,
+   "sasa_per_residue": 113.4
+  }
+ }
+}
