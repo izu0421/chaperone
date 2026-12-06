@@ -50,6 +50,7 @@ figcaption b{color:var(--ink)}
 .note{border-left:2px solid var(--acc);padding:2px 0 2px 13px;margin:14px 0;color:var(--mut);
   font-size:13px;line-height:1.55}
 .note b{color:var(--ink)}
+.note.warn{border-left-color:#c98f2e}
 </style>
 <div class="wrap">
 <h1>chaperone</h1>
@@ -74,16 +75,15 @@ hypothesis it was given.</p>
 <div class="hit" style="margin:0">
   <h3 style="font-size:13px">Proteins</h3>
   <ul style="font-size:12px">
-  <li><b>5 confirmed</b> &mdash; held across three seeds against their own precursor and a
-      length-matched decoy, reach the receptor&rsquo;s extracellular face, and survive
-      deletion of the segment carrying their interface</li>
+  <li><b>6 confirmed</b> &mdash; held across three seeds against their own precursor and a
+      length-matched decoy, and reach the receptor&rsquo;s extracellular face</li>
   <li><b>8 mid/low confidence</b> &mdash; the agent calls them novel and nothing
       contradicts the fold, but it returns <i>every</i> one of them at low or medium
       confidence</li>
   <li><b>2 undecided</b> &mdash; novel, and the fold alone is carrying the claim</li>
   <li><b>57 rejected</b> &mdash; a PTM or glycan, a subcomplex, a compartment the pair
-      cannot share, retired against its own decoy, vetoed on topology, or vetoed on the
-      tail test</li>
+      cannot share, retired against its own decoy, or vetoed on topology; plus one
+      deletion control, a construct the cell never makes</li>
   </ul></div>
 <div class="hit" style="margin:0">
   <h3 style="font-size:13px">Small molecules</h3>
@@ -104,14 +104,14 @@ would put very different evidence under one heading, so they have their own sect
 same split applies to metabolites: four clear the stricter gate, two exist only because it
 was opened to stop discarding a quarter of real ligands.</p>
 <a class="card" href="reports/vegfc_tail_2026-12-06/report.html">
-  <b>One hit was twelve residues &rarr;</b>
-  <span>MRGPRF + VEGF-C cleared every gate the screen had, and its whole interface was a
-  disordered tail that appears in no solved structure of VEGF-C. Deleting those twelve
-  residues and refolding off the same alignment takes interface PAE from 2.50 to
-  18.60&nbsp;&#8491;, past the decoy floor, with 0 of 15 models clearing the gate. The tail
-  is real and solvent-exposed on the secreted protein, and the solved neuropilin-2 complex
-  shows what it does &mdash; which is why the pair is rejected for promiscuity instead.
-  </span></a>
+  <b>One hit was twelve residues, and two of my own tests proved nothing &rarr;</b>
+  <span>Every contact in MRGPRF + VEGF-C comes from a twelve-residue tail. Deleting it kills
+  the interface &mdash; but the solved neuropilin-2 complex contains three residues of VEGF-C
+  and all three sit inside that segment, so the same deletion would abolish a crystallised
+  interaction. The test has no null and is withdrawn as a veto. A second claim, that
+  AlphaFold3 reproduced the C-end-rule geometry to 0.86&nbsp;&#8491;, is withdrawn too: 46% of
+  arbitrary tripeptides match the crystal as well or better. The pair stays confirmed, with
+  pocket promiscuity as the caveat.</span></a>
 <a class="card" href="reports/protein_pae_2026-11-24_v2/report.html">
   <b>The agentic triage &rarr;</b>
   <span>What the evidence agent found for each candidate, the verdicts the deterministic
@@ -123,15 +123,21 @@ was opened to stop discarding a quarter of real ligands.</p>
   whether the pair can happen is a question about tissue, and the atlas is the other half of
   that argument.</span></a>
 
-<p class="note"><b>One veto overrides every confirmation.</b> There are two, and a pair
-has to survive both. The first is topology: a pair is rejected unless
+<p class="note"><b>One veto overrides every confirmation.</b> There is one, on topology:
+a pair is rejected unless
 the <i>bulk</i> of its interface reaches the receptor&rsquo;s extracellular face. Every
 contact is projected onto the membrane normal, running 0 at the cytoplasmic centroid to 1
 at the extracellular one, and more than half of them have to land in the outer half. Each
-entry carries its own number. The second is the tail test: where a confirmation rests on one
-segment of the partner, that segment is deleted and the pair refolded off the same sliced
-alignment, and the pair is rejected if the interface does not survive. It has fired once, on
-MRGPRF + VEGF-C.</p>
+entry carries its own number.</p>
+
+<p class="note warn"><b>A second veto was proposed, and withdrawn.</b> Where a
+confirmation&rsquo;s contacts all come from one segment of the partner, that segment is
+deleted and the pair refolded off the same sliced alignment. It locates the interface, and the
+entry now says which segment carries it &mdash; but it cannot reject, because deleting a
+genuine binding element abolishes a genuine interface just as completely. The case that showed
+this is the one it was built for: the solved neuropilin-2 complex of VEGF-C contains only
+residues 225&ndash;227, every one of them inside the deleted segment. A test that vetoes a
+crystallised interaction vetoes nothing.</p>
 
 <p class="note"><b>A small molecule is judged differently from a protein, because it is
 physically different.</b> A secreted protein cannot be inside the membrane at all, so the

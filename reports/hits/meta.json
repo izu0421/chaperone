@@ -1,13 +1,13 @@
 {
  "ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227": {
   "file": "s/ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227.pdb",
-  "role": "protein-rejected",
-  "why": "<b>Construct arm, vetoed on the tail test.</b> As Vascular endothelial growth factor C it reaches 1.95 \u00c5 and beats its precursor (2.31) and its decoy (12.34), so the molecule test passes. But the interface is one segment. Residues 216\u2013227 (<code>DVYRQVHSIIRR</code>) appear in no experimental structure, and deleting them abolishes the interaction: interface PAE goes 2.50 \u2192 <b>18.60 \u00c5</b>, ipTM 0.55 \u2192 0.14, contacts 66 \u2192 15, and <b>0 of 15</b> models clear the gate. The cut construct does not even touch the same part of the receptor (Jaccard 0.057). Both arms share one sliced MSA, so they differ in 12 residues and nothing else. Not a folding artefact: the truncated partner still superposes on the crystal at TM 0.950 against 0.956 for the full construct. The segment is not an artefact either: its terminus is a crystallised binding element. In PDB 6TJT the free C-terminal arginine of VEGF-C inserts into the neuropilin-2 b1 pocket by the C-end rule, carboxylate 96.7% buried, and AlphaFold3 reproduces that tripeptide here to <b>0.86 \u00c5</b> backbone RMSD (carboxylate 62.6% buried, over 15 models). So the tail binds; what fails is specificity. Of 255 MRGPRF co-folds across every arm of the project, 96 put something in this pocket and 20 put a C-terminus in it. Nine partners besides VEGF-C do it \u2014 ADGRA2, LGR6, COL21A1, RARRES2, VASN, AXL, CCL26, CD248 and the NPFF peptides \u2014 and ADGRA2 and LGR6 each place seven C-terminal residues in it, as many as VEGF-C does. And 14 of the 16 receptor residues the <i>rejected</i> MRGPRF + triiodothyronine entry touches are also in this interface. <a href=\"../vegfc_tail_2026-12-06/report.html\" style=\"color:#8fc3f0\">The full write-up &rarr;</a>",
+  "role": "protein-confirmed",
+  "why": "<b>Construct arm.</b> Folded as Vascular endothelial growth factor C, 116 residues: <b>1.95 \u00c5</b> interface PAE pooled over three seeds, against 2.31 for the precursor the screen folded and 12.34 for a decoy cut removing the same number of residues from the same terminus. It beats both, so the molecule is doing the work and not the chain length.",
   "stage": "verdict",
   "gwas": "<b>MRGPRF</b> 1 genome-wide disease associations over 1 traits, best P 3e-09 (29 in all; 74% of mapped genes have fewer) \u2014 type 2 diabetes mellitus &nbsp;&middot;&nbsp; <b>VEGFC</b> 9 genome-wide disease associations over 3 traits, best P 2e-22 (42 in all; 81% of mapped genes have fewer) \u2014 Alzheimer disease, family history of Alzheimer\u2019s disease; chronic obstructive pulmonary disease; hypothyroidism",
   "label": "MRGPRF + VEGFC",
   "receptor": "MRGPRF",
-  "caveat": null,
+  "caveat": "<b>the interface is one segment, and that segment is promiscuous.</b> Every contact comes from residues 216\u2013227 (<code>DVYRQVHSIIRR</code>). Deleting them and refolding off the same sliced MSA takes interface PAE 2.50 \u2192 18.60 \u00c5 with 0 of 15 models clearing the gate, while the partner still folds (TM 0.950 vs 0.956). That locates the interface; it does not refute it \u2014 PDB 6TJT holds VEGF-C 225\u2013227 in the neuropilin-2 b1 pocket at 1.31 \u00c5, so the same deletion would abolish a crystallised interaction too. What does count against the pair is the pocket: of 255 MRGPRF co-folds, 96 put something in it and 20 put a C-terminus in it, nine partners besides VEGF-C; and 14 of the 16 receptor residues the <i>rejected</i> MRGPRF + triiodothyronine entry touches are in this interface. <a href=\"../vegfc_tail_2026-12-06/report.html\" style=\"color:#8fc3f0\">The full write-up \u2192</a>",
   "receptor_chain": "A",
   "ligand_chain": "B",
   "contacts": [
@@ -1244,10 +1244,10 @@
  "TAILTEST_MRGPRF__VEGFC_112-215": {
   "file": "s/TAILTEST_MRGPRF__VEGFC_112-215.pdb",
   "role": "protein-rejected",
-  "why": "<b>The tail test itself.</b> MRGPRF folded with VEGFC <b>112-215</b> \u2014 the construct every crystal structure of this protein actually contains, with residues 216\u2013227 deleted. Same MSA as the full-length arm, sliced column by column, 3 seeds \u00d7 5 samples. Interface PAE 18.60 \u00c5, above both the screen's span-matched decoy cut (12.34) and the 95th percentile of 168 labelled non-binding folds (13.56) \u2014 the regime of two chains that never formed an interface. The partner is correctly folded (TM 0.950 to the crystal, null 0.211), so this is an absent interface and not a broken domain. Compare the full-length entry above.",
+  "why": "<b>The deletion control.</b> MRGPRF folded with VEGFC <b>112-215</b> \u2014 the span the crystallised constructs of this protein contain, with residues 216\u2013227 deleted. Same MSA as the full-length arm, sliced column by column, 3 seeds \u00d7 5 samples. Interface PAE 18.60 \u00c5 and the partner is correctly folded (TM 0.950 to the crystal, null 0.211), so this is an absent interface and not a broken domain. It belongs here because the cell never releases this molecule: the convertase cut creates the C-terminus at 227, so a 112\u2013215 product does not exist. Read it as locating the full-length entry's interface, <i>not</i> as evidence against that entry \u2014 deleting a genuine binding element abolishes a genuine interface just as completely.",
   "stage": "verdict",
   "gwas": "<b>MRGPRF</b> 1 genome-wide disease associations over 1 traits, best P 3e-09 (29 in all; 74% of mapped genes have fewer) \u2014 type 2 diabetes mellitus",
-  "label": "MRGPRF + VEGFC (tail deleted)",
+  "label": "MRGPRF + VEGFC (216\u2013227 deleted, control)",
   "receptor": "MRGPRF",
   "caveat": null,
   "receptor_chain": "A",
@@ -2688,6 +2688,153 @@
    [
     266,
     284
+   ]
+  ]
+ },
+ "GPR65__TNFRSF13B": {
+  "file": "s/GPR65__TNFRSF13B.pdb",
+  "role": "protein-rejected",
+  "why": "<b>Vetoed on topology.</b> Only 19% of the 36 receptor contacts lie in the extracellular half of the membrane, with the interface centred at 0.34 on an axis running 0 at the cytoplasmic face to 1 at the extracellular one (1 annotated extracellular, 25 transmembrane, 10 cytoplasmic). A secreted partner cannot bind there; a G protein does. Previously listed as tentative: <b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.57). No database or literature records this pair: STRING found nothing, CellPhoneDB found nothing, and PubMed co-occurrence returned 0 papers. Both are membrane proteins with enriched RNA in lymphoid tissue (TNFRSF13B 29.7 nTPM, GPR65 9.1 nTPM), and the supplied fold is selective for this partner (confident against 1 of 7 r\u2026",
+  "stage": "verdict",
+  "gwas": null,
+  "label": "GPR65 + TNFRSF13B",
+  "receptor": "GPR65",
+  "caveat": null,
+  "receptor_chain": "A",
+  "ligand_chain": "B",
+  "contacts": [
+   40,
+   43,
+   44,
+   49,
+   54,
+   55,
+   58,
+   62,
+   65,
+   66,
+   69,
+   82,
+   83,
+   85,
+   86,
+   112,
+   115,
+   116,
+   119,
+   126,
+   128,
+   129,
+   132,
+   136,
+   206,
+   213,
+   215,
+   216,
+   217,
+   220,
+   224,
+   227,
+   228,
+   294,
+   295,
+   296
+  ],
+  "n_contacts": 36,
+  "spans": {
+   "TM": [
+    40,
+    49,
+    54,
+    55,
+    58,
+    62,
+    65,
+    66,
+    69,
+    83,
+    85,
+    86,
+    112,
+    115,
+    116,
+    128,
+    129,
+    132,
+    136,
+    206,
+    217,
+    220,
+    224,
+    227,
+    228
+   ],
+   "CYT": [
+    43,
+    44,
+    119,
+    126,
+    213,
+    215,
+    216,
+    294,
+    295,
+    296
+   ],
+   "EXT": [
+    82
+   ]
+  },
+  "tm_contacts": 25,
+  "cyt_contacts": 10,
+  "ext_contacts": 1,
+  "spans_both_faces": true,
+  "t_mean": 0.3381690579246943,
+  "frac_extracellular_half": 0.19444444444444445,
+  "is_ppi": true,
+  "partner_residues": 293,
+  "buried_fraction": null,
+  "iptm": null,
+  "axis": {
+   "ext": [
+    21.04,
+    6.23,
+    -14.84
+   ],
+   "cyt": [
+    -10.47,
+    -10.53,
+    26.32
+   ]
+  },
+  "tm_spans": [
+   [
+    6,
+    42
+   ],
+   [
+    47,
+    77
+   ],
+   [
+    83,
+    118
+   ],
+   [
+    127,
+    153
+   ],
+   [
+    175,
+    212
+   ],
+   [
+    217,
+    252
+   ],
+   [
+    265,
+    293
    ]
   ]
  },

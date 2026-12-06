@@ -2604,8 +2604,8 @@
    },
    "call": "fold_confirmed",
    "summary": "TM 0.942 against 2X1W, the same protein, RMSD 0.96 A over 99 residues; 3 of 3 disulfides reproduced, and 1 the solved chain does not have",
-   "label": "MRGPRF + VEGFC (tail deleted)",
-   "partner": "VEGFC (tail deleted)",
+   "label": "MRGPRF + VEGFC (216\u2013227 deleted, control)",
+   "partner": "VEGFC (216\u2013227 deleted, control)",
    "overlays": [
     {
      "pdb": "2X1W",
@@ -4400,6 +4400,137 @@
      "same_protein": false,
      "short": false,
      "n_res": 188
+    }
+   ]
+  },
+  "GPR65__TNFRSF13B": {
+   "chain": "B",
+   "n_residues": 293,
+   "sequence": "MSGLGRSRRGGRSRVDQEERFPQGLWTGVAMRSCPEEQYWDPLLGTCMSCKTICNHQSQRTCAAFCRSLSCRKEQGKFYDHLLRDCISCASICGQHPKQCAYFCENKLRSPVNLPPELRRQRSGEVENNSDNSGRYQGLEHRGSEASPALPGLKLSADQVALVYSTLGLCLCAVLCCFLVAVACFLKKRGDPCSCQPRSRPRQSPAKSSQDHAMEAGSPVSTSPEPVETCSFCFPECRAPTQESAVTPGTPDPTCAGRWGCHTRTTVLQPCPHIPDSGLGIVCVPAQEGGPGA",
+   "via_gene": false,
+   "mean_plddt": 44.8,
+   "ss_model": 7,
+   "references": [
+    {
+     "pdb": "1XU1",
+     "entity": "1XU1_2",
+     "score": 1.0,
+     "chain": "T",
+     "identity": 1.0,
+     "coverage": 0.133,
+     "n_aligned": 39,
+     "ref_len": 39,
+     "tm": 0.124,
+     "tm_local": 0.692,
+     "rmsd": 1.83,
+     "ss_model": 7,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 0,
+     "ss_outside_construct": 0,
+     "same_protein": true
+    },
+    {
+     "pdb": "1XUT",
+     "entity": "1XUT_1",
+     "score": 1.0,
+     "error": "no chain of ours in this entry"
+    }
+   ],
+   "n_scored": 1,
+   "best": {
+    "pdb": "1XU1",
+    "entity": "1XU1_2",
+    "score": 1.0,
+    "chain": "T",
+    "identity": 1.0,
+    "coverage": 0.133,
+    "n_aligned": 39,
+    "ref_len": 39,
+    "tm": 0.124,
+    "tm_local": 0.692,
+    "rmsd": 1.83,
+    "ss_model": 7,
+    "ss_ref": 3,
+    "ss_possible": 3,
+    "ss_matched": 3,
+    "ss_extra": 0,
+    "ss_outside_construct": 0,
+    "same_protein": true
+   },
+   "call": "fold_confirmed",
+   "summary": "TM 0.692 against 1XU1, the same protein, RMSD 1.83 A over 39 residues; 39 of 293 residues have a solved counterpart (13%); 3 of 3 disulfides reproduced",
+   "label": "GPR65 + TNFRSF13B",
+   "partner": "TNFRSF13B",
+   "overlays": [
+    {
+     "pdb": "1XU1",
+     "chain": "T",
+     "file": "s/LF_GPR65__TNFRSF13B_1XU1.pdb",
+     "complex": "s/LFX_GPR65__TNFRSF13B_1XU1.pdb",
+     "complex_atoms": 486,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "D",
+       "residues": 137,
+       "ligands": [],
+       "what": "Tumor necrosis factor ligand superfamily member 13",
+       "dist": 9.1
+      },
+      {
+       "id": "2",
+       "chain": "A",
+       "residues": 137,
+       "ligands": [
+        "NI"
+       ],
+       "what": "Tumor necrosis factor ligand superfamily member 13",
+       "dist": 9.7
+      },
+      {
+       "id": "3",
+       "chain": "B",
+       "residues": 137,
+       "ligands": [],
+       "what": "Tumor necrosis factor ligand superfamily member 13",
+       "dist": 21.3
+      },
+      {
+       "id": "4",
+       "chain": "R",
+       "residues": 38,
+       "ligands": [],
+       "what": "Tumor necrosis factor receptor superfamily member 13B",
+       "dist": 21.6
+      },
+      {
+       "id": "5",
+       "chain": "S",
+       "residues": 36,
+       "ligands": [],
+       "what": "Tumor necrosis factor receptor superfamily member 13B",
+       "dist": 25.8
+      }
+     ],
+     "complex_dropped": 0,
+     "rmsd_in_place": 1.84,
+     "atoms": 156,
+     "tm": 0.692,
+     "rmsd": 1.83,
+     "identity": 1.0,
+     "n_aligned": 39,
+     "ref_len": 39,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 0,
+     "ss_outside": 0,
+     "tm_model": 0.124,
+     "same_protein": true,
+     "short": false,
+     "n_res": 293
     }
    ]
   },
@@ -8154,6 +8285,125 @@
    "their_len": 223
   },
   {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "31VI",
+   "tm": 0.1052,
+   "our_len": 293,
+   "their_len": 274
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "31VJ",
+   "tm": 0.1052,
+   "our_len": 293,
+   "their_len": 274
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "4LBS",
+   "tm": 0.1187,
+   "our_len": 293,
+   "their_len": 316
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "1GCI",
+   "tm": 0.103,
+   "our_len": 293,
+   "their_len": 269
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "3BCJ",
+   "tm": 0.12,
+   "our_len": 293,
+   "their_len": 316
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "3W5H",
+   "tm": 0.0964,
+   "our_len": 293,
+   "their_len": 272
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "5GV8",
+   "tm": 0.0964,
+   "our_len": 293,
+   "their_len": 272
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "4UA6",
+   "tm": 0.1154,
+   "our_len": 293,
+   "their_len": 260
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "2IXT",
+   "tm": 0.101,
+   "our_len": 293,
+   "their_len": 309
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "2QXW",
+   "tm": 0.1187,
+   "our_len": 293,
+   "their_len": 313
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "3D43",
+   "tm": 0.0981,
+   "our_len": 293,
+   "their_len": 309
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "4LB3",
+   "tm": 0.1187,
+   "our_len": 293,
+   "their_len": 316
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "4LB4",
+   "tm": 0.1187,
+   "our_len": 293,
+   "their_len": 316
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "4LBR",
+   "tm": 0.1186,
+   "our_len": 293,
+   "their_len": 316
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "5GV7",
+   "tm": 0.0963,
+   "our_len": 293,
+   "their_len": 272
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "8W8U",
+   "tm": 0.1002,
+   "our_len": 293,
+   "their_len": 358
+  },
+  {
+   "partner": "GPR65__TNFRSF13B",
+   "pdb": "2J8T",
+   "tm": 0.1203,
+   "our_len": 293,
+   "their_len": 316
+  },
+  {
    "partner": "GPR132__CCL11",
    "pdb": "5D8V",
    "tm": 0.1399,
@@ -9071,7 +9321,7 @@
    "their_len": 184
   }
  ],
- "null_tm95": 0.20750999999999997,
- "null_n": 364,
+ "null_tm95": 0.207,
+ "null_n": 381,
  "constant_in_use": 0.211
 }

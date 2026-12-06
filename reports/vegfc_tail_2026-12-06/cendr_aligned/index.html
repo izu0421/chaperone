@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aligned CendR tripeptides &mdash; chaperone</title>
+<style>
+body{margin:0;background:#000;color:#f2f2f4;font:15px/1.6 -apple-system,BlinkMacSystemFont,
+ "Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:46px 22px 70px}
+h1{font-size:21px;margin:0 0 6px}
+p{color:#8b8b93;max-width:72ch}
+a{color:#2166AC}
+table{border-collapse:collapse;font-size:13px;width:100%;margin-top:14px}
+td,th{border-bottom:1px solid #242428;padding:7px 14px 7px 0;text-align:left}
+th{color:#8b8b93;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:12.5px}
+.n{color:#4d8cd9}.m{color:#f28c1e}
+</style>
+<div class="wrap">
+<h1>Aligned CendR tripeptides</h1>
+<p><a href="../report.html">&larr; The VEGF-C tail</a></p>
+<p>Every file is already in the reference frame of <code>ref_6TJT_IRR.pdb</code>, so loading
+them together superposes them. Each was fitted on the nine backbone atoms (N, CA, C) of the
+three residues; the RMSD from that fit is in the filename.</p>
+<p>The point of the <span class="n">arbitrary</span> tripeptides: a three-residue backbone
+superposition has a null median of 0.89&nbsp;&#8491; over 769 arbitrary tripeptides drawn
+from these same two structures, so the <span class="m">model</span> files are only
+interpretable beside them.</p>
+<table>
+<tr><th>file</th><th>what it is</th><th>RMSD</th></tr>
+<tr><td><a href="ref_6TJT_IRR.pdb">ref_6TJT_IRR.pdb</a></td>
+    <td>the crystal reference: 6TJT chain D, VEGF-C Ile225-Arg226-Arg227</td><td>&mdash;</td></tr>
+<tr><td><a href="6TJT_crystal_pocket_and_tripeptide.pdb">6TJT_crystal_pocket_and_tripeptide.pdb</a></td>
+    <td>the same tripeptide with the neuropilin-2 b1 domain, untransformed</td><td>&mdash;</td></tr>
+<tr><td class="m"><a href="model_best_seed-1_sample-4_rmsd0.17.pdb">model_best_&hellip;_rmsd0.17.pdb</a></td>
+    <td>AlphaFold3, best of 15 &mdash; outside the null, but this model fails the screen&rsquo;s
+    interface gate at ipTM 0.26</td><td>0.17</td></tr>
+<tr><td class="m"><a href="model_median_seed-3_sample-0_rmsd0.87.pdb">model_median_&hellip;_rmsd0.87.pdb</a></td>
+    <td>AlphaFold3, median of 15 &mdash; sits on the null</td><td>0.87</td></tr>
+<tr><td class="m"><a href="model_worst_seed-1_sample-3_rmsd0.93.pdb">model_worst_&hellip;_rmsd0.93.pdb</a></td>
+    <td>AlphaFold3, worst of 15</td><td>0.93</td></tr>
+<tr><td class="n"><a href="null1_B34_GVA_rmsd0.68.pdb">null1_B34_GVA_rmsd0.68.pdb</a></td>
+    <td>arbitrary Gly-Val-Ala &mdash; no arginine, not a C-terminus, and it fits
+    <i>better</i> than the model median</td><td>0.68</td></tr>
+<tr><td class="n"><a href="null2_B91_SFA_rmsd0.76.pdb">null2_B91_SFA_rmsd0.76.pdb</a></td>
+    <td>arbitrary Ser-Phe-Ala</td><td>0.76</td></tr>
+<tr><td class="n"><a href="null3_A428_RVT_rmsd0.86.pdb">null3_A428_RVT_rmsd0.86.pdb</a></td>
+    <td>arbitrary Arg-Val-Thr &mdash; statistically identical to the model median</td><td>0.86</td></tr>
+</table>
+</div>

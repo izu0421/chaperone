@@ -939,6 +939,53 @@
    }
   ]
  },
+ "GPR65__TNFRSF13B": {
+  "tested": true,
+  "precedents": [
+   {
+    "pdb": "8JJP",
+    "reference": "CMKLR2",
+    "own": false,
+    "identity": 0.276,
+    "rmsd": 1.47,
+    "state": "Active",
+    "ligand": "L:retinoic acid receptor responder protein",
+    "ligand_names": "chemerin C-terminal peptide",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 10.44,
+    "overlaps": false,
+    "file": "s/PREC_GPR65__TNFRSF13B_8JJP.pdb"
+   },
+   {
+    "pdb": "8K6O",
+    "reference": "NPY1R",
+    "own": false,
+    "identity": 0.282,
+    "rmsd": 1.62,
+    "state": "Active",
+    "ligand": "E:c-flanking peptide of npy",
+    "ligand_names": "[Leu31, Pro34]-NPY",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 4.19,
+    "overlaps": false,
+    "file": "s/PREC_GPR65__TNFRSF13B_8K6O.pdb"
+   },
+   {
+    "pdb": "8XIR",
+    "reference": "SSTR3",
+    "own": false,
+    "identity": 0.282,
+    "rmsd": 1.64,
+    "state": "Active",
+    "ligand": "F:pasireotide; 004; TY5; A1D5E",
+    "ligand_names": "pasireotide",
+    "atoms_in_ligand_space": 0,
+    "min_dist": 8.92,
+    "overlaps": false,
+    "file": "s/PREC_GPR65__TNFRSF13B_8XIR.pdb"
+   }
+  ]
+ },
  "GPR132__CCL11": {
   "tested": true,
   "precedents": [
