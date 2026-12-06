@@ -2452,6 +2452,367 @@
     }
    ]
   },
+  "TAILTEST_MRGPRF__VEGFC_112-215": {
+   "chain": "B",
+   "n_residues": 104,
+   "sequence": "AHYNTEILKSIDNEWRKTQCMPREVCIDVGKEFGVATNTFFKPPCVSVYRCGGCCNSEGLQCMNTSTSYLSKTLFEITVPLSQGPKPVTISFANHTSCRCMSKL",
+   "via_gene": false,
+   "mean_plddt": 76.2,
+   "ss_model": 4,
+   "references": [
+    {
+     "pdb": "21EI",
+     "entity": "21EI_2",
+     "score": 1.0,
+     "chain": "D",
+     "identity": 0.99,
+     "coverage": 0.962,
+     "n_aligned": 100,
+     "ref_len": 100,
+     "tm": 0.857,
+     "tm_local": 0.887,
+     "rmsd": 1.46,
+     "ss_model": 4,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 1,
+     "ss_outside_construct": 0,
+     "same_protein": true
+    },
+    {
+     "pdb": "21ES",
+     "entity": "21ES_2",
+     "score": 1.0,
+     "chain": "C",
+     "identity": 0.99,
+     "coverage": 0.962,
+     "n_aligned": 100,
+     "ref_len": 100,
+     "tm": 0.871,
+     "tm_local": 0.902,
+     "rmsd": 1.35,
+     "ss_model": 4,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 1,
+     "ss_outside_construct": 0,
+     "same_protein": true
+    },
+    {
+     "pdb": "2X1W",
+     "entity": "2X1W_1",
+     "score": 1.0,
+     "chain": "D",
+     "identity": 0.99,
+     "coverage": 0.952,
+     "n_aligned": 99,
+     "ref_len": 99,
+     "tm": 0.899,
+     "tm_local": 0.942,
+     "rmsd": 0.96,
+     "ss_model": 4,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 1,
+     "ss_outside_construct": 0,
+     "same_protein": true
+    },
+    {
+     "pdb": "2X1X",
+     "entity": "2X1X_1",
+     "score": 1.0,
+     "chain": "E",
+     "identity": 0.99,
+     "coverage": 0.99,
+     "n_aligned": 103,
+     "ref_len": 103,
+     "tm": 0.932,
+     "tm_local": 0.94,
+     "rmsd": 1.18,
+     "ss_model": 4,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 1,
+     "ss_outside_construct": 0,
+     "same_protein": true
+    },
+    {
+     "pdb": "4BSK",
+     "entity": "4BSK_2",
+     "score": 1.0,
+     "chain": "C",
+     "identity": 0.99,
+     "coverage": 0.942,
+     "n_aligned": 98,
+     "ref_len": 98,
+     "tm": 0.852,
+     "tm_local": 0.899,
+     "rmsd": 1.34,
+     "ss_model": 4,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 1,
+     "ss_outside_construct": 0,
+     "same_protein": true
+    },
+    {
+     "pdb": "2XV7",
+     "entity": "2XV7_1",
+     "score": 0.5761,
+     "chain": "A",
+     "identity": 0.602,
+     "coverage": 0.99,
+     "n_aligned": 103,
+     "ref_len": 104,
+     "tm": 0.868,
+     "tm_local": 0.876,
+     "rmsd": 2.1,
+     "ss_model": 4,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 1,
+     "ss_outside_construct": 0,
+     "same_protein": false
+    }
+   ],
+   "n_scored": 6,
+   "best": {
+    "pdb": "2X1W",
+    "entity": "2X1W_1",
+    "score": 1.0,
+    "chain": "D",
+    "identity": 0.99,
+    "coverage": 0.952,
+    "n_aligned": 99,
+    "ref_len": 99,
+    "tm": 0.899,
+    "tm_local": 0.942,
+    "rmsd": 0.96,
+    "ss_model": 4,
+    "ss_ref": 3,
+    "ss_possible": 3,
+    "ss_matched": 3,
+    "ss_extra": 1,
+    "ss_outside_construct": 0,
+    "same_protein": true
+   },
+   "call": "fold_confirmed",
+   "summary": "TM 0.942 against 2X1W, the same protein, RMSD 0.96 A over 99 residues; 3 of 3 disulfides reproduced, and 1 the solved chain does not have",
+   "label": "MRGPRF + VEGFC (tail deleted)",
+   "partner": "VEGFC (tail deleted)",
+   "overlays": [
+    {
+     "pdb": "2X1W",
+     "chain": "D",
+     "file": "s/LF_TAILTEST_MRGPRF__VEGFC_112-215_2X1W.pdb",
+     "complex": "s/LFX_TAILTEST_MRGPRF__VEGFC_112-215_2X1W.pdb",
+     "complex_atoms": 1057,
+     "complex_parts": [
+      {
+       "id": "2",
+       "chain": "C",
+       "residues": 97,
+       "ligands": [
+        "CS"
+       ],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR C",
+       "dist": 9.4
+      },
+      {
+       "id": "5",
+       "chain": "O",
+       "residues": 193,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 2",
+       "dist": 18.9
+      },
+      {
+       "id": "6",
+       "chain": "L",
+       "residues": 196,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 2",
+       "dist": 19.4
+      },
+      {
+       "id": "9",
+       "chain": "N",
+       "residues": 194,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 2",
+       "dist": 31.2
+      },
+      {
+       "id": "e",
+       "chain": "A",
+       "residues": 98,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR C",
+       "dist": 37.1
+      },
+      {
+       "id": "g",
+       "chain": "B",
+       "residues": 98,
+       "ligands": [
+        "CS"
+       ],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR C",
+       "dist": 43.3
+      },
+      {
+       "id": "h",
+       "chain": "M",
+       "residues": 179,
+       "ligands": [],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 2",
+       "dist": 52.2
+      }
+     ],
+     "complex_dropped": 0,
+     "rmsd_in_place": 0.97,
+     "atoms": 396,
+     "tm": 0.942,
+     "rmsd": 0.96,
+     "identity": 0.99,
+     "n_aligned": 99,
+     "ref_len": 99,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 1,
+     "ss_outside": 0,
+     "tm_model": 0.899,
+     "same_protein": true,
+     "short": false,
+     "n_res": 104
+    },
+    {
+     "pdb": "2X1X",
+     "chain": "E",
+     "file": "s/LF_TAILTEST_MRGPRF__VEGFC_112-215_2X1X.pdb",
+     "complex": "s/LFX_TAILTEST_MRGPRF__VEGFC_112-215_2X1X.pdb",
+     "complex_atoms": 202,
+     "complex_parts": [
+      {
+       "id": "3",
+       "chain": "R",
+       "residues": 201,
+       "ligands": [
+        "HG"
+       ],
+       "what": "VASCULAR ENDOTHELIAL GROWTH FACTOR RECEPTOR 2",
+       "dist": 18.6
+      }
+     ],
+     "complex_dropped": 0,
+     "rmsd_in_place": 1.21,
+     "atoms": 412,
+     "tm": 0.94,
+     "rmsd": 1.18,
+     "identity": 0.99,
+     "n_aligned": 103,
+     "ref_len": 103,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 1,
+     "ss_outside": 0,
+     "tm_model": 0.932,
+     "same_protein": true,
+     "short": false,
+     "n_res": 104
+    },
+    {
+     "pdb": "21ES",
+     "chain": "C",
+     "file": "s/LF_TAILTEST_MRGPRF__VEGFC_112-215_21ES.pdb",
+     "complex": "s/LFX_TAILTEST_MRGPRF__VEGFC_112-215_21ES.pdb",
+     "complex_atoms": 1846,
+     "complex_parts": [
+      {
+       "id": "1",
+       "chain": "D",
+       "residues": 100,
+       "ligands": [],
+       "what": "Vascular endothelial growth factor C",
+       "dist": 10.6
+      },
+      {
+       "id": "2",
+       "chain": "E",
+       "residues": 404,
+       "ligands": [],
+       "what": "Vascular endothelial growth factor receptor 3",
+       "dist": 16.6
+      },
+      {
+       "id": "3",
+       "chain": "A",
+       "residues": 376,
+       "ligands": [],
+       "what": "Vascular endothelial growth factor receptor 3",
+       "dist": 17.9
+      },
+      {
+       "id": "4",
+       "chain": "B",
+       "residues": 389,
+       "ligands": [],
+       "what": "Vascular endothelial growth factor receptor 3",
+       "dist": 21.8
+      },
+      {
+       "id": "5",
+       "chain": "H",
+       "residues": 100,
+       "ligands": [],
+       "what": "Vascular endothelial growth factor C",
+       "dist": 33.0
+      },
+      {
+       "id": "6",
+       "chain": "G",
+       "residues": 100,
+       "ligands": [],
+       "what": "Vascular endothelial growth factor C",
+       "dist": 35.9
+      },
+      {
+       "id": "7",
+       "chain": "F",
+       "residues": 377,
+       "ligands": [],
+       "what": "Vascular endothelial growth factor receptor 3",
+       "dist": 60.3
+      }
+     ],
+     "complex_dropped": 0,
+     "rmsd_in_place": 1.39,
+     "atoms": 400,
+     "tm": 0.902,
+     "rmsd": 1.35,
+     "identity": 0.99,
+     "n_aligned": 100,
+     "ref_len": 100,
+     "ss_ref": 3,
+     "ss_possible": 3,
+     "ss_matched": 3,
+     "ss_extra": 1,
+     "ss_outside": 0,
+     "tm_model": 0.871,
+     "same_protein": true,
+     "short": false,
+     "n_res": 104
+    }
+   ]
+  },
   "ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513": {
    "chain": "B",
    "n_residues": 139,
@@ -6659,6 +7020,125 @@
    "their_len": 76
   },
   {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "2VB1",
+   "tm": 0.1584,
+   "our_len": 104,
+   "their_len": 129
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "2OV0",
+   "tm": 0.172,
+   "our_len": 104,
+   "their_len": 105
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "3X34",
+   "tm": 0.1287,
+   "our_len": 104,
+   "their_len": 87
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "7A5M",
+   "tm": 0.1347,
+   "our_len": 104,
+   "their_len": 112
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "1W0N",
+   "tm": 0.1563,
+   "our_len": 104,
+   "their_len": 120
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "3UI4",
+   "tm": 0.139,
+   "our_len": 104,
+   "their_len": 101
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "8ZST",
+   "tm": 0.1581,
+   "our_len": 104,
+   "their_len": 129
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "5HB7",
+   "tm": 0.1226,
+   "our_len": 104,
+   "their_len": 125
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "1NWZ",
+   "tm": 0.1427,
+   "our_len": 104,
+   "their_len": 125
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "7AVK",
+   "tm": 0.1267,
+   "our_len": 104,
+   "their_len": 83
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "3X32",
+   "tm": 0.1278,
+   "our_len": 104,
+   "their_len": 87
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "2HS1",
+   "tm": 0.1691,
+   "our_len": 104,
+   "their_len": 99
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "2O7A",
+   "tm": 0.1548,
+   "our_len": 104,
+   "their_len": 116
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "4EIC",
+   "tm": 0.1352,
+   "our_len": 104,
+   "their_len": 93
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "7BNH",
+   "tm": 0.185,
+   "our_len": 104,
+   "their_len": 96
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "1MC2",
+   "tm": 0.154,
+   "our_len": 104,
+   "their_len": 122
+  },
+  {
+   "partner": "TAILTEST_MRGPRF__VEGFC_112-215",
+   "pdb": "2F01",
+   "tm": 0.1469,
+   "our_len": 104,
+   "their_len": 120
+  },
+  {
    "partner": "ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513",
    "pdb": "2VB1",
    "tm": 0.1175,
@@ -8591,7 +9071,7 @@
    "their_len": 184
   }
  ],
- "null_tm95": 0.21074999999999997,
- "null_n": 347,
+ "null_tm95": 0.20750999999999997,
+ "null_n": 364,
  "constant_in_use": 0.211
 }

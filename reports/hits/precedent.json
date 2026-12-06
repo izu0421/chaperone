@@ -469,6 +469,53 @@
    }
   ]
  },
+ "TAILTEST_MRGPRF__VEGFC_112-215": {
+  "tested": true,
+  "precedents": [
+   {
+    "pdb": "8JGF",
+    "reference": "MRGPRX1",
+    "own": false,
+    "identity": 0.357,
+    "rmsd": 1.48,
+    "state": "Active",
+    "ligand": "L:bam8-22",
+    "ligand_names": "bovine adrenal medulla peptide 8-22 (Human)",
+    "atoms_in_ligand_space": 2,
+    "min_dist": 3.49,
+    "overlaps": false,
+    "file": "s/PREC_TAILTEST_MRGPRF__VEGFC_112-215_8JGF.pdb"
+   },
+   {
+    "pdb": "8DWC",
+    "reference": "MRGPRX1",
+    "own": false,
+    "identity": 0.357,
+    "rmsd": 1.51,
+    "state": "Active",
+    "ligand": "A:proenkephalin-a",
+    "ligand_names": "bovine adrenal medulla peptide 8-22 (Human)",
+    "atoms_in_ligand_space": 2,
+    "min_dist": 2.76,
+    "overlaps": false,
+    "file": "s/PREC_TAILTEST_MRGPRF__VEGFC_112-215_8DWC.pdb"
+   },
+   {
+    "pdb": "8DWG",
+    "reference": "MRGPRX1",
+    "own": false,
+    "identity": 0.357,
+    "rmsd": 1.53,
+    "state": "Active",
+    "ligand": "A:proenkephalin-a; U39",
+    "ligand_names": "CHEMBL5177388; bovine adrenal medulla peptide 8-22 (Human)",
+    "atoms_in_ligand_space": 2,
+    "min_dist": 2.68,
+    "overlaps": false,
+    "file": "s/PREC_TAILTEST_MRGPRF__VEGFC_112-215_8DWG.pdb"
+   }
+  ]
+ },
  "ARM_T2_GPR31__BMP6__Bone-morphogenetic-prote_375-513": {
   "tested": true,
   "precedents": [
