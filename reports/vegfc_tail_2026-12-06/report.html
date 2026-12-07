@@ -67,9 +67,9 @@ footer a{margin-right:14px}
 </style>
 <div class="wrap">
 <h1>The VEGF-C tail</h1>
-<p class="tag">One hit, forty contacts, and all of them from twelve residues. What that does
-and does not tell you &mdash; including two tests of my own that turned out to prove nothing,
-and the positive control that settles one of them.</p>
+<p class="tag">One hit, forty receptor contacts, thirty-one of them from twelve residues.
+What that does and does not tell you &mdash; including three tests of my own that turned out
+to prove nothing, two corrections to this page, and the controls that settle them.</p>
 <a class="back" href="../../">&larr; chaperone</a>
 
 <h2>The object in question</h2>
@@ -106,8 +106,10 @@ and the positive control that settles one of them.</p>
 Folded as the mature product the cell releases &mdash; the VEGF homology domain,
 112&ndash;227 &mdash; MRGPRF&nbsp;+&nbsp;VEGF-C reaches <b>1.95&nbsp;&#8491;</b> interface PAE
 over three seeds, beating the 419-residue precursor (2.31) and a span-matched decoy (12.34).
-That is the construct arm&rsquo;s test and the pair passed it. All forty of its contacts come
-from the last twelve residues. Those residues are not in the crystallised domain: the three
+That is the construct arm&rsquo;s test and the pair passed it. Of the forty <i>MRGPRF</i>
+residues at that interface, <b>thirty-one</b> are contacted by the last twelve residues of
+VEGF-C and eleven by its folded core, two of them by both (corrected 2026-12-07; this page
+previously said all forty). Those twelve residues are not in the crystallised domain: the three
 VHD constructs (2X1W, 2X1X, 4BSK) all stop at Leu215 with a His tag after it, and 216&ndash;222
 appear in no PDB entry at all. The last three, <i>on their own</i>, do &mdash; see
 section&nbsp;3.</figcaption>
@@ -312,14 +314,28 @@ in solvent. It took <b>6TJT</b> seven years later, a free synthetic pentapeptide
 motif into the pocket. Across the entire PDB the tail has only ever been solved detached from
 the protein it belongs to.</p>
 
-<p class="note warn"><b>The accessibility number is a model, and I should have said so.</b>
-In an AlphaFold3 model of the mature VHD homodimer the twelve residues have 1360.9&nbsp;&#8491;&sup2;
-SASA, 113.4 per residue, 0.0% buried by dimerisation, zero contacts with the partner protomer.
-But that dimer is predicted, at ipTM 0.41, and its protomer pairing does <b>not</b> reproduce
-the interchain disulfides of the 2X1W crystal dimer. So read it as &ldquo;nothing in the
-modelled dimer occludes the tail&rdquo;, not as a measurement. The separate question of
-whether the disulfide-tethered C-propeptide occludes the tail in the pro-form is unresolved:
-my precursor model shows it exposed, but its tail pLDDT is 41.4, too low to quote.</p>
+<p class="note"><b>Dimerisation does not hide the tail, and this is now a measurement
+rather than a hedge.</b> VEGF-C is physiologically a homodimer, so the obvious objection is
+that the second protomer buries the twelve residues. Refolded as a homodimer, <b>all fifteen
+models</b> reproduce the 2X1W crystal dimer: backbone RMSD 0.79&ndash;0.98&nbsp;&#8491; and
+the crystal&rsquo;s reciprocal Cys156&ndash;Cys165 disulfide pair in every one. In that
+dimer the tail has a median <b>1355&nbsp;&#8491;&sup2;</b> of solvent-accessible surface,
+113 per residue, and <b>0.0% of it is buried by dimerisation</b> in every one of the
+fifteen. The tail points away from the dimer interface. The separate question of whether the disulfide-tethered C-propeptide occludes it
+in the pro-form is still unresolved: my precursor model shows it exposed, but its tail pLDDT
+is 41.4, too low to quote.</p>
+
+<div class="ret">
+<b>Corrected 2026-12-07: this page previously said the modelled dimer did not reproduce the
+crystal&rsquo;s disulfides.</b> That came from measuring the <i>top-ranked model only</i>,
+which is the single model in fifteen that misfolds into a symmetric Cys137&ndash;Cys137 /
+Cys156&ndash;Cys156 register 16.65&nbsp;&#8491; from the crystal. Measured across all fifteen,
+the original run already carried the reciprocal Cys156&ndash;Cys165 bond in fourteen, with
+ten carrying it and nothing else; a refold carries it alone in fifteen of fifteen. The
+conclusion the caveat was attached to &mdash; that nothing occludes the tail &mdash; was
+right; the reason given for doubting it was an artefact of reading one model. This project
+has a standing rule that one seed is a screen, and I broke it on my own page.
+</div>
 
 <h2>3. What the solved structure actually says</h2>
 <p>First, what the Protein Data Bank contains. Human VEGF-C appears in <b>six</b> entries, and
@@ -585,11 +601,134 @@ undetermined. That is a seventeen-fold difference, and it matches what the exper
 exactly the part the crystallographers could resolve.</p>
 
 
+<!-- SECTION5:START -->
+<h2>5. The two refolds: the physiological dimer, and the peptide on its own</h2>
+<p>Two objections to the published arm, both about what a lone VEGF-C chain is missing.
+VEGF-C is secreted as a disulfide-linked homodimer, so a single chain has nothing for its
+N-terminal helix to pack against, and the face its partner would bury is left open. Either
+could have produced the hit. Both were refolded at the project&rsquo;s standard protocol
+&mdash; seeds 1/2/3 &times; 5 samples, fifteen models per arm, nothing ranked.</p>
+
+<h3>The 2:1 complex: the dimer leaves the tail free</h3>
+<p>Folding two copies of VEGF-C 112&ndash;227 with one MRGPRF gives a homodimer
+<b>0.95&nbsp;&#8491;</b> from the 2X1W crystal dimer,
+carrying both reciprocal Cys156&ndash;Cys165 disulfides in <b>15 of 15</b> models
+&mdash; the dimer alone reaches 0.89&nbsp;&#8491; at
+15/15, so MRGPRF does not disturb it. Inside that assembly MRGPRF engages
+<b>one</b> protomer: a median of 17 VEGF-C residues on the copy it binds, 11 of
+them in 216&ndash;227, against 6 residues and 0 tail residues on the other.
+All twelve tail residues contact in at least 7 of 15 models. The folded core
+contributes 4 residues &mdash; 172, 174, 210, 215 &mdash; the same
+region the 1:1 arm used.</p>
+
+<p>The oligomer-face question has its own null, and it is computed inside one structure so
+chain count cannot reach it: of the VEGF-C residues MRGPRF buries, how many does the sibling
+protomer also bury? A same-size <i>contiguous patch</i> grown by randomised walk over the
+surface still accessible with the sibling bound, 2,000 draws, both protomer orientations.
+Overlap is <b>0.00</b>, empirical p median
+1.00, 1 of 26 tests below 0.05.
+<b>MRGPRF is not on the dimerisation face.</b></p>
+
+<p class="note warn"><b>One run disagrees, and the disagreement is informative.</b> An
+earlier 2:1 fold in this project put part of MRGPRF on the dimer interface &mdash; overlap
+0.23, Fisher p 0.0005. That run got the dimer
+register wrong: only 7 of 15 of its models carry the
+crystal&rsquo;s Cys156&ndash;Cys165 bond alone, the rest adding a spurious
+Cys137&ndash;Cys165. Split by register, 3 of 15 tests on mis-registered
+models reach p&nbsp;&lt;&nbsp;0.05 against 1 of 13 on correctly registered
+ones &mdash; the nominal rate. A model that built the wrong dimer has no real dimerisation
+face to be on.</p>
+
+<h3>The isolated twelve-mer: not supported</h3>
+<p>The second request was the one with a product at the end of it &mdash; if
+<code>DVYRQVHSIIRR</code> docks on its own, a synthetic peptide becomes the wet-lab agonist.
+It does not. Every arm below is single-sequence and template-free against the same receptor,
+so the real tail and a composition-matched scramble differ in one variable: the order of the
+twelve residues.</p>
+
+<table><tr><th>peptide</th><th>what it is</th><th>interface PAE</th><th>through the gate</th>
+<th>peptide pLDDT</th><th>pose vs reference</th></tr>
+<tr><td><code>DVYRQVHSIIRR</code></td><td class="live">the released tail</td><td class=num>5.5</td><td class=num>5/15</td><td class=num>40.5</td><td class=num>5.73</td></tr><tr><td><code>SRRQDHIVIRVY</code></td><td>scramble 1</td><td class=num>2.3</td><td class=num>15/15</td><td class=num>50.7</td><td class=num>6.89</td></tr><tr><td><code>VHRIQIVRDYRS</code></td><td>scramble 2</td><td class=num>3.4</td><td class=num>14/15</td><td class=num>53.2</td><td class=num>8.80</td></tr><tr><td><code>VSRQDIIHYVRR</code></td><td>scramble, Arg-Arg kept</td><td class=num>2.0</td><td class=num>15/15</td><td class=num>54.7</td><td class=num>7.76</td></tr><tr><td><code>DVYRQVHSIIEE</code></td><td class="dead">R226E/R227E</td><td class=num>6.1</td><td class=num>0/15</td><td class=num>41.9</td><td class=num>11.23</td></tr></table>
+
+<p>The real sequence is beaten by all three scrambles on confidence and clears the gate in a
+third of its models. One scramble ends Ser-Arg &mdash; no C-terminal arginine at all &mdash;
+and still outscores it, so the C-end rule is not what separates them. Only the
+charge-reversal control does worse, and it does worse on every statistic at once, which is
+the one thing in the table behaving as designed.</p>
+
+<p class="note"><b>The pose column needs a referent, and it removes itself.</b> Measured
+against each other, the fifteen published reference models place the same tail a median
+<b>6.38&nbsp;&#8491;</b> apart, quartiles 3.35&ndash;
+11.42. Every arm in the table sits inside that band. Pose cannot separate them;
+the comparison rests on confidence alone.</p>
+
+<h3>The confound that decides it</h3>
+<p>Refolding the identical peptide with VEGF-C&rsquo;s real alignment instead of a single
+sequence flips the verdict: same twelve residues, same receptor, 1,866 alignment rows
+instead of one, and the arm goes from 5/15 to
+15/15. So the table above cannot be read as a statement
+about the sequence &mdash; it is confounded with depth, and a scramble has no natural
+homologues to give it an alignment of its own.</p>
+
+<p>An alignment is a per-position profile, not a sequence, so a scramble can be folded on
+<i>the tail&rsquo;s</i> alignment. There are two ways to do that and they fail in opposite
+directions, so both were run. <b>Query swapped:</b> keep all 1,866 rows and replace only
+the query &mdash; depth, taxonomic span and conservation profile match exactly, but the
+query now contradicts its own profile at every column, which penalises the scramble for a
+reason unrelated to MRGPRF. <b>Columns permuted:</b> apply the same permutation to the
+query and to every row &mdash; depth, gap count, composition and the per-column profile are
+all preserved and the query still matches its alignment, at the cost of scattering the gap
+runs. Neither is clean alone.</p>
+
+<table><tr><th>peptide</th><th>what it is</th><th>PAE, 1 row</th><th>gate</th>
+<th>PAE, query swapped</th><th>gate</th><th>PAE, columns permuted</th><th>gate</th>
+<th>pose</th></tr>
+<tr><td><code>DVYRQVHSIIRR</code></td><td class="live">the released tail</td><td class=num>5.5</td><td class=num>5/15</td><td class=num>2.0</td><td class=num>15/15</td><td class=num>&mdash;</td><td class=num>&mdash;</td><td class=num>3.95</td></tr><tr><td><code>SRRQDHIVIRVY</code></td><td>scramble 1</td><td class=num>2.3</td><td class=num>15/15</td><td class=num>5.0</td><td class=num>0/15</td><td class=num>4.8</td><td class=num>0/15</td><td class=num>7.16</td></tr><tr><td><code>VHRIQIVRDYRS</code></td><td>scramble 2</td><td class=num>3.4</td><td class=num>14/15</td><td class=num>3.0</td><td class=num>15/15</td><td class=num>6.4</td><td class=num>0/15</td><td class=num>8.22</td></tr><tr><td><code>VSRQDIIHYVRR</code></td><td>scramble, Arg-Arg kept</td><td class=num>2.0</td><td class=num>15/15</td><td class=num>7.2</td><td class=num>0/15</td><td class=num>1.9</td><td class=num>15/15</td><td class=num>10.43</td></tr></table>
+
+<p>The real tail beats <b>3 of 3</b> query-swapped scrambles and <b>2 of 3</b> column-permuted ones on interface
+PAE, and it is the only peptide in this report whose pose falls below the reference
+ensemble&rsquo;s own median of 6.38&nbsp;&#8491;. The two constructions are biased in opposite directions and agree, so the direction is not an artefact of either.</p>
+
+<p>Widening the comparison does not rescue it. Across <b>19</b> twelve-residue peptides folded at single-sequence depth against the same receptor &mdash; the real tail, its scrambles, six further permutations of the same composition, and the natural C-termini of six abundant human plasma and matrix proteins &mdash; the real tail ranks <b>12 of 19</b> on interface PAE, with 11 peptides ahead of it. The best of them, <code>VSRQDIIHYVRR</code>, reaches 2.0&nbsp;&#8491; with 15/15 through the gate. Ending in Arg or Lys does not separate them either: median PAE 5.2&nbsp;&#8491; for the 6 that do against 4.9 for the 13 that do not.</p>
+<p>The protocol is not simply unable to place a free peptide. Run against the neuropilin-2 b1 domain, where 6TJT is the crystallographic answer, the identical twelve-mer reaches <b>1.3&nbsp;&#8491;</b> with <b>15/15</b> through the gate and lands its Ile-Arg-Arg within <b>2.95&nbsp;&#8491;</b> of the crystal position. A free peptide docks well there and not at MRGPRF.</p>
+<p>The cleanest result of the run is what happens when the two residues furin removes are put back. <code>DVYRQVHSIIRRSL</code> and <code>DVYRQVHSIIRR</code> were folded at the same single-sequence depth against both receptors, so only the receptor changes between the two columns below.</p><table><tr><th>peptide</th><th>NRP2 b1 PAE</th><th>gate</th><th>MRGPRF PAE</th><th>gate</th></tr><tr><td><code>DVYRQVHSIIRR</code> (released)</td><td class=num>1.3</td><td class=num>15/15</td><td class=num>5.5</td><td class=num>5/15</td></tr><tr><td><code>DVYRQVHSIIRRSL</code> (uncut)</td><td class=num>5.8</td><td class=num>0/15</td><td class=num>2.5</td><td class=num>15/15</td></tr></table><p>Blocking the C-terminus <b>destroys</b> binding at neuropilin-2 &mdash; the Ile-Arg-Arg moves from 2.95 to 14.11&nbsp;&#8491; from its 6TJT position &mdash; which is exactly what the C-end rule requires, and is the positive control working. At MRGPRF the same two residues <b>improve</b> it, from 5.5 to 2.5&nbsp;&#8491; and from 5/15 to 15/15 through the gate, with the highest recovery of the published footprint of any peptide arm (0.81 against the released tail&rsquo;s 0.68). So the two receptors read the same stretch of VEGF-C in opposite directions with respect to processing: furin cleavage switches the tail <b>on</b> for neuropilin and is not required by MRGPRF.</p>
+<p class="note kill"><b>What this means for the bench.</b> The 2:1 refold strengthens the
+original claim: the physiological dimer presents its released C-terminus to MRGPRF and
+binds nowhere near the face dimerisation buries. The peptide arms say that a free
+<code>DVYRQVHSIIRR-OH</code> is worth testing &mdash; but only once, and only with its own
+scrambles beside it, because the one comparison that reverses on a change of MSA depth is
+exactly the comparison the peptide rests on. The primary reagent stays mature dimeric
+VEGF-C against a 215-stop form on MRGPRF cells; the synthetic twelve-mer is a second arm,
+not a replacement. One change to the design stated earlier on this page: the unprocessed
+227-SL pro-form is <b>not</b> a usable negative at MRGPRF, because it binds there at least
+as well as the released tail. It remains the right negative at neuropilin-2, where blocking
+the C-terminus abolishes binding.</p>
+
+<figure><img src="dimerpep_arms.png" alt="Six panels covering the 2:1 assembly and the
+isolated-peptide arms">
+<figcaption><b>The 2:1 assembly and the free C-terminal peptide</b>, fifteen models per arm.
+<b>a</b>, C&alpha; RMSD of each modelled VEGF-C homodimer to the 2X1W crystal dimer, with and
+without MRGPRF as a third chain; bars are medians. <b>b</b>, fraction of the fifteen 2:1
+models in which each residue of the furin-released tail contacts MRGPRF. <b>c</b>, fraction
+of MRGPRF&rsquo;s VEGF-C footprint that the sibling protomer also buries, for this refold and
+for the earlier run; each point is one model in one protomer orientation, p from a
+contiguous-patch null with 2,000 draws, combined by Fisher. <b>d</b>, interface PAE for the
+real tail and its three composition-matched scrambles under three MSA conditions: a single
+sequence (circles), the VEGF-C alignment with the query row swapped (diamonds), and the same
+alignment with its columns permuted (squares). <b>e</b>, tail RMSD to the closest of the
+fifteen published reference models; the shaded band is the reference ensemble&rsquo;s own
+pairwise spread, so an arm inside it has not been shown to reproduce the pose. <b>f</b>, the
+same peptides against the neuropilin-2 b1 domain, scored by where the Ile-Arg-Arg motif lands
+relative to 6TJT. Notebook: <code>notebooks/s7_dimer_and_peptide.ipynb</code>.</figcaption>
+</figure>
+<!-- SECTION5:END -->
+
 <h2>The verdict</h2>
 <p>The pair stays <b>confirmed</b>, with a caveat, and the caveat is not the tail.</p>
 <p>What holds: the construct-arm result, re-derived from the raw AlphaFold3 outputs
 (1.95&nbsp;&#8491; for the product, 2.31 for the precursor, 12.34 for the span-matched decoy);
-the localisation of all forty contacts to residues 216&ndash;227; the fact that the convertase
+the localisation of thirty-one of the forty receptor contacts to residues 216&ndash;227;
+the fact that the convertase
 creates that terminus, so the cell really does release a molecule ending Arg226-Arg227; and
 the fact that this terminus is a crystallised binding element in 6TJT. Nothing here refutes
 the pair, and the two things I previously offered as refutation and as support were both
