@@ -1,0 +1,31 @@
+{
+ "best": {
+  "model": "seed-3_sample-1",
+  "placed_rmsd": 0.88,
+  "pae_min": 2.0
+ },
+ "worst": {
+  "model": "seed-2_sample-4",
+  "placed_rmsd": 2.5,
+  "pae_min": 2.3
+ },
+ "cut": {
+  "model": "seed-3_sample-2",
+  "pae_min": 17.1,
+  "note": "the cut arm's OWN best model by interface PAE, not a weak one"
+ },
+ "crystal_pocket": [
+  "ASN354",
+  "ASP323",
+  "GLU351",
+  "GLY417",
+  "ILE418",
+  "SER349",
+  "THR319",
+  "THR352",
+  "TRP304",
+  "TYR299",
+  "TYR356"
+ ],
+ "frame": "6TJT; every model placed by superposing its receptor alone"
+}

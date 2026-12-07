@@ -3191,5 +3191,37 @@
   "112-227": 15,
   "112-227 tmpl-matched": 15,
   "112-215": 0
+ },
+ "ensemble_agreement": {
+  "method": "Each model placed in the 6TJT frame by superposing its RECEPTOR alone, then the spread of (a) the VEGF-C domain centroid and (b) the C-terminal tripeptide centroid measured across the 15 models. Same frame for every model, so these are placement differences and not fit residuals.",
+  "reading": "The tail is pinned and the domain is not. That matches the experiment: 6TJT contains the tripeptide and no domain.",
+  "112-227": {
+   "vegfc_domain_centroid": {
+    "n": 15,
+    "mean_to_consensus": 12.99,
+    "max_to_consensus": 29.55,
+    "widest_pair": 40.93
+   },
+   "c_terminal_tripeptide_centroid": {
+    "n": 15,
+    "mean_to_consensus": 0.77,
+    "max_to_consensus": 1.31,
+    "widest_pair": 2.47
+   }
+  },
+  "112-227 tmpl-matched": {
+   "vegfc_domain_centroid": {
+    "n": 15,
+    "mean_to_consensus": 12.42,
+    "max_to_consensus": 24.39,
+    "widest_pair": 40.95
+   },
+   "c_terminal_tripeptide_centroid": {
+    "n": 15,
+    "mean_to_consensus": 0.76,
+    "max_to_consensus": 1.34,
+    "widest_pair": 2.45
+   }
+  }
  }
 }

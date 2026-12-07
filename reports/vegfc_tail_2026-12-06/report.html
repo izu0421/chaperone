@@ -25,6 +25,21 @@ th{color:var(--mut);font-weight:600;font-size:11px;letter-spacing:.05em;text-tra
 .dead{color:var(--bad);font-weight:600}
 .live{color:var(--good);font-weight:600}
 h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--ink)}
+.v3d-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.v3d-bar button{background:#141418;color:var(--mut);border:1px solid var(--rule);
+  border-radius:3px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.v3d-bar button:hover{color:var(--ink);border-color:#3a3a42}
+.v3d-bar button.on{background:#1d2a3a;color:var(--ink);border-color:var(--acc)}
+.v3d-bar button.v{font-style:italic}
+.v3d-bar button.v.on{background:#2a2419;border-color:var(--warm);color:var(--ink)}
+.v3d-sep{flex:1}
+.v3d-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:11.5px;
+  color:var(--mut)}
+.v3d-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;
+  vertical-align:-1px}
+#v3d canvas{outline:none}
+.v3d-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:var(--mut);font-size:13px}
 figure{margin:16px 0 0;background:var(--surface);border:1px solid var(--rule);padding:12px}
 figure img{display:block;width:100%;background:#fff;border:1px solid var(--rule);padding:8px}
 figure svg{display:block;width:100%;height:auto}
@@ -395,6 +410,57 @@ reward. <a href="nrp2_render/">Both coordinate files are published beside this p
 already in the shared frame.</figcaption>
 </figure>
 
+<h3>Turn it yourself</h3>
+<p>Everything below is in the <b>6TJT crystal frame</b>. Each model was placed by superposing
+its <i>receptor</i> on the crystal receptor and carrying its partner along; no partner chain
+was ever fitted. So the position of every coloured chain here is a result, not an alignment.</p>
+
+<figure id="v3d-fig">
+<div class="v3d-bar" id="v3d-bar">
+  <button data-k="rec"     class="on">NRP2 b1</button>
+  <button data-k="pocket"  class="on">CendR pocket</button>
+  <button data-k="xtal"    class="on">crystal peptide</button>
+  <button data-k="best"    class="on">model, tail present</button>
+  <button data-k="worst">worst of 15</button>
+  <button data-k="cut">model, tail deleted</button>
+  <span class="v3d-sep"></span>
+  <button data-v="pocketview" class="v">pocket</button>
+  <button data-v="whole" class="v">whole complex</button>
+  <button data-v="spin" class="v">spin</button>
+</div>
+<div id="v3d" style="position:relative;height:520px;background:#07070a;
+     border:1px solid var(--rule)"></div>
+<div class="v3d-key">
+  <span><i style="background:#8c8c96"></i>NRP2 b1 receptor &mdash; one copy, the crystal's</span>
+  <span><i style="background:#7FD99F"></i>the 11 CendR pocket residues</span>
+  <span><i style="background:#d9d9e0"></i>crystal Ile225-Arg226-Arg227 (6TJT, 1.31&nbsp;&#8491;)</span>
+  <span><i style="background:#e8912a"></i>model with the tail, C-terminus</span>
+  <span><i style="background:#5a9bd4"></i>model with the tail, VEGF-C domain</span>
+  <span><i style="background:#b58adb"></i>the worst of the 15 (2.50&nbsp;&#8491;)</span>
+  <span><i style="background:#b2182b"></i>model with the tail DELETED</span>
+</div>
+<figcaption><b>The result, rotatable.</b> Drag to turn, scroll to zoom, right-drag to pan.
+Switch on <b>model, tail deleted</b> and the point of the control becomes visible without any
+statistic: the truncated construct&rsquo;s own best model by interface PAE puts its new
+C-terminus (Leu215) <b>20.7&nbsp;&#8491;</b> from the nearest pocket atom, on the far side of
+the domain, where the full construct puts Arg227 at <b>2.3&nbsp;&#8491;</b>. The
+<b>worst of 15</b> is there so the spread is not hidden, and switching it on shows something
+worth seeing: its VEGF-C <i>domain</i> sits <b>38&nbsp;&#8491;</b> from the best model&rsquo;s
+while its <i>tripeptide</i> sits <b>1.9&nbsp;&#8491;</b> away, in the same pocket.
+<a href="nrp2_render/">All four coordinate files are published beside this page</a>.</figcaption>
+</figure>
+
+<p class="note" style="margin-top:16px"><b>The ensemble agrees about the tail and about nothing
+else.</b> Across the fifteen models, placed in the crystal frame by their receptors alone, the
+C-terminal tripeptide sits a mean of <b>0.77&nbsp;&#8491;</b> from its own consensus, with the
+two most distant models <b>2.47&nbsp;&#8491;</b> apart. The VEGF-C domain over the same fifteen
+models is a mean of <b>12.99&nbsp;&#8491;</b> from consensus, with the widest pair
+<b>40.93&nbsp;&#8491;</b> apart &mdash; the domain&rsquo;s position is essentially
+undetermined. That is a seventeen-fold difference, and it matches what the experiment found:
+6TJT contains the tripeptide, ordered, and no domain at all. The model is confident about
+exactly the part the crystallographers could resolve.</p>
+
+
 <h2>The verdict</h2>
 <p>The pair stays <b>confirmed</b>, with a caveat, and the caveat is not the tail.</p>
 <p>What holds: the construct-arm result, re-derived from the raw AlphaFold3 outputs
@@ -461,3 +527,141 @@ re-derived every number on this page from the source files. The positive control
 confirms the first retraction by measurement was added 2026-12-07.</p>
 </footer>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
+<script>
+// Interactive version of the positive control. Every structure here is already in the
+// 6TJT frame -- 107_nrp2_render.py superposed each model's RECEPTOR on the crystal's and
+// carried its partner. So this viewer never aligns anything; it only draws. That matters,
+// because a viewer that re-fits on load would quietly undo the measurement the page makes.
+(function () {
+  const FILES = {
+    xtal:  'nrp2_render/6TJT_crystal.pdb',
+    best:  'nrp2_render/af3_model_in_6TJT_frame.pdb',
+    worst: 'nrp2_render/af3_worst_in_6TJT_frame.pdb',
+    cut:   'nrp2_render/af3_cut_in_6TJT_frame.pdb',
+  };
+  const COL = {rec: '#8c8c96', pocket: '#7FD99F', xtal: '#d9d9e0',
+               best: '#e8912a', bestChain: '#5a9bd4', worst: '#b58adb', cut: '#b2182b'};
+  const POCKET = [299, 304, 319, 323, 349, 351, 352, 354, 356, 417, 418];
+  const state = {rec: true, pocket: true, xtal: true, best: true, worst: false, cut: false};
+
+  const host = document.getElementById('v3d');
+  if (!host || typeof $3Dmol === 'undefined') return;
+  const load = document.createElement('div');
+  load.className = 'v3d-load'; load.textContent = 'loading structures…';
+  host.appendChild(load);
+
+  let V = null, spinning = false;
+  const M = {};      // key -> 3Dmol model
+  const CT = {};     // key -> C-terminal residue number of chain B
+
+  function tripeptide(key) {
+    // The model's own last three residues, read off the file. AF3 renumbers each chain
+    // from 1, so the full construct ends at 116 and the cut one at 104; hardcoding either
+    // would point the highlight at the wrong residues the moment a construct changes.
+    const n = CT[key];
+    return n ? [n - 2, n - 1, n] : [];
+  }
+
+  function paint() {
+    if (!V) return;
+    V.setStyle({}, {});
+    if (state.rec) {
+      V.setStyle({model: M.xtal, chain: 'A'},
+                 {cartoon: {color: COL.rec, thickness: 0.3, opacity: 0.72}});
+    }
+    if (state.pocket) {
+      V.addStyle({model: M.xtal, chain: 'A', resi: POCKET},
+                 {stick: {color: COL.pocket, radius: 0.14}});
+    }
+    if (state.xtal) {
+      V.setStyle({model: M.xtal, chain: 'D'}, {stick: {color: COL.xtal, radius: 0.2}});
+    }
+    for (const k of ['best', 'worst', 'cut']) {
+      if (!state[k] || !M[k]) continue;
+      const chainCol = k === 'best' ? COL.bestChain : (k === 'worst' ? COL.worst : COL.cut);
+      // No opacity here, deliberately. 3Dmol renders a single transparent cartoon pass, so
+      // with the receptor already translucent a second translucent cartoon silently does not
+      // draw at all -- measured: 4 blue pixels with opacity 0.6, 4266 without.
+      V.setStyle({model: M[k], chain: 'B'},
+                 {cartoon: {color: chainCol, thickness: 0.3}});
+      const tri = tripeptide(k);
+      if (tri.length) {
+        V.addStyle({model: M[k], chain: 'B', resi: tri},
+                   {stick: {color: k === 'best' ? COL.best : chainCol, radius: 0.2}});
+      }
+    }
+    V.render();
+  }
+
+  function view(which) {
+    if (!V) return;
+    if (which === 'pocketview') {
+      // Unanimated, then back off in the same tick. zoom() called after an ANIMATED
+      // zoomTo compounds with the animation's own interpolation and lands somewhere else
+      // each time -- which is how this button ended up framing the whole complex.
+      V.zoomTo({model: M.xtal, chain: 'D'}, 0);
+      V.zoom(0.45);
+    } else if (which === 'whole') {
+      // Only what is switched on. zoomTo({}) frames hidden models too, which pushes the
+      // visible ones into a corner. Built as an `or` of single-model selections: passing an
+      // ARRAY to the model field is not a 3Dmol selection and crashes the renderer.
+      const sels = ['best', 'worst', 'cut']
+        .filter(k => state[k] && M[k]).map(k => ({model: M[k]}));
+      if (state.rec || state.xtal || !sels.length) sels.push({model: M.xtal});
+      V.zoomTo(sels.length === 1 ? sels[0] : {or: sels}, 700);
+    }
+    V.render();
+  }
+
+  document.getElementById('v3d-bar').addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if (b.dataset.k) {
+      state[b.dataset.k] = !state[b.dataset.k];
+      b.classList.toggle('on', state[b.dataset.k]);
+      paint();
+      return;
+    }
+    const v = b.dataset.v;
+    if (v === 'spin') {
+      spinning = !spinning;
+      b.classList.toggle('on', spinning);
+      V.spin(spinning ? 'y' : false);
+      return;
+    }
+    document.querySelectorAll('#v3d-bar button.v').forEach(x => {
+      if (x.dataset.v !== 'spin') x.classList.remove('on');
+    });
+    b.classList.add('on');
+    view(v);
+  });
+
+  Promise.all(Object.entries(FILES).map(([k, f]) =>
+    fetch(f).then(r => {
+      if (!r.ok) throw new Error(f + ': HTTP ' + r.status);
+      return r.text();
+    }).then(t => [k, t])
+  )).then(pairs => {
+    load.remove();
+    V = $3Dmol.createViewer(host, {backgroundAlpha: 0, antialias: true});
+    for (const [k, txt] of pairs) {
+      M[k] = V.addModel(txt, 'pdb');
+      if (k !== 'xtal') {
+        // highest residue number present in chain B -- the construct's own C-terminus
+        const at = M[k].selectedAtoms({chain: 'B'});
+        CT[k] = at.reduce((m, a) => Math.max(m, a.resi), 0);
+      }
+    }
+    window.__v3d = {V, M, CT, state, paint};   // handle for checking the render
+    paint();
+    view('pocketview');
+    document.querySelector('#v3d-bar button[data-v="pocketview"]').classList.add('on');
+  }).catch(err => {
+    load.textContent = 'could not load the structures (' + err.message +
+      '); the still images above show the same thing.';
+  });
+})();
+</script>
+

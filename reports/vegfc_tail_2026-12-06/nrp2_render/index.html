@@ -2,6 +2,7 @@
 <style>body{font:15px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#222}
 code{background:#f3f3f3;padding:1px 5px;border-radius:3px}li{margin:6px 0}</style>
 <h1>NRP2 b1 + VEGF-C &mdash; coordinates and renders</h1>
+<p>These are the files behind the interactive viewer in <a href="../report.html#control">section 4 of the report</a>.</p>
 <p>Both structures are in the <b>6TJT crystal frame</b>. The model was moved there by
 superposing its <i>receptor</i> on the crystal receptor (157 C&alpha;, 1.20&nbsp;&#8491;,
 100% identity); the peptide was carried by that transform and never fitted to anything.
@@ -10,8 +11,15 @@ Load both files together and they are already superposed.</p>
 <li><a href="af3_model_in_6TJT_frame.pdb">af3_model_in_6TJT_frame.pdb</a> &mdash; the best
 AlphaFold3 model (seed-3 sample-1, placement 0.88&nbsp;&#8491;). Chain A NRP2 b1, chain B
 VEGF-C 112&ndash;227.</li>
+<li><a href="af3_worst_in_6TJT_frame.pdb">af3_worst_in_6TJT_frame.pdb</a> &mdash; the
+<i>worst</i>-placed model of the fifteen (2.50&nbsp;&#8491;). Its domain is 38&nbsp;&#8491;
+from the best model&rsquo;s; its tripeptide is 1.9&nbsp;&#8491; away.</li>
+<li><a href="af3_cut_in_6TJT_frame.pdb">af3_cut_in_6TJT_frame.pdb</a> &mdash; the 112&ndash;215
+arm&rsquo;s own best model by interface PAE, placed by the same receptor superposition. Its new
+C-terminus (Leu215) is 20.7&nbsp;&#8491; from the nearest pocket atom.</li>
 <li><a href="6TJT_crystal.pdb">6TJT_crystal.pdb</a> &mdash; the crystal, chain A receptor and
 chain D the ordered tripeptide Ile225-Arg226-Arg227.</li>
+<li><a href="viewer_meta.json">viewer_meta.json</a> &mdash; which model each file is.</li>
 <li><a href="nrp2_whole.png">nrp2_whole.png</a> &mdash; whole complex.</li>
 <li><a href="nrp2_pocket.png">nrp2_pocket.png</a>, <a href="nrp2_pocket_rot.png">nrp2_pocket_rot.png</a>
 &mdash; the CendR pocket, two views.</li>
