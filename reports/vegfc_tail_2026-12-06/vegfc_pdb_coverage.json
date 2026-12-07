@@ -65,7 +65,8 @@
   "all_domain_entries_end_at": 215,
   "only_entry_containing_216_227": "6TJT",
   "6TJT_content": "a capped synthetic pentapeptide, SEQRES XSIIRR = P49767 223-227, three residues (225-227) ordered; it contains no VEGF-C domain at all",
-  "n_entries_with_both_domain_and_tail": 0
+  "n_entries_with_both_domain_and_tail": 0,
+  "note_4QDQ": "4QDQ carries VEGF-C 223-227 fused to the neuropilin construct C-terminus, so SIFTS maps that entity to the receptor accession (O60462), not P49767, and it is absent from this table. The peptide sits in no pocket there (0 partner residues within 4.5 A, symmetry included), so it is not usable as a reference."
  },
  "template_search_note": "The alphafast template search on the 112-227 query returned four partner templates. 2X1X covers 112-215 and 2XV7 covers 112-212, both VEGF-C. The two that appear to reach further -- 4KZN to 216 and 6T9D to 220 -- are VEGF-A (P15692), a different protein aligned onto the VEGF-C query, so neither carries information about VEGF-C residues 216-227."
 }
