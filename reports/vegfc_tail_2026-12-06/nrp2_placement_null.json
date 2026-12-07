@@ -1,0 +1,35 @@
+{
+ "metric": "backbone RMSD of a 3-residue peptide to the 6TJT CendR tripeptide, measured in the crystal frame after the RECEPTOR is superposed",
+ "null_definition": "every 3-residue window on the NRP2 b1 domain itself, i.e. the peptide present but not in the CendR pocket",
+ "n": 157,
+ "rmsd": {
+  "median": 25.64,
+  "min": 9.23,
+  "p5": 10.91,
+  "max": 48.12
+ },
+ "centroid_offset": {
+  "median": 25.34,
+  "min": 8.75,
+  "p5": 10.37
+ },
+ "closest_decoy_positions": [
+  {
+   "start": "GLU351",
+   "rmsd": 9.23,
+   "centroid": 8.75
+  },
+  {
+   "start": "SER300",
+   "rmsd": 9.54,
+   "centroid": 9.34
+  },
+  {
+   "start": "ASP301",
+   "rmsd": 9.6,
+   "centroid": 9.49
+  }
+ ],
+ "PREREGISTERED_THRESHOLD": 2.0,
+ "threshold_rationale": "2 A is below the 5th percentile of the null, so a model at or under it has placed the peptide in the CendR pocket rather than somewhere else on the domain. Fixed before the fold finished."
+}

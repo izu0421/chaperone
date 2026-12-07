@@ -24,6 +24,7 @@ th{color:var(--mut);font-weight:600;font-size:11px;letter-spacing:.05em;text-tra
 .num{font-variant-numeric:tabular-nums}
 .dead{color:var(--bad);font-weight:600}
 .live{color:var(--good);font-weight:600}
+h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--ink)}
 figure{margin:16px 0 0;background:var(--surface);border:1px solid var(--rule);padding:12px}
 figure img{display:block;width:100%;background:#fff;border:1px solid var(--rule);padding:8px}
 figure svg{display:block;width:100%;height:auto}
@@ -46,7 +47,8 @@ footer a{margin-right:14px}
 <div class="wrap">
 <h1>The VEGF-C tail</h1>
 <p class="tag">One hit, forty contacts, and all of them from twelve residues. What that does
-and does not tell you &mdash; including two tests of my own that turned out to prove nothing.</p>
+and does not tell you &mdash; including two tests of my own that turned out to prove nothing,
+and the positive control that settles one of them.</p>
 <a class="back" href="../../">&larr; chaperone</a>
 
 <h2>The object in question</h2>
@@ -139,10 +141,13 @@ abolishes an interface whether that segment is a hallucination or a genuine bind
 so the result carries no information by itself &mdash; it has no null. The decisive case is
 in section 3 of this very page: <b>PDB 6TJT contains VEGF-C residues 225&ndash;227 and nothing
 else of VEGF-C</b>, bound in the neuropilin-2 b1 pocket at 1.31&nbsp;&#8491;. Every residue of
-that crystallised, published interaction sits <i>inside</i> the segment this test deletes. Run
-the tail test on it and it returns the maximum possible veto signal against a true positive.
-A test that rejects a known-real interaction cannot reject anything. What the re-fold does
-establish is <b>where</b> the interface is, which is worth knowing and is not a verdict.
+that crystallised, published interaction sits <i>inside</i> the segment this test deletes.
+<b>I have now run the tail test on it</b> &mdash; same pipeline, same gate &mdash; and it
+vetoes the crystal structure <b>0 of 15</b>, with no model within 13&nbsp;&#8491; of the
+gate. That is <a href="#control">section&nbsp;4</a>. A test that returns the maximum
+rejection signal against a 1.31&nbsp;&#8491; published interaction cannot reject anything.
+What the re-fold does establish is <b>where</b> the interface is, which is worth knowing
+and is not a verdict.
 </div>
 
 <figure>
@@ -178,6 +183,33 @@ whether the disulfide-tethered C-propeptide occludes the tail in the pro-form is
 my precursor model shows it exposed, but its tail pLDDT is 41.4, too low to quote.</p>
 
 <h2>3. What the solved structure actually says</h2>
+<p>First, what the Protein Data Bank contains. Human VEGF-C appears in <b>six</b> entries, and
+they divide cleanly: five hold the domain and stop at residue <b>215</b>, and one holds the
+tail and nothing else.</p>
+
+<table>
+<tr><th>entry</th><th>method</th><th>resolution</th><th>VEGF-C residues</th><th>&nbsp;</th></tr>
+<tr><td>2X1W</td><td>X-ray</td><td class="num">2.7 &#8491;</td><td class="num">112&ndash;215</td><td>domain, no tail</td></tr>
+<tr><td>2X1X</td><td>X-ray</td><td class="num">3.1 &#8491;</td><td class="num">112&ndash;215</td><td>domain, no tail</td></tr>
+<tr><td>4BSK</td><td>X-ray</td><td class="num">4.2 &#8491;</td><td class="num">103&ndash;215</td><td>domain, no tail</td></tr>
+<tr><td>21EI</td><td>cryo-EM</td><td class="num">3.3 &#8491;</td><td class="num">103&ndash;215</td><td>domain, no tail</td></tr>
+<tr><td>21ES</td><td>cryo-EM</td><td class="num">3.3 &#8491;</td><td class="num">103&ndash;215</td><td>domain, no tail</td></tr>
+<tr><td><b>6TJT</b></td><td>X-ray</td><td class="num live">1.31 &#8491;</td>
+    <td class="num live">223&ndash;227</td><td>tail, no domain</td></tr>
+</table>
+
+<p class="note" style="margin-top:14px"><b>No entry contains both.</b> The tail is absent
+from every structure of the domain because the domain constructs end at 215 &mdash; 2X1W&rsquo;s
+deposited sequence is literally VEGF-C 112&ndash;215 followed by a His<sub>6</sub> tag &mdash;
+and 6TJT is a capped synthetic pentapeptide, sequence <code>XSIIRR</code>, with no VEGF-C
+domain in the crystal at all. Two fields cut the molecule two different ways: structural
+biology took the receptor-binding core, and the neuropilin field took the five-residue motif.
+&ldquo;Tail attached to domain&rdquo; fell in the gap. The AlphaFold3 template search says the
+same thing independently &mdash; of the four partner templates it returned, the two that
+appear to reach past 215 are <b>VEGF-A</b>, a different protein aligned onto the query, so
+neither carries any information about VEGF-C 216&ndash;227.
+<a href="vegfc_pdb_coverage.json">The full table is published beside this page.</a></p>
+
 <p><b>PDB 6TJT</b>, 1.31&nbsp;&#8491;, is the neuropilin-2 b1 domain holding VEGF-C
 Ile225-Arg226-Arg227 by the <i>C-end rule</i>. Its VEGF-C component is literally three
 residues. The free Arg227 carboxylate is hydrogen bonded to the Ser349 / Thr352 / Tyr356
@@ -234,6 +266,130 @@ C-terminus and a symmetry-aware search finds it in no pocket &mdash; zero partne
 within 4.5&nbsp;&#8491;, crystal neighbours included. Quoting its burial as &ldquo;0%&rdquo;
 beside 6TJT&rsquo;s would read as a weak interaction instead of none, so it is excluded.</p>
 
+<h2 id="control">4. The positive control: run the same test on the crystallised interaction</h2>
+<p>Section&nbsp;1 retracts the tail test on an argument &mdash; that a deletion has no null,
+so it would veto a true positive too. That is a prediction, and it is testable. 6TJT is a
+real interaction involving only residues inside the deleted span, so I folded
+<b>neuropilin&#8209;2 b1 + VEGF&#8209;C</b> through the identical pipeline and applied the
+identical gate. If the test is a valid veto it must not fire here.</p>
+
+<p>Three arms, because the deletion quietly changed two things at once. Cutting the partner to
+104 residues also removed <b>six template alignment positions</b> that fall in the deleted
+span, so the original two-arm design confounded the residues with the templates. Templates are
+now sliced by query index exactly as the MSA is sliced by column:</p>
+
+<table>
+<tr><th>arm</th><th>partner</th><th>templates</th><th>what it isolates</th></tr>
+<tr><td>112&ndash;227</td><td>116 aa</td><td class="num">4 entries, 407 positions</td>
+    <td>can AlphaFold3 recover 6TJT at all?</td></tr>
+<tr><td>112&ndash;227 tmpl&#8209;matched</td><td>116 aa</td><td class="num">4 entries, 401 positions</td>
+    <td>against the cut arm: the twelve residues, nothing else</td></tr>
+<tr><td>112&ndash;215</td><td>104 aa</td><td class="num">4 entries, 401 positions</td>
+    <td>the deletion</td></tr>
+</table>
+<p style="margin-top:12px">All three read one MSA; the three receptor chains are
+byte&#8209;identical; the cut partner is exactly the full partner&rsquo;s first 104 residues;
+and the two template&#8209;matched arms carry identical template sets. 3 seeds &times; 5
+samples each.</p>
+
+<table style="margin-top:20px">
+<tr><th>&nbsp;</th><th>112&ndash;227</th><th>112&ndash;227 tmpl&#8209;matched</th>
+    <th>112&ndash;215 (tail deleted)</th></tr>
+<tr><td>interface PAE, best model</td><td class="num live">1.90 &#8491;</td>
+    <td class="num live">1.90 &#8491;</td><td class="num dead">17.10 &#8491;</td></tr>
+<tr><td>interface PAE, median</td><td class="num">2.10</td><td class="num">2.10</td>
+    <td class="num">21.80</td></tr>
+<tr><td>ipTM, median</td><td class="num">0.42</td><td class="num">0.43</td>
+    <td class="num">0.13</td></tr>
+<tr><td>interface contacts, median</td><td class="num">18</td><td class="num">18</td>
+    <td class="num">26</td></tr>
+<tr><td><b>models clearing the 3.76&nbsp;&#8491; gate</b></td>
+    <td class="num live"><b>15 of 15</b></td><td class="num live"><b>15 of 15</b></td>
+    <td class="num dead"><b>0 of 15</b></td></tr>
+<tr><td>of the crystal&rsquo;s 11 CendR pocket residues, contacted</td>
+    <td class="num">10&ndash;11</td><td class="num">10&ndash;11</td>
+    <td class="num dead">0</td></tr>
+</table>
+
+<p class="note kill" style="margin-top:16px"><b>The tail test vetoes a 1.31&nbsp;&#8491;
+crystal structure, 0 of 15, with no model anywhere near the gate.</b> This is the measurement
+the retraction in section&nbsp;1 predicted. A test that returns the maximum possible rejection
+signal against a published, crystallised, 1.31&nbsp;&#8491; interaction cannot reject
+anything. It is a localiser &mdash; it says the interface lives in the deleted segment &mdash;
+and nothing more.</p>
+
+<p><b>The twelve residues account for the whole swing.</b> The template&#8209;matched arm and
+the cut arm differ in the twelve residues and nothing else, and they are 15 of 15 against 0 of
+15. The six template positions are worth nothing: 1.90&nbsp;&#8491; best in both full arms,
+placement median 1.17 against 1.38.</p>
+
+<p class="note"><b>Contact count is not evidence of an interface, and this is the clean
+demonstration.</b> The truncated arm makes <i>more</i> contacts than the true complex
+&mdash; median 26 against 18, range 19&ndash;33 against 15&ndash;30 &mdash; at an interface
+PAE of 17&ndash;24 and ipTM 0.13. A 104-residue domain tumbling against a receptor touches
+plenty of it. Only the PAE separates a real interface from a chain resting on a surface.</p>
+
+<h3>Did AlphaFold3 actually find the pocket, or just score well?</h3>
+<p>Interface PAE says the model is confident; it does not say the model is right. So, the
+measurement that section&nbsp;3 should have used in the first place: superpose the
+model&rsquo;s <b>receptor</b> onto the crystal receptor, carry the peptide by that same
+transform, and measure where it lands. <b>The peptide is never fitted to itself</b> &mdash;
+that was the error retracted in section&nbsp;3, and this is its replacement.</p>
+
+<p>The null was computed and the threshold fixed <i>before</i> the fold finished: every
+3&#8209;residue window on the NRP2 b1 domain itself &mdash; a peptide that is present but not
+in the CendR pocket. Across <b>157</b> windows the median is <b>25.64&nbsp;&#8491;</b> and the
+single closest is <b>9.23&nbsp;&#8491;</b>; none is under 2&nbsp;&#8491;. The pre-registered
+threshold was <b>2.0&nbsp;&#8491;</b>, below the null&rsquo;s 5th percentile of 10.91.</p>
+
+<table>
+<tr><th>&nbsp;</th><th>112&ndash;227</th><th>112&ndash;227 tmpl&#8209;matched</th><th>null (n=157)</th></tr>
+<tr><td>tripeptide placement, best</td><td class="num live">0.88 &#8491;</td>
+    <td class="num live">0.89 &#8491;</td><td class="num">9.23</td></tr>
+<tr><td>median</td><td class="num">1.17</td><td class="num">1.38</td><td class="num">25.64</td></tr>
+<tr><td>worst</td><td class="num">2.50</td><td class="num">2.57</td><td class="num">48.12</td></tr>
+<tr><td>models under the pre-registered 2.0&nbsp;&#8491;</td><td class="num">12 of 15</td>
+    <td class="num">12 of 15</td><td class="num">0 of 157</td></tr>
+</table>
+
+<p style="margin-top:14px">The <i>worst</i> model of fifteen beats the <i>closest</i> of 157
+null windows by 3.7&times;. Ten or eleven of the crystal&rsquo;s eleven CendR pocket residues
+are contacted by every model in both arms. AlphaFold3 found the real site, and the twelve
+residues are what let it.</p>
+
+<figure>
+<img src="nrp2_control.png" alt="Four-panel NRP2 positive control figure">
+<figcaption><b>The positive control.</b> <b>a</b>, interface PAE per model across five arms.
+<b>b</b>, gate clearance &mdash; the crystallised interaction is vetoed 0 of 15 when its tail
+is deleted, exactly as the candidate is. <b>c</b>, placement of the modelled
+Ile225-Arg226-Arg227 against the crystal, on a log axis, with the pre-registered threshold and
+the null band for a peptide that is present but not in the pocket. <b>d</b>, which of the
+crystal&rsquo;s eleven CendR pocket residues the models contact; ten are contacted by every
+model of both arms, and the one that flips is Asn354 &mdash; which in the crystal itself is the
+most marginal contact of the eleven, 4.06&nbsp;&#8491; from the nearest peptide atom when the
+cutoff is 4.5 and every other pocket residue is between 2.50 and 3.93.</figcaption>
+</figure>
+
+<figure>
+<img src="nrp2_render/nrp2_whole.png" alt="VEGF-C model reaching into the NRP2 b1 pocket">
+<figcaption><b>What the model built, in the crystal&rsquo;s frame.</b> Blue, the AlphaFold3
+VEGF-C 112&ndash;227 domain; its C-terminal tail leaves the cystine-knot core and crosses into
+the neuropilin-2 b1 domain (grey, CendR pocket residues in green). Orange is the
+model&rsquo;s Ile225-Arg226-Arg227, grey sticks the crystal&rsquo;s. <b>No structure in the
+PDB contains this picture</b> &mdash; the blue domain and the orange tail have never been
+solved in one entry. Deleting twelve residues removes the entire orange segment, which is why
+the test cannot distinguish a real interface from an invented one.</figcaption>
+</figure>
+
+<figure>
+<img src="nrp2_render/nrp2_pocket.png" alt="Close view of the CendR pocket, model on crystal">
+<figcaption><b>The CendR pocket, model on crystal.</b> Same two structures, zoomed to the
+pocket. The receptor is superposed; the peptides are not. Backbone placement 0.88&nbsp;&#8491;
+for this model; the arginine side chains differ in rotamer, which the backbone metric does not
+reward. <a href="nrp2_render/">Both coordinate files are published beside this page</a>,
+already in the shared frame.</figcaption>
+</figure>
+
 <h2>The verdict</h2>
 <p>The pair stays <b>confirmed</b>, with a caveat, and the caveat is not the tail.</p>
 <p>What holds: the construct-arm result, re-derived from the raw AlphaFold3 outputs
@@ -243,6 +399,15 @@ creates that terminus, so the cell really does release a molecule ending Arg226-
 the fact that this terminus is a crystallised binding element in 6TJT. Nothing here refutes
 the pair, and the two things I previously offered as refutation and as support were both
 null-free and are retracted above.</p>
+
+<p>What the positive control added: the retraction of the tail test is no longer an argument
+about nulls, it is a measurement. The same pipeline, run on a 1.31&nbsp;&#8491; crystallised
+interaction, vetoes it <b>0 of 15</b>. The same pipeline also <i>recovers</i> that interaction
+when the tail is present &mdash; 15 of 15 through the gate, the tripeptide placed within
+<b>1.17&nbsp;&#8491;</b> of the crystal against a null median of 25.64, and ten or eleven of
+the eleven CendR pocket residues contacted by every model. So AlphaFold3 can find this class
+of interaction, it needed the twelve residues to do it, and deleting them destroys a real
+interface exactly as readily as an invented one.</p>
 
 <p class="note kill"><b>The caveat: the pocket is promiscuous, and this is measured.</b>
 Across <b>255</b> MRGPRF co-fold structures from every arm of the project, <b>96</b> place
@@ -279,9 +444,15 @@ nulls I had not run.</p>
 <a href="tailtest_fold_check.json">fold check</a>
 <a href="cendr_vs_mrgprf.json">cendr_vs_mrgprf.json</a>
 <a href="vegfc_tail_accessibility.json">tail accessibility</a>
+<a href="nrp2_control.json">nrp2_control.json</a>
+<a href="nrp2_placement_null.json">placement null</a>
+<a href="vegfc_pdb_coverage.json">PDB coverage</a>
 <p style="margin:12px 0 0">Scripts 97&ndash;103 in <code>structural_modelling/scripts/</code>;
-aligned coordinates and the null in <a href="cendr_aligned/">cendr_aligned/</a>. Solved structures
-6TJT, 4QDQ, 2X1W, 2X1X, 4BSK. Published 2026-12-06; the veto and the RMSD claim retracted the
-same day after an audit that re-derived every number on this page from the source files.</p>
+the positive control is scripts 104&ndash;107. Aligned coordinates and the tripeptide null in
+<a href="cendr_aligned/">cendr_aligned/</a>; the control&rsquo;s coordinates in
+<a href="nrp2_render/">nrp2_render/</a>. Solved structures 6TJT, 4QDQ, 2X1W, 2X1X, 4BSK.
+Published 2026-12-06; the veto and the RMSD claim retracted the same day after an audit that
+re-derived every number on this page from the source files. The positive control that
+confirms the first retraction by measurement was added 2026-12-07.</p>
 </footer>
 </div>

@@ -1,0 +1,71 @@
+{
+ "question": "Does any solved structure hold the VEGF-C domain together with its C-terminal tail?",
+ "source": "PDBe SIFTS best_structures for UniProt P49767 (VEGFC_HUMAN, 419 aa), fetched 2026-12-07",
+ "uniprot": "P49767",
+ "processing": {
+  "SIGNAL": "1-31",
+  "PROPEP_N": "32-111",
+  "CHAIN_mature_VHD": "112-227",
+  "PROPEP_C": "228-419"
+ },
+ "cendr_binding_element": "225-227 (Ile-Arg-Arg), free C-terminus created by the convertase cut after R227",
+ "entries": {
+  "21EI": {
+   "method": "Electron Microscopy",
+   "resolution": 3.3,
+   "unp_start": 103,
+   "unp_end": 215,
+   "n_chains": 4
+  },
+  "21ES": {
+   "method": "Electron Microscopy",
+   "resolution": 3.3,
+   "unp_start": 103,
+   "unp_end": 215,
+   "n_chains": 4
+  },
+  "4BSK": {
+   "method": "X-ray diffraction",
+   "resolution": 4.201,
+   "unp_start": 103,
+   "unp_end": 215,
+   "n_chains": 1
+  },
+  "2X1W": {
+   "method": "X-ray diffraction",
+   "resolution": 2.7,
+   "unp_start": 112,
+   "unp_end": 215,
+   "n_chains": 4
+  },
+  "2X1X": {
+   "method": "X-ray diffraction",
+   "resolution": 3.1,
+   "unp_start": 112,
+   "unp_end": 215,
+   "n_chains": 1
+  },
+  "6TJT": {
+   "method": "X-ray diffraction",
+   "resolution": 1.31,
+   "unp_start": 223,
+   "unp_end": 227,
+   "n_chains": 2
+  }
+ },
+ "answer": {
+  "n_entries_with_human_vegfc": 6,
+  "entries_with_the_domain": [
+   "21EI",
+   "21ES",
+   "4BSK",
+   "2X1W",
+   "2X1X"
+  ],
+  "all_domain_entries_end_at": 215,
+  "only_entry_containing_216_227": "6TJT",
+  "6TJT_content": "a capped synthetic pentapeptide, SEQRES XSIIRR = P49767 223-227, three residues (225-227) ordered; it contains no VEGF-C domain at all",
+  "n_entries_with_both_domain_and_tail": 0
+ },
+ "template_search_note": "The alphafast template search on the 112-227 query returned four partner templates. 2X1X covers 112-215 and 2XV7 covers 112-212, both VEGF-C. The two that appear to reach further -- 4KZN to 216 and 6T9D to 220 -- are VEGF-A (P15692), a different protein aligned onto the VEGF-C query, so neither carries information about VEGF-C residues 216-227."
+}
