@@ -1,0 +1,137 @@
+[
+ {
+  "name": "mrgprf_1to1",
+  "note": "MRGPRF + one VEGF-C 112-227 (the published hit)",
+  "source": "results/tailtest_out/TAILTEST_MRGPRF__VEGFC_112-227/seed-2_sample-0/TAILTEST_MRGPRF__VEGFC_112-227_seed-2_sample-0_model.cif",
+  "model": "seed-2_sample-0",
+  "chains": {
+   "R": 343,
+   "V": 116
+  }
+ },
+ {
+  "name": "mrgprf_2to1",
+  "note": "MRGPRF + two VEGF-C 112-227 (the 2:1 assembly)",
+  "source": "results/dimerpep_out/ASM_MRGPRF__VEGFC_112-227_x2/seed-1_sample-2/ASM_MRGPRF__VEGFC_112-227_x2_seed-1_sample-2_model.cif",
+  "model": "seed-1_sample-2",
+  "chains": {
+   "R": 343,
+   "V": 116,
+   "W": 116
+  }
+ },
+ {
+  "name": "vegfc_dimer",
+  "note": "the VEGF-C homodimer alone",
+  "source": "results/dimerpep_out/ASM_VEGFC_112-227_x2/seed-1_sample-2/ASM_VEGFC_112-227_x2_seed-1_sample-2_model.cif",
+  "model": "seed-1_sample-2",
+  "chains": {
+   "V": 116,
+   "W": 116
+  }
+ },
+ {
+  "name": "peptide_b7",
+  "note": "MRGPRF + the free 12-mer DVYRQVHSIIRR",
+  "source": "results/dimerpep_out/PEP_MRGPRF__tail_msa/seed-1_sample-0/PEP_MRGPRF__tail_msa_seed-1_sample-0_model.cif",
+  "model": "seed-1_sample-0",
+  "chains": {
+   "R": 343,
+   "P": 12
+  }
+ },
+ {
+  "name": "ensemble_tail",
+  "note": "all fifteen models, tail present",
+  "source": "results/tailtest_out/TAILTEST_MRGPRF__VEGFC_112-227",
+  "traces": 15,
+  "trace_chains": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "g",
+   "h",
+   "i",
+   "j",
+   "k",
+   "l",
+   "m",
+   "n",
+   "o"
+  ]
+ },
+ {
+  "name": "ensemble_cut",
+  "note": "all fifteen models, tail deleted",
+  "source": "results/tailtest_out/TAILTEST_MRGPRF__VEGFC_112-215",
+  "traces": 15,
+  "trace_chains": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "g",
+   "h",
+   "i",
+   "j",
+   "k",
+   "l",
+   "m",
+   "n",
+   "o"
+  ]
+ },
+ {
+  "name": "6TJT_crystal_pocket_and_tripeptide",
+  "note": "CendR overlay, 6TJT frame",
+  "source": "cendr_aligned/6TJT_crystal_pocket_and_tripeptide.pdb",
+  "chains": null
+ },
+ {
+  "name": "model_best_seed-1_sample-4_rmsd0.17",
+  "note": "CendR overlay, 6TJT frame",
+  "source": "cendr_aligned/model_best_seed-1_sample-4_rmsd0.17.pdb",
+  "chains": null
+ },
+ {
+  "name": "model_median_seed-3_sample-0_rmsd0.87",
+  "note": "CendR overlay, 6TJT frame",
+  "source": "cendr_aligned/model_median_seed-3_sample-0_rmsd0.87.pdb",
+  "chains": null
+ },
+ {
+  "name": "model_worst_seed-1_sample-3_rmsd0.93",
+  "note": "CendR overlay, 6TJT frame",
+  "source": "cendr_aligned/model_worst_seed-1_sample-3_rmsd0.93.pdb",
+  "chains": null
+ },
+ {
+  "name": "null1_B34_GVA_rmsd0.68",
+  "note": "CendR overlay, 6TJT frame",
+  "source": "cendr_aligned/null1_B34_GVA_rmsd0.68.pdb",
+  "chains": null
+ },
+ {
+  "name": "null2_B91_SFA_rmsd0.76",
+  "note": "CendR overlay, 6TJT frame",
+  "source": "cendr_aligned/null2_B91_SFA_rmsd0.76.pdb",
+  "chains": null
+ },
+ {
+  "name": "null3_A428_RVT_rmsd0.86",
+  "note": "CendR overlay, 6TJT frame",
+  "source": "cendr_aligned/null3_A428_RVT_rmsd0.86.pdb",
+  "chains": null
+ },
+ {
+  "name": "ref_6TJT_IRR",
+  "note": "CendR overlay, 6TJT frame",
+  "source": "cendr_aligned/ref_6TJT_IRR.pdb",
+  "chains": null
+ }
+]

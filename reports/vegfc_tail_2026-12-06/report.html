@@ -1,76 +1,48 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Does VEGF-C reach MRGPRF through its furin-released C-terminal tail? The models, the controls that fail, and the ones that do not.">
 <title>The VEGF-C tail &mdash; chaperone</title>
+<link rel="stylesheet" href="../assets/chaperone.css">
 <style>
-:root{--bg:#000;--surface:#0c0c0c;--rule:#242428;--ink:#f2f2f4;--mut:#8b8b93;--acc:#2166AC;
-      --warm:#c98f2e;--bad:#b2182b;--good:#2a9d5c}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:46px 22px 70px}
-h1{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
-.tag{color:var(--mut);margin:0 0 10px}
-.back{display:inline-block;color:var(--acc);text-decoration:none;font-size:13px;margin:0 0 26px}
-h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
-  margin:38px 0 10px;font-weight:600}
-p{max-width:74ch}
-a{color:var(--acc)}
-code{background:var(--surface);padding:1px 5px;border-radius:3px;font-size:13px}
-table{border-collapse:collapse;font-size:13px;margin:10px 0 0;width:100%}
-td,th{border-bottom:1px solid var(--rule);padding:6px 14px 6px 0;text-align:left;
-  vertical-align:top}
-th{color:var(--mut);font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
-.num{font-variant-numeric:tabular-nums}
-.dead{color:var(--bad);font-weight:600}
-.live{color:var(--good);font-weight:600}
-h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--ink)}
-.v3d-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
-.v3d-bar button{background:#141418;color:var(--mut);border:1px solid var(--rule);
-  border-radius:3px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
-.v3d-bar button:hover{color:var(--ink);border-color:#3a3a42}
-.v3d-bar button.on{background:#1d2a3a;color:var(--ink);border-color:var(--acc)}
-.v3d-bar button.v{font-style:italic}
-.v3d-bar button.v.on{background:#2a2419;border-color:var(--warm);color:var(--ink)}
-.v3d-sep{flex:1}
-.v3d-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:11.5px;
-  color:var(--mut)}
-.v3d-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;
-  vertical-align:-1px}
-#v3d canvas{outline:none}
-.v3d-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  color:var(--mut);font-size:13px}
-.svgscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.svgscroll svg{min-width:730px}
-ol.refs{max-width:78ch;font-size:13.5px;color:var(--mut);line-height:1.62;
-  padding-left:20px;margin:10px 0 0}
-ol.refs li{margin:0 0 11px}
-ol.refs b{color:var(--ink)}
-figure{margin:16px 0 0;background:var(--surface);border:1px solid var(--rule);padding:12px}
-figure img{display:block;width:100%;background:#fff;border:1px solid var(--rule);padding:8px}
-figure svg{display:block;width:100%;height:auto}
-figcaption{color:var(--mut);font-size:12px;margin-top:10px;line-height:1.55;max-width:76ch}
-figcaption b{color:var(--ink)}
-.note{border-left:2px solid var(--acc);padding:2px 0 2px 13px;margin:16px 0;color:var(--mut);
-  font-size:13.5px;line-height:1.6}
-.note b{color:var(--ink)}
-.note.warn{border-left-color:var(--warm)}
-.note.kill{border-left-color:var(--bad)}
-.ret{border:1px solid var(--bad);background:#140809;padding:13px 16px;margin:16px 0;
-  color:var(--mut);font-size:13.5px;line-height:1.6}
-.ret b{color:#e8a0a8}
-footer{color:var(--mut);font-size:13px;margin-top:46px;border-top:1px solid var(--rule);
-  padding-top:18px}
-footer a{margin-right:14px}
-@media(max-width:620px){table,tr,td{display:block;width:auto}
-  tr{border-bottom:1px solid var(--rule);padding:8px 0}th{display:none}}
+/* page-local only: the processing schematic and the bespoke multi-structure viewer
+   further down, which carries toggles the shared viewer does not have */
+.tag{color:var(--ink-2);max-width:62ch}
+.v3d-bar{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule);
+  background:var(--surface-2)}
+.v3d-bar button{appearance:none;background:none;border:0;
+  border-right:1px solid var(--rule-2);font-family:var(--sans);font-size:11.5px;
+  color:var(--ink-3);padding:11px 14px;cursor:pointer;letter-spacing:.02em}
+.v3d-bar button:hover{color:var(--ink);background:var(--surface)}
+.v3d-bar button.on{color:var(--ink);background:var(--surface);
+  box-shadow:inset 0 2px 0 var(--acc)}
+.v3d-sep{width:14px;border-right:1px solid var(--rule-2)}
+.v3d-key{display:flex;flex-wrap:wrap;gap:14px;padding:11px 16px;
+  border-top:1px solid var(--rule-2);font-size:10.5px;color:var(--ink-3);
+  text-transform:uppercase;letter-spacing:.05em}
+.v3d-key i{display:inline-block;width:16px;height:3px;margin-right:6px;vertical-align:2px}
+#v3d-fig{padding:0}
+#v3d-fig figcaption{padding:12px 16px;margin-top:0;border-top:1px solid var(--rule-2)}
 </style>
-<div class="wrap">
+</head>
+<body>
+<header class="mast"><div class="wrap">
 <h1>The VEGF-C tail</h1>
 <p class="tag">One hit, forty receptor contacts, thirty-one of them from twelve residues.
 What that does and does not tell you &mdash; including three tests of my own that turned out
-to prove nothing, two corrections to this page, and the controls that settle them.</p>
-<a class="back" href="../../">&larr; chaperone</a>
+to prove nothing, three corrections to this page, and the controls that settle them.</p>
+<div class="strip">
+  <div><b>216&ndash;227</b><span>the segment</span></div>
+  <div><b>31 of 40</b><span>receptor contacts from it</span></div>
+  <div><b>15</b><span>models per arm</span></div>
+  <div><b>0.00</b><span>shared with the dimer face</span></div>
+  <div><a class="back" href="../../">&larr; chaperone</a></div>
+</div>
+</div></header>
+
+<section><div class="wrap">
 
 <h2>The object in question</h2>
 <figure>
@@ -181,13 +153,27 @@ surfaces for both arms, 3 seeds &times; 5 samples. Contacts in the truncated arm
 35-residue consensus surface collapses to 2.</figcaption>
 </figure>
 
-<figure>
-<img src="ensemble_side_by_side.png" alt="All fifteen models of each arm, superposed">
-<figcaption><b>All fifteen models of each arm, superposed on the receptor.</b> One alignment
-and one camera for both panels, so the comparison is not about framing. Left, with the tail:
-every model places the partner in the same groove. Right, tail deleted: the partner drifts
-over the whole extracellular face with no agreement between samples.</figcaption>
-</figure>
+<div class="shell" data-viewer data-sync>
+  <div class="duo">
+    <div class="pane" data-src="structures/ensemble_tail.pdb" data-badge="tail present"
+      data-sub="15 models"
+      data-chains='{"R":{"label":"MRGPRF","colour":"--rec"},"a":{"label":"model 1","colour":"--lig","kind":"trace"},"b":{"label":"model 2","colour":"--lig","kind":"trace"},"c":{"label":"model 3","colour":"--lig","kind":"trace"},"d":{"label":"model 4","colour":"--lig","kind":"trace"},"e":{"label":"model 5","colour":"--lig","kind":"trace"},"f":{"label":"model 6","colour":"--lig","kind":"trace"},"g":{"label":"model 7","colour":"--lig","kind":"trace"},"h":{"label":"model 8","colour":"--lig","kind":"trace"},"i":{"label":"model 9","colour":"--lig","kind":"trace"},"j":{"label":"model 10","colour":"--lig","kind":"trace"},"k":{"label":"model 11","colour":"--lig","kind":"trace"},"l":{"label":"model 12","colour":"--lig","kind":"trace"},"m":{"label":"model 13","colour":"--lig","kind":"trace"},"n":{"label":"model 14","colour":"--lig","kind":"trace"},"o":{"label":"model 15","colour":"--lig","kind":"trace"}}'
+      data-zoom='{"chain":"R"}'
+    ></div>
+    <div class="pane" data-src="structures/ensemble_cut.pdb" data-badge="tail deleted"
+      data-sub="15 models"
+      data-chains='{"R":{"label":"MRGPRF","colour":"--rec"},"a":{"label":"model 1","colour":"--dead","kind":"trace"},"b":{"label":"model 2","colour":"--dead","kind":"trace"},"c":{"label":"model 3","colour":"--dead","kind":"trace"},"d":{"label":"model 4","colour":"--dead","kind":"trace"},"e":{"label":"model 5","colour":"--dead","kind":"trace"},"f":{"label":"model 6","colour":"--dead","kind":"trace"},"g":{"label":"model 7","colour":"--dead","kind":"trace"},"h":{"label":"model 8","colour":"--dead","kind":"trace"},"i":{"label":"model 9","colour":"--dead","kind":"trace"},"j":{"label":"model 10","colour":"--dead","kind":"trace"},"k":{"label":"model 11","colour":"--dead","kind":"trace"},"l":{"label":"model 12","colour":"--dead","kind":"trace"},"m":{"label":"model 13","colour":"--dead","kind":"trace"},"n":{"label":"model 14","colour":"--dead","kind":"trace"},"o":{"label":"model 15","colour":"--dead","kind":"trace"}}'
+      data-zoom='{"chain":"R"}'
+    ></div>
+  </div>
+  <div class="ctrls">
+    <div class="sp"></div>
+    <button data-a="spin" aria-pressed="true">spin</button>
+    <button data-a="reset">recentre</button>
+  </div>
+  <div class="legendrow"><div class="legend"><span><i style="background:var(--rec)"></i>MRGPRF</span><span><i style="background:var(--lig)"></i>VEGF-C 112&ndash;227, C&alpha; trace</span><span><i style="background:var(--dead)"></i>VEGF-C 112&ndash;215, C&alpha; trace</span></div></div>
+  <div class="vcap"><b>All fifteen models of each arm, superposed on the receptor.</b> Each model was placed by its <i>receptor</i> alone and its partner carried along, so the spread you see is the result and not an alignment. Both halves share one camera, so the comparison is never about framing. Left, with the tail: every model puts the partner in the same groove. Right, tail deleted: the partner drifts over the whole extracellular face. Drag to turn, scroll to zoom, hover to name a residue.</div>
+</div>
 
 <h2>2. Is the tail there on the real secreted protein?</h2>
 <p>Yes, and this part does not depend on any model. The proprotein convertase cut after
@@ -407,18 +393,29 @@ crystal reference, the best/median/worst models, and three arbitrary tripeptides
 RMSD in the filename.</figcaption>
 </figure>
 
-<figure>
-<img src="cendr_comparison.png" alt="The CendR pocket in 6TJT beside the MRGPRF model">
-<figcaption><b>The two pockets, for orientation only.</b> Left, neuropilin-2 b1 holding
-VEGF-C 225&ndash;227 at 1.31&nbsp;&#8491;; the terminal carboxylate (sphere) is 96.7% buried,
-and six residues account for all of that burial &mdash; the eleven shown are the
-4.5&nbsp;&#8491; lining of the whole tripeptide, five of which sit 6.8&ndash;9.9&nbsp;&#8491;
-from the carboxylate and contact only the arginine side chain. The 96.7% is also copy-specific:
-the crystal&rsquo;s other copy gives 98.5%. Right, the MRGPRF model, carboxylate burial median
-62.6% over fifteen models with individual values from 0.0% to 89.0%, and 0 to 21 pocket
-residues contacted (median 14; one model engages nothing). Treat this as a picture of two
-sites, not as a measurement comparing them.</figcaption>
-</figure>
+<div class="shell" data-viewer>
+  <div class="duo">
+    <div class="pane" data-src="cendr_aligned/6TJT_crystal_pocket_and_tripeptide.pdb" data-badge="6TJT crystal"
+      data-sub="1.31 &#8491;"
+      data-chains='{"A":{"label":"neuropilin-2 b1","colour":"--rec"},"D":{"label":"VEGF-C 225-227","colour":"--contact","kind":"peptide"}}'
+    ></div>
+    <div class="pane" data-src="structures/mrgprf_1to1.pdb" data-badge="MRGPRF model"
+      data-sub="AlphaFold3"
+      data-chains='{"R":{"label":"MRGPRF","colour":"--rec"},"V":{"label":"VEGF-C 112-227","colour":"--lig"}}'
+      data-highlight='{"chain":"V","resi":[105,106,107,108,109,110,111,112,113,114,115,116],"colour":"--contact","label":"216-227 tail"}'
+      data-zoom='{"chain":"R"}'
+    ></div>
+  </div>
+  <div class="ctrls">
+    <button data-v="complex" aria-pressed="true">cartoon</button>
+    <button data-v="surface" aria-pressed="false">surface</button>
+    <div class="sp"></div>
+    <button data-a="spin" aria-pressed="true">spin</button>
+    <button data-a="reset">recentre</button>
+  </div>
+  <div class="legendrow"><div class="legend"><span><i style="background:var(--rec)"></i>receptor</span><span><i style="background:var(--lig)"></i>VEGF-C core</span><span><i style="background:var(--contact)"></i>the C-terminal tail</span></div></div>
+  <div class="vcap"><b>The two sites, for orientation only.</b> Left, neuropilin-2 b1 holding VEGF-C 225&ndash;227 at 1.31&nbsp;&#8491;; the terminal carboxylate is 96.7% buried, and six residues account for all of that burial. Right, the MRGPRF model, carboxylate burial median 62.6% over fifteen models with individual values from 0.0% to 89.0%. These are two different measurements on two different kinds of evidence &mdash; a 1.31&nbsp;&#8491; crystal and a prediction &mdash; so read this as a picture of two sites, not as a comparison between them.</div>
+</div>
 
 <p class="note"><b>4QDQ contains the sequence but not the interaction.</b> It is listed as
 carrying VEGF-C 223&ndash;227, but the peptide is <i>fused</i> to the construct&rsquo;s own
@@ -530,25 +527,25 @@ most marginal contact of the eleven, 4.06&nbsp;&#8491; from the nearest peptide 
 cutoff is 4.5 and every other pocket residue is between 2.50 and 3.93.</figcaption>
 </figure>
 
-<figure>
-<img src="nrp2_render/nrp2_whole.png" alt="VEGF-C model reaching into the NRP2 b1 pocket">
-<figcaption><b>What the model built, in the crystal&rsquo;s frame.</b> Blue, the AlphaFold3
-VEGF-C 112&ndash;227 domain; its C-terminal tail leaves the cystine-knot core and crosses into
-the neuropilin-2 b1 domain (grey, CendR pocket residues in green). Orange is the
-model&rsquo;s Ile225-Arg226-Arg227, grey sticks the crystal&rsquo;s. <b>No structure in the
-PDB contains this picture</b> &mdash; the blue domain and the orange tail have never been
-solved in one entry. Deleting twelve residues removes the entire orange segment, which is why
-the test cannot distinguish a real interface from an invented one.</figcaption>
-</figure>
+<div class="shell" data-viewer>
+  <div class="solo">
+    <div class="pane" data-src="nrp2_render/af3_model_in_6TJT_frame.pdb" data-badge="the model in the crystal frame"
+      data-chains='{"A":{"label":"neuropilin-2 b1","colour":"--inert"},"B":{"label":"VEGF-C 112-227","colour":"--rec"}}'
+      data-highlight='{"chain":"B","resi":[114,115,116],"colour":"--contact","label":"Ile225-Arg226-Arg227"}'
+    ></div>
+  </div>
+  <div class="ctrls">
+    <button data-v="complex" aria-pressed="true">cartoon</button>
+    <button data-v="surface" aria-pressed="false">surface</button>
+    <div class="sp"></div>
+    <button data-a="spin" aria-pressed="true">spin</button>
+    <button data-a="reset">recentre</button>
+  </div>
+  <div class="legendrow"><div class="legend"><span><i style="background:var(--inert)"></i>neuropilin-2 b1</span><span><i style="background:var(--rec)"></i>VEGF-C 112&ndash;227</span><span><i style="background:var(--contact)"></i>Ile225-Arg226-Arg227</span></div></div>
+  <div class="vcap"><b>What the model built, in the crystal&rsquo;s frame.</b> The VEGF-C domain&rsquo;s C-terminal tail leaves the cystine-knot core and crosses into the neuropilin-2 b1 domain. <b>No structure in the PDB contains this picture</b> &mdash; the domain and the tail have never been solved in one entry. Deleting twelve residues removes the entire orange segment, which is why that test cannot tell a real interface from an invented one.</div>
+</div>
 
-<figure>
-<img src="nrp2_render/nrp2_pocket.png" alt="Close view of the CendR pocket, model on crystal">
-<figcaption><b>The CendR pocket, model on crystal.</b> Same two structures, zoomed to the
-pocket. The receptor is superposed; the peptides are not. Backbone placement 0.88&nbsp;&#8491;
-for this model; the arginine side chains differ in rotamer, which the backbone metric does not
-reward. <a href="nrp2_render/">Both coordinate files are published beside this page</a>,
-already in the shared frame.</figcaption>
-</figure>
+<p class="note"><b>The same two structures, zoomed.</b> Backbone placement 0.88&nbsp;&#8491; for this model; the arginine side chains differ in rotamer, which the backbone metric does not reward. Use the viewer below to go into the pocket, or take <a href="nrp2_render/">the coordinate files</a>, already in the shared frame.</p>
 
 <h3>Turn it yourself</h3>
 <p>Everything below is in the <b>6TJT crystal frame</b>. Each model was placed by superposing
@@ -638,6 +635,43 @@ Cys137&ndash;Cys165. Split by register, 3 of 15 tests on mis-registered
 models reach p&nbsp;&lt;&nbsp;0.05 against 1 of 13 on correctly registered
 ones &mdash; the nominal rate. A model that built the wrong dimer has no real dimerisation
 face to be on.</p>
+
+
+<div class="shell" data-viewer data-sync>
+  <div class="duo">
+    <div class="pane" data-src="structures/mrgprf_2to1.pdb" data-badge="2:1 assembly"
+      data-sub="MRGPRF + two VEGF-C"
+      data-chains='{"R":{"label":"MRGPRF","colour":"--rec"},"V":{"label":"VEGF-C, the copy MRGPRF binds","colour":"--lig"},"W":{"label":"VEGF-C, the sibling protomer","colour":"--inert"}}'
+      data-highlight='{"chain":"V","resi":[105,106,107,108,109,110,111,112,113,114,115,116],"colour":"--contact","label":"216-227 tail"}'
+      data-zoom='{"chain":"R"}'></div>
+    <div class="pane" data-src="structures/vegfc_dimer.pdb" data-badge="the dimer alone"
+      data-sub="no receptor"
+      data-chains='{"V":{"label":"VEGF-C copy 1","colour":"--lig"},"W":{"label":"VEGF-C copy 2","colour":"--inert"}}'
+      data-highlight='{"chain":"V","resi":[105,106,107,108,109,110,111,112,113,114,115,116],"colour":"--contact","label":"216-227 tail"}'></div>
+  </div>
+  <div class="ctrls">
+    <button data-v="complex" aria-pressed="true">cartoon</button>
+    <button data-v="surface" aria-pressed="false">surface</button>
+    <div class="sp"></div>
+    <button data-a="spin" aria-pressed="true">spin</button>
+    <button data-a="reset">recentre</button>
+  </div>
+  <div class="legendrow"><div class="legend">
+    <span><i style="background:var(--rec)"></i>MRGPRF</span>
+    <span><i style="background:var(--lig)"></i>the VEGF-C copy it binds</span>
+    <span><i style="background:var(--inert)"></i>the sibling protomer</span>
+    <span><i style="background:var(--contact)"></i>the 216&ndash;227 tail</span>
+  </div></div>
+  <div class="vcap"><b>The physiological assembly, turnable.</b> Left, MRGPRF with the
+  VEGF-C homodimer; right, the same dimer with no receptor, as the matched baseline. These
+  are two separate folds; the baseline is placed in the assembly's frame by its <i>bound</i>
+  protomer alone, and the sibling carried along, so that both halves can share one camera.
+  The sibling lands 1.94&nbsp;&#197; from where the assembly puts it without ever being
+  fitted there &mdash; that agreement is the measurement, not the alignment. Turn it to see
+  the two things the panels below measure: the
+  orange tail of one protomer reaching the receptor, and the receptor sitting away from the
+  face the two protomers bury in each other. Hover any residue to name it.</div>
+</div>
 
 <h3>The isolated twelve-mer: not supported</h3>
 <p>The second request was the one with a product at the end of it &mdash; if
@@ -841,7 +875,10 @@ confirms the first retraction by measurement was added 2026-12-07.</p>
 </footer>
 </div>
 
+</section>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
+<script src="../assets/structure-viewer.js"></script>
 <script>
 // Interactive version of the positive control. Every structure here is already in the
 // 6TJT frame -- 107_nrp2_render.py superposed each model's RECEPTOR on the crystal's and
@@ -973,8 +1010,9 @@ confirms the first retraction by measurement was added 2026-12-07.</p>
     document.querySelector('#v3d-bar button[data-v="pocketview"]').classList.add('on');
   }).catch(err => {
     load.textContent = 'could not load the structures (' + err.message +
-      '); the still images above show the same thing.';
+      '); the coordinate files are linked above.';
   });
 })();
 </script>
-
+</body>
+</html>
