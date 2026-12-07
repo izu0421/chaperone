@@ -13,7 +13,6 @@
   --prec:#7FD99F;      /* where a ligand binds in a solved structure */
   --fold:#D98FC0;      /* the same molecule as a solved structure folds it */
   --ok:#2E8B57; --bad:#B2182B;
-  --spa:#8FC3F0;       /* spatial evidence: a separate axis from the structural verdict */
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -101,7 +100,6 @@ h2:first-child{margin-top:0}
 footer{color:var(--mut);font-size:12px;padding:28px 0 50px}
 code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12px}
 
-
 /* the per-pair page: one entry, every axis, nothing to click between */
 .pcol{display:grid;grid-template-columns:1fr 390px;gap:22px;margin:24px 0 0;align-items:start}
 @media(max-width:980px){.pcol{grid-template-columns:1fr}}
@@ -123,6 +121,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 .stage{position:static !important}
 </style>
 <link rel="stylesheet" href="../../assets/spatial-evidence.css">
+<link rel="stylesheet" href="../../assets/assembly.css">
 
 <div class="mast"><div class="wrap">
 <h1>GPR158 + NMS <span class="tag t-protein-tentative">tentative</span></h1><p class="sub">One pair from the chaperone screen, with every axis of evidence on it: the modelled interface, the solved structures it can be read against, and an independent spatial measurement across 65 cell-level Visium HD sections. The two verdicts are reported separately because they disagree. <a href="../index.html" style="color:#8fc3f0">all hits</a> &middot; <a href="../../../" style="color:#8fc3f0">chaperone</a></p>
@@ -139,7 +138,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 </div>
 </div></div>
 
-<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="GPR132_CCL11.html">&#8592; GPR132 + CCL11</a><a class="sib" href="GPR37_MST1.html">GPR37 + MST1 &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Tentative on a 57-contact ectodomain interface at ipTM 0.56; NMS is at the detection floor, never detected.</p>
+<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="GPR132_CCL11.html">&#8592; GPR132 + CCL11</a><a class="sib" href="GPR37_MST1.html">GPR37 + MST1 &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="assembly" aria-pressed="true">assembly</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="asmbar"></div><div class="asmnote" id="asmnote"></div><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Tentative on a 57-contact ectodomain interface at ipTM 0.56; NMS is at the detection floor, never detected.</p>
 <div class="card"><h3>structural verdict &middot; tentative</h3><div><p class="mini">survives, with one objection still standing</p><p><b>chaperone agent: confirmed novel</b> (low confidence, ipTM 0.56). NMS is a secreted brain neuropeptide (HPA "Predicted secreted proteins", secretome_location "Secreted in brain", function "regulation of circadian rhythms through autocrine and/or paracrine actions") and GPR158 is a brain/retina-enriched plasma-membrane GPCR ("Metabotropic glycine receptor", Cell membrane/Postsynaptic…</p></div></div>
 <div class="card"><h3>putative disease link &middot; GWAS Catalog</h3><div><p><b>GPR158</b> 8 genome-wide disease associations over 1 traits, best P 1e-40 (30 in all; 75% of mapped genes have fewer) — diverticular disease &nbsp;&middot;&nbsp; <b>NMS</b> no genome-wide disease association. Its 12 association(s) are molecular quantities, not illness &nbsp;&middot;&nbsp; <b>Both</b> associated with intelligence, but trait-count-matched random pairs share one just as often (2.12 expected, 2 observed over 14 pairs, P = 0.71), so this is not evidence for the pair</p></div></div>
 <div class="card"><h3>what the two axes say together</h3><div><p>The interface is extracellular, 55 of 57 contacts on the outer face, 2 in a transmembrane span, none cytoplasmic, with 153 partner residues involved, and ipTM 0.56 holds it at tentative. NMS is at the detection floor: meas_sections 0 with n_b <b>0</b>, so the transcript is in the matrix of every section and detected in no cell, while GPR158 itself is detected in 55 cells. That is measured and never found, so there is no distance here, and it is not evidence against the pair. The shared intelligence association is not support either, 2 observed against 2.12 expected over 14 trait-count-matched pairs, P = 0.71.</p><p class="tension">The structural axis gives an ectodomain interface that stays tentative at ipTM 0.56, and the spatial axis gives nothing, so the pair is untested on this corpus and not weakened by it. For it to be real, NMS has to be expressed in tissue this corpus can see and the 0.56 ipTM has to come up; GPR158's own disease signal, 8 associations at best P 1e-40 for diverticular disease, says nothing about the ligand.</p></div></div></div></div><footer><div>AlphaFold3 top-ranked model, unmodified &middot; contacts within 4.5 &#8491;
@@ -151,6 +150,7 @@ loads at a time</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 <script src="../../assets/spatial-evidence.js"></script>
+<script src="../../assets/assembly.js"></script>
 <script>
 const FIXD = s => String(s || '').replace(/((?:href|src)=")((?:\.\.\/)+)/g, '$1../$2');
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -269,7 +269,8 @@ function setComplexOption(job, key){
 }
 const FOLD_COLOURS = ['#D98FC0', '#A98BE0', '#F0A07A', '#7FC8E8', '#E8D27F'];
 const state = {surface: true, topology: true, axis: true, precedent: true,
-               ligandfold: true, receptor: true, partner: true, spin: false};
+               ligandfold: true, assembly: true, receptor: true, partner: true,
+               spin: false};
 let V = null, loading = null;
 
 function metric(m){
@@ -399,6 +400,7 @@ function paint(){
   }
   precedentStyle();
   ligandFoldStyle();
+  asmStyle();
   V.render();
 }
 
@@ -706,6 +708,8 @@ function select(job){
                   document.getElementById('spat'), i, draw);
   })(0);
 
+  asmRender(job);
+
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';
 
@@ -723,6 +727,7 @@ function select(job){
     precModel = null;
     foldModels = {};
     complexModels = {};
+    asmReset();
     subunitColour = new Map();
     // clicking the gold partner in the stage centres it with its solved copies
     V.setClickable({chain: m.ligand_chain}, true, () => focusPartner());

@@ -13,7 +13,6 @@
   --prec:#7FD99F;      /* where a ligand binds in a solved structure */
   --fold:#D98FC0;      /* the same molecule as a solved structure folds it */
   --ok:#2E8B57; --bad:#B2182B;
-  --spa:#8FC3F0;       /* spatial evidence: a separate axis from the structural verdict */
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -101,7 +100,6 @@ h2:first-child{margin-top:0}
 footer{color:var(--mut);font-size:12px;padding:28px 0 50px}
 code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12px}
 
-
 /* the per-pair page: one entry, every axis, nothing to click between */
 .pcol{display:grid;grid-template-columns:1fr 390px;gap:22px;margin:24px 0 0;align-items:start}
 @media(max-width:980px){.pcol{grid-template-columns:1fr}}
@@ -123,6 +121,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 .stage{position:static !important}
 </style>
 <link rel="stylesheet" href="../../assets/spatial-evidence.css">
+<link rel="stylesheet" href="../../assets/assembly.css">
 
 <div class="mast"><div class="wrap">
 <h1>GPR26 + GABA <span class="tag t-ligand-confirmed">confirmed</span></h1><p class="sub">One pair from the chaperone screen, with every axis of evidence on it: the modelled interface, the solved structures it can be read against, and an independent spatial measurement across 65 cell-level Visium HD sections. The two verdicts are reported separately because they disagree. <a href="../index.html" style="color:#8fc3f0">all hits</a> &middot; <a href="../../../" style="color:#8fc3f0">chaperone</a></p>
@@ -139,7 +138,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 </div>
 </div></div>
 
-<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="GPR85_DBH.html">&#8592; GPR85 + Noradrenaline</a><a class="sib" href="GPR153_DBH.html">GPR153 + Noradrenaline &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Clears both gates at ipTM 0.92, and all three proxies measure farther than their depth-matched nulls.</p>
+<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="GPR85_DBH.html">&#8592; GPR85 + Noradrenaline</a><a class="sib" href="GPR153_DBH.html">GPR153 + Noradrenaline &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="assembly" aria-pressed="true">assembly</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="asmbar"></div><div class="asmnote" id="asmnote"></div><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Clears both gates at ipTM 0.92, and all three proxies measure farther than their depth-matched nulls.</p>
 <div class="card"><h3>structural verdict &middot; confirmed</h3><div><p class="mini">held against every control the arm applies</p><p><b>Clears both calibrated gates.</b> ipTM 0.92 (cut 0.89) and ligand pLDDT 81.1 (cut 71.80), with the ligand 0.99 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.</p><p style="color:#d8bd93">Caveat: The receptor's pocket also scores for related metabolites. Carried as a caveat, not a rejection: a promiscuous orthosteric pocket is a property of the receptor.</p></div></div>
 <div class="card"><h3>putative disease link &middot; GWAS Catalog</h3><div><p><b>GPR26</b> 3 genome-wide disease associations over 3 traits, best P 7e-18 (19 in all; 66% of mapped genes have fewer) — Graves disease; acute myeloid leukemia; metabolic dysfunction-associated steatotic liver disease, type 2 diabetes mellitus</p></div></div>
 <div class="card"><h3>what the two axes say together</h3><div><p>GABA clears both calibrated gates, ipTM <b>0.92</b> against a 0.89 cut and ligand pLDDT 81.1 against 71.80, with the ligand 0.99 enclosed, no clash, all 11 contacts transmembrane and none cytoplasmic. No solved reference for the pose and no solved copy of the partner, so the call rests on two cuts fitted on 16 receptors with a known ligand against 189 non-binding pairs. GABA has no transcript, so proxies stand in, marking the source cell's capacity and never release, and all three measure farther than their nulls: GAD1 at ratio_depth 1.14 over 17 sections, SLC32A1 at 1.25 over 14, GAD2 at 1.26 over 13, detected in 64, 10 and 11 cells. GAD1 is epithelial to epithelial and both neuronal proxies neuron to neuron, so all three are within-type distances.</p><p class="tension">The verdict is ligand-confirmed and all three spatial reads are above 1, at 1.14, 1.25 and 1.26, which is no evidence against the pair, since the distance axis does not discriminate in either direction on this corpus. For the pair to be real a GABA source would have to sit beside a cell that expresses GPR26, and 7 detected receptor cells over 13 to 17 measurable sections of 65 cannot show that.</p></div></div></div></div><footer><div>AlphaFold3 top-ranked model, unmodified &middot; contacts within 4.5 &#8491;
@@ -151,6 +150,7 @@ loads at a time</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 <script src="../../assets/spatial-evidence.js"></script>
+<script src="../../assets/assembly.js"></script>
 <script>
 const FIXD = s => String(s || '').replace(/((?:href|src)=")((?:\.\.\/)+)/g, '$1../$2');
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -269,7 +269,8 @@ function setComplexOption(job, key){
 }
 const FOLD_COLOURS = ['#D98FC0', '#A98BE0', '#F0A07A', '#7FC8E8', '#E8D27F'];
 const state = {surface: true, topology: true, axis: true, precedent: true,
-               ligandfold: true, receptor: true, partner: true, spin: false};
+               ligandfold: true, assembly: true, receptor: true, partner: true,
+               spin: false};
 let V = null, loading = null;
 
 function metric(m){
@@ -399,6 +400,7 @@ function paint(){
   }
   precedentStyle();
   ligandFoldStyle();
+  asmStyle();
   V.render();
 }
 
@@ -706,6 +708,8 @@ function select(job){
                   document.getElementById('spat'), i, draw);
   })(0);
 
+  asmRender(job);
+
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';
 
@@ -723,6 +727,7 @@ function select(job){
     precModel = null;
     foldModels = {};
     complexModels = {};
+    asmReset();
     subunitColour = new Map();
     // clicking the gold partner in the stage centres it with its solved copies
     V.setClickable({chain: m.ligand_chain}, true, () => focusPartner());

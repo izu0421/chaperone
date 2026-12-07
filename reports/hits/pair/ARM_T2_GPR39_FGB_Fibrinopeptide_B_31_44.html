@@ -13,7 +13,6 @@
   --prec:#7FD99F;      /* where a ligand binds in a solved structure */
   --fold:#D98FC0;      /* the same molecule as a solved structure folds it */
   --ok:#2E8B57; --bad:#B2182B;
-  --spa:#8FC3F0;       /* spatial evidence: a separate axis from the structural verdict */
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -101,7 +100,6 @@ h2:first-child{margin-top:0}
 footer{color:var(--mut);font-size:12px;padding:28px 0 50px}
 code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12px}
 
-
 /* the per-pair page: one entry, every axis, nothing to click between */
 .pcol{display:grid;grid-template-columns:1fr 390px;gap:22px;margin:24px 0 0;align-items:start}
 @media(max-width:980px){.pcol{grid-template-columns:1fr}}
@@ -123,6 +121,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 .stage{position:static !important}
 </style>
 <link rel="stylesheet" href="../../assets/spatial-evidence.css">
+<link rel="stylesheet" href="../../assets/assembly.css">
 
 <div class="mast"><div class="wrap">
 <h1>GPR39 + FGB <span class="tag t-protein-rejected">rejected</span></h1><p class="sub">One pair from the chaperone screen, with every axis of evidence on it: the modelled interface, the solved structures it can be read against, and an independent spatial measurement across 65 cell-level Visium HD sections. The two verdicts are reported separately because they disagree. <a href="../index.html" style="color:#8fc3f0">all hits</a> &middot; <a href="../../../" style="color:#8fc3f0">chaperone</a></p>
@@ -139,7 +138,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 </div>
 </div></div>
 
-<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="ARM_T1_GPR65_CCL23_CCL23_27_99_48_120.html">&#8592; GPR65 + CCL23</a><a class="sib" href="ARM_T2_GPR45_CCK_Cholecystokinin_8_96_103.html">GPR45 + CCK &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Rejected on the same cytoplasmic topology as FGA; the genes sit farther apart than their depth-matched null, ratio_depth 1.42.</p>
+<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="ARM_T1_GPR65_CCL23_CCL23_27_99_48_120.html">&#8592; GPR65 + CCL23</a><a class="sib" href="ARM_T2_GPR45_CCK_Cholecystokinin_8_96_103.html">GPR45 + CCK &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="assembly" aria-pressed="true">assembly</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="asmbar"></div><div class="asmnote" id="asmnote"></div><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Rejected on the same cytoplasmic topology as FGA; the genes sit farther apart than their depth-matched null, ratio_depth 1.42.</p>
 <div class="card"><h3>structural verdict &middot; rejected</h3><div><p class="mini">the arm found a reason not to believe it</p><p><b>Construct arm, vetoed on topology.</b> As Fibrinopeptide B it reaches 2.93 Å across three seeds and beats both its precursor (5.02) and its decoy (18.16) — so the molecule test passes. But all 22 receptor contacts sit on the cytoplasmic side (17 annotated cytoplasmic, 5 transmembrane, 0 extracellular) and none reaches the outer half of the membrane (mean position 0.20 on a 0–1 axis from the cytoplasmic face to the extracellular one). A secreted peptide cannot bind there; a G protein does. The arm never asked where the interface was.</p></div></div>
 <div class="card"><h3>what the two axes say together</h3><div><p>Fibrinopeptide B at 14 residues reaches 2.93 Å across three seeds, ahead of its precursor at 5.02 Å and its decoy at 18.16 Å, and all 22 receptor contacts still lie on the inner side (0 extracellular, 5 transmembrane, 17 cytoplasmic), with the interface centred at 0.20 and frac_extracellular_half 0.0, so the pose occupies a G protein site. Spatially the two genes sit farther apart than their depth-matched null, <b>ratio_depth 1.42</b> across 25 measured sections and 16 studies with 2 sections closer and an observed 485.8 µm separation. FGB was detected in 12 cells against 275 for GPR39, and the typed subset puts both genes in epithelium (a_enr 2.41, b_enr 1.99), so that separation is a within-type measurement.</p><p class="tension">Structure and space point the same way and neither carries the verdict: the molecule test passes at 2.93 Å while the topology vetoes the pose at 0 extracellular contacts, and the depth-matched ratio of 1.42 only describes where the transcripts fall. Only 4 of 7 tissues have more than one study, and the per-tissue values run from 1.30 in kidney to 7.36 in breast, both of them tissues with more than one study, so one extreme value in a replicated tissue carries the spread.</p></div></div></div></div><footer><div>AlphaFold3 top-ranked model, unmodified &middot; contacts within 4.5 &#8491;
 &middot; topology from UniProt &middot; enclosure by Shrake-Rupley &middot;
@@ -150,6 +149,7 @@ loads at a time</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 <script src="../../assets/spatial-evidence.js"></script>
+<script src="../../assets/assembly.js"></script>
 <script>
 const FIXD = s => String(s || '').replace(/((?:href|src)=")((?:\.\.\/)+)/g, '$1../$2');
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -268,7 +268,8 @@ function setComplexOption(job, key){
 }
 const FOLD_COLOURS = ['#D98FC0', '#A98BE0', '#F0A07A', '#7FC8E8', '#E8D27F'];
 const state = {surface: true, topology: true, axis: true, precedent: true,
-               ligandfold: true, receptor: true, partner: true, spin: false};
+               ligandfold: true, assembly: true, receptor: true, partner: true,
+               spin: false};
 let V = null, loading = null;
 
 function metric(m){
@@ -398,6 +399,7 @@ function paint(){
   }
   precedentStyle();
   ligandFoldStyle();
+  asmStyle();
   V.render();
 }
 
@@ -705,6 +707,8 @@ function select(job){
                   document.getElementById('spat'), i, draw);
   })(0);
 
+  asmRender(job);
+
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';
 
@@ -722,6 +726,7 @@ function select(job){
     precModel = null;
     foldModels = {};
     complexModels = {};
+    asmReset();
     subunitColour = new Map();
     // clicking the gold partner in the stage centres it with its solved copies
     V.setClickable({chain: m.ligand_chain}, true, () => focusPartner());

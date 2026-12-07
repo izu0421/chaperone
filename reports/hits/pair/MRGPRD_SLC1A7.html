@@ -13,7 +13,6 @@
   --prec:#7FD99F;      /* where a ligand binds in a solved structure */
   --fold:#D98FC0;      /* the same molecule as a solved structure folds it */
   --ok:#2E8B57; --bad:#B2182B;
-  --spa:#8FC3F0;       /* spatial evidence: a separate axis from the structural verdict */
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -101,7 +100,6 @@ h2:first-child{margin-top:0}
 footer{color:var(--mut);font-size:12px;padding:28px 0 50px}
 code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12px}
 
-
 /* the per-pair page: one entry, every axis, nothing to click between */
 .pcol{display:grid;grid-template-columns:1fr 390px;gap:22px;margin:24px 0 0;align-items:start}
 @media(max-width:980px){.pcol{grid-template-columns:1fr}}
@@ -123,6 +121,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 .stage{position:static !important}
 </style>
 <link rel="stylesheet" href="../../assets/spatial-evidence.css">
+<link rel="stylesheet" href="../../assets/assembly.css">
 
 <div class="mast"><div class="wrap">
 <h1>MRGPRD + Glutamate <span class="tag t-ligand-undecided">undecided</span></h1><p class="sub">One pair from the chaperone screen, with every axis of evidence on it: the modelled interface, the solved structures it can be read against, and an independent spatial measurement across 65 cell-level Visium HD sections. The two verdicts are reported separately because they disagree. <a href="../index.html" style="color:#8fc3f0">all hits</a> &middot; <a href="../../../" style="color:#8fc3f0">chaperone</a></p>
@@ -139,7 +138,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 </div>
 </div></div>
 
-<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="GPR101_SLC1A2.html">&#8592; GPR101 + Glutamate</a><a class="sib" href="GPR151_SLC6A1.html">GPR151 + GABA &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Fold matches three of its own solved structures, confidence below both cuts, most glutamate proxies below the depth-matched null.</p>
+<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="GPR101_SLC1A2.html">&#8592; GPR101 + Glutamate</a><a class="sib" href="GPR151_SLC6A1.html">GPR151 + GABA &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="assembly" aria-pressed="true">assembly</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="asmbar"></div><div class="asmnote" id="asmnote"></div><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Fold matches three of its own solved structures, confidence below both cuts, most glutamate proxies below the depth-matched null.</p>
 <div class="card"><h3>structural verdict &middot; undecided</h3><div><p class="mini">novel, and nothing independent either supports or refutes it</p><p><b>Pose is clean, confidence falls short.</b> The ligand is 0.94 enclosed in the pocket with no clash and no cytoplasmic contact, but ipTM 0.87 against a cut of 0.89 and ligand pLDDT 71.6 against 71.80. Nothing refutes it; nothing yet supports it.</p></div></div>
 <div class="card"><h3>what the two axes say together</h3><div><p>The call is ligand-undecided on a near miss: ipTM 0.87 against a cut of 0.89 and ligand pLDDT <b>71.6</b> against 71.80, with the ligand 0.94 enclosed, no clash and no cytoplasmic contact. All 11 contacts are transmembrane and 0 are extracellular, and the receptor reads against three of its own solved structures at RMSD 1.41 (9DQJ), 1.45 (9DQH) and 1.53 (7Y14), so the receptor fold agrees with experiment while the ligand placement stays undecided. Glutamate has no transcript and is read through proxies that mark the source cell's capacity and never release: GOT2 gives ratio_depth 0.94 over 19 sections and 16 studies, GLS 0.99, SLC17A6 0.92 and SLC17A8 0.92 over 16 sections, and GOT1 1.08 with GLS2 1.08.</p><p class="tension">Most proxies sit below the depth-matched null, and that is no support for the pair, because in this corpus co-expression does not separate canonical ligand-receptor pairs from decoys better than abundance alone. The lowest value, SLC17A7 at ratio_depth 0.78, comes from 5 sections and 5 studies with SLC17A7 detected in 8 cells and MRGPRD in 8 over the measured corpus, and its cell-type block is 1 section and 1 study reading fibroblast to fibroblast, a within-type distance.</p></div></div></div></div><footer><div>AlphaFold3 top-ranked model, unmodified &middot; contacts within 4.5 &#8491;
 &middot; topology from UniProt &middot; enclosure by Shrake-Rupley &middot;
@@ -150,6 +149,7 @@ loads at a time</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 <script src="../../assets/spatial-evidence.js"></script>
+<script src="../../assets/assembly.js"></script>
 <script>
 const FIXD = s => String(s || '').replace(/((?:href|src)=")((?:\.\.\/)+)/g, '$1../$2');
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -268,7 +268,8 @@ function setComplexOption(job, key){
 }
 const FOLD_COLOURS = ['#D98FC0', '#A98BE0', '#F0A07A', '#7FC8E8', '#E8D27F'];
 const state = {surface: true, topology: true, axis: true, precedent: true,
-               ligandfold: true, receptor: true, partner: true, spin: false};
+               ligandfold: true, assembly: true, receptor: true, partner: true,
+               spin: false};
 let V = null, loading = null;
 
 function metric(m){
@@ -398,6 +399,7 @@ function paint(){
   }
   precedentStyle();
   ligandFoldStyle();
+  asmStyle();
   V.render();
 }
 
@@ -705,6 +707,8 @@ function select(job){
                   document.getElementById('spat'), i, draw);
   })(0);
 
+  asmRender(job);
+
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';
 
@@ -722,6 +726,7 @@ function select(job){
     precModel = null;
     foldModels = {};
     complexModels = {};
+    asmReset();
     subunitColour = new Map();
     // clicking the gold partner in the stage centres it with its solved copies
     V.setClickable({chain: m.ligand_chain}, true, () => focusPartner());

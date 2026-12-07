@@ -1,0 +1,146 @@
+{
+ "GPR158+NMS": {
+  "sections": 65,
+  "best_n_a": 4474,
+  "best_n_b": 12,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 4474 / 12"
+ },
+ "GPR22+DAGLA": {
+  "sections": 7,
+  "best_n_a": 1,
+  "best_n_b": 3635,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 1 / 3635"
+ },
+ "GPR22+DAGLB": {
+  "sections": 7,
+  "best_n_a": 1,
+  "best_n_b": 2901,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 1 / 2901"
+ },
+ "GPR22+DBH": {
+  "sections": 7,
+  "best_n_a": 1,
+  "best_n_b": 28,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 1 / 28"
+ },
+ "GPR22+SLC18A2": {
+  "sections": 7,
+  "best_n_a": 1,
+  "best_n_b": 227,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 1 / 227"
+ },
+ "GPR22+SLC6A2": {
+  "sections": 7,
+  "best_n_a": 1,
+  "best_n_b": 13,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 1 / 13"
+ },
+ "GPR22+TH": {
+  "sections": 7,
+  "best_n_a": 1,
+  "best_n_b": 350,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 1 / 350"
+ },
+ "GPR31+TDGF1": {
+  "sections": 7,
+  "best_n_a": 23,
+  "best_n_b": 4,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 23 / 4"
+ },
+ "GPR75+GLS": {
+  "sections": 7,
+  "best_n_a": 18,
+  "best_n_b": 5603,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 18 / 5603"
+ },
+ "GPR75+GLS2": {
+  "sections": 7,
+  "best_n_a": 18,
+  "best_n_b": 1673,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 18 / 1673"
+ },
+ "GPR75+GOT1": {
+  "sections": 7,
+  "best_n_a": 18,
+  "best_n_b": 4975,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 18 / 4975"
+ },
+ "GPR75+GOT2": {
+  "sections": 7,
+  "best_n_a": 18,
+  "best_n_b": 3724,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 18 / 3724"
+ },
+ "GPR75+SLC17A6": {
+  "sections": 7,
+  "best_n_a": 18,
+  "best_n_b": 1717,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 18 / 1717"
+ },
+ "GPR75+SLC17A7": {
+  "sections": 7,
+  "best_n_a": 18,
+  "best_n_b": 1639,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 18 / 1639"
+ },
+ "GPR75+SLC17A8": {
+  "sections": 7,
+  "best_n_a": 18,
+  "best_n_b": 492,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 18 / 492"
+ },
+ "MAS1L+TDGF1": {
+  "sections": 7,
+  "best_n_a": 0,
+  "best_n_b": 4,
+  "n_min_cells": 0,
+  "n_rated": 0,
+  "n_zero_obs": 0,
+  "why": "no section has 20+ positive cells on both sides; best reached 0 / 4"
+ }
+}

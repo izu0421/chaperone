@@ -177,3 +177,16 @@ ol.refs li{margin:0 0 9px;line-height:1.5}
   body{background:#fff;color:#000}
   .shell,.ctrls{display:none}
 }
+
+/* bullet lists in report prose: the reports carried none until the VEGF-C tail page
+   went to point form, so without this they render at the browser default 40px while
+   the page's own reference list sits at 22px. Matched to ol.refs, not to the default. */
+ul{padding-left:22px;margin:12px 0}
+ul li{margin:0 0 7px;line-height:1.62}
+ul li:last-child{margin-bottom:0}
+.note ul{margin:9px 0 0}
+.note ul li{margin:0 0 5px}
+/* .note.ret existed; bare .ret did not, so a retraction block outside a .note
+   rendered as plain body text with no warn rule. */
+.ret:not(.note){border-left:3px solid var(--warn);background:rgba(239,220,85,.055);
+     padding:12px 16px;margin:18px 0;max-width:var(--measure);border-radius:3px}

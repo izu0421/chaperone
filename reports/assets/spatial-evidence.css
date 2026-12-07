@@ -32,6 +32,29 @@
 .spat .floor{color:#d8bd93}
 .spat .scav{color:var(--mut);font-size:11px;padding:7px 14px 10px;
             border-top:1px solid var(--rule);max-width:84ch}
+/* --- the section itself ------------------------------------------------------------------
+   Two panels of the SAME points: where each gene is detected, and what the cells are. The
+   canvas carries no text but the scale bar; the labels and both keys are HTML, on the page's
+   own .key pattern (viewer_shell.html), so they read like the masthead legend. */
+.spat .spaplot{border-top:1px solid var(--rule);padding:0 0 2px}
+.spat .spagrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:2px 14px 0}
+.spat .spagrid.one{grid-template-columns:1fr;max-width:52ch}
+@media(max-width:700px){.spat .spagrid{grid-template-columns:1fr}}
+.spat .spapan{min-width:0}
+.spat .spalab{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);
+              margin:0 0 4px}
+.spat .spaplot canvas{display:block;width:100%;height:auto;background:#000;
+                      border:1px solid var(--rule)}
+.spat .spaplot .key{gap:4px 11px;margin:6px 0 0;font-size:11px}
+.spat .spaplot .key b{color:var(--ink);font-weight:400;margin-left:5px;
+                      font-variant-numeric:tabular-nums}
+/* a legend entry doubles as the control that draws its class alone: twelve categories are
+   past what colour can separate, so the reader needs a way to take one out of the pile */
+.spat .spaplot .key button{display:inline-flex;align-items:baseline;background:none;border:0;
+  padding:0;font:inherit;font-size:11px;color:var(--mut);cursor:pointer}
+.spat .spaplot .key button:hover{color:var(--ink)}
+.spat .spaplot .key button[aria-pressed="true"]{color:var(--ink)}
+.spat .spaplot .key button.off{opacity:.45}
 .spatbar{display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);background:var(--surface-2)}
 .spatbar button{background:none;border:0;border-right:1px solid var(--rule);color:var(--mut);
   padding:6px 10px;font:inherit;font-size:11px;cursor:pointer;font-variant-numeric:tabular-nums}

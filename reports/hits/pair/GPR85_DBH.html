@@ -13,7 +13,6 @@
   --prec:#7FD99F;      /* where a ligand binds in a solved structure */
   --fold:#D98FC0;      /* the same molecule as a solved structure folds it */
   --ok:#2E8B57; --bad:#B2182B;
-  --spa:#8FC3F0;       /* spatial evidence: a separate axis from the structural verdict */
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -101,7 +100,6 @@ h2:first-child{margin-top:0}
 footer{color:var(--mut);font-size:12px;padding:28px 0 50px}
 code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12px}
 
-
 /* the per-pair page: one entry, every axis, nothing to click between */
 .pcol{display:grid;grid-template-columns:1fr 390px;gap:22px;margin:24px 0 0;align-items:start}
 @media(max-width:980px){.pcol{grid-template-columns:1fr}}
@@ -123,6 +121,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 .stage{position:static !important}
 </style>
 <link rel="stylesheet" href="../../assets/spatial-evidence.css">
+<link rel="stylesheet" href="../../assets/assembly.css">
 
 <div class="mast"><div class="wrap">
 <h1>GPR85 + Noradrenaline <span class="tag t-ligand-confirmed">confirmed</span></h1><p class="sub">One pair from the chaperone screen, with every axis of evidence on it: the modelled interface, the solved structures it can be read against, and an independent spatial measurement across 65 cell-level Visium HD sections. The two verdicts are reported separately because they disagree. <a href="../index.html" style="color:#8fc3f0">all hits</a> &middot; <a href="../../../" style="color:#8fc3f0">chaperone</a></p>
@@ -139,7 +138,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 </div>
 </div></div>
 
-<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="GPR26_SLC1A1.html">&#8592; GPR26 + Glutamate</a><a class="sib" href="GPR26_SLC6A1.html">GPR26 + GABA &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Structure clears both calibrated gates while no noradrenaline proxy sits closer than the depth-matched null.</p>
+<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="GPR26_SLC1A1.html">&#8592; GPR26 + Glutamate</a><a class="sib" href="GPR26_SLC6A1.html">GPR26 + GABA &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="assembly" aria-pressed="true">assembly</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="asmbar"></div><div class="asmnote" id="asmnote"></div><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Structure clears both calibrated gates while no noradrenaline proxy sits closer than the depth-matched null.</p>
 <div class="card"><h3>structural verdict &middot; confirmed</h3><div><p class="mini">held against every control the arm applies</p><p><b>Clears both calibrated gates.</b> ipTM 0.93 (cut 0.89) and ligand pLDDT 79.9 (cut 71.80), with the ligand 0.97 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.</p><p style="color:#d8bd93">Caveat: The receptor's pocket also scores for related metabolites. Carried as a caveat, not a rejection: a promiscuous orthosteric pocket is a property of the receptor.</p></div></div>
 <div class="card"><h3>putative disease link &middot; GWAS Catalog</h3><div><p><b>GPR85</b> 1 genome-wide disease associations over 1 traits, best P 3e-08 (5 in all; 36% of mapped genes have fewer) — cholelithiasis</p></div></div>
 <div class="card"><h3>what the two axes say together</h3><div><p>The structural verdict is ligand-confirmed: ipTM 0.93 against a cut of 0.89 and ligand pLDDT 79.9 against 71.80, the ligand 0.97 enclosed, no clash and no cytoplasmic contact, on cuts fitted over 16 receptors of known ligand against 189 non-binding pairs. The interface is 14 contacts, 5 extracellular and 9 in the bundle, and there is no solved family precedent and no solved copy of the partner to read it against. Noradrenaline is measured through proxies that mark a source cell's capacity and never release: SLC18A2 over 47 sections and 30 studies gives ratio_depth 1.19, SLC6A2 <b>1.01</b> over 25 sections, TH 1.06 over 29, and DBH 1.12 over 8 sections.</p><p class="tension">The structure clears both calibrated gates while the spatial axis puts GPR85 no closer to a cell carrying noradrenaline synthesis or transport capacity than the depth-matched null, with proxies running from 1.01 to 1.19 and DBH itself detected in 4 cells over 8 sections and 5 studies. The caveat runs the same way: the pocket also scores related metabolites, so a confirmed pose does not pick noradrenaline out of its relatives, and the SLC6A2 link is epithelial to epithelial at a_enr 1.34 and b_enr 1.57, a within-type distance.</p></div></div></div></div><footer><div>AlphaFold3 top-ranked model, unmodified &middot; contacts within 4.5 &#8491;
@@ -151,6 +150,7 @@ loads at a time</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 <script src="../../assets/spatial-evidence.js"></script>
+<script src="../../assets/assembly.js"></script>
 <script>
 const FIXD = s => String(s || '').replace(/((?:href|src)=")((?:\.\.\/)+)/g, '$1../$2');
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -269,7 +269,8 @@ function setComplexOption(job, key){
 }
 const FOLD_COLOURS = ['#D98FC0', '#A98BE0', '#F0A07A', '#7FC8E8', '#E8D27F'];
 const state = {surface: true, topology: true, axis: true, precedent: true,
-               ligandfold: true, receptor: true, partner: true, spin: false};
+               ligandfold: true, assembly: true, receptor: true, partner: true,
+               spin: false};
 let V = null, loading = null;
 
 function metric(m){
@@ -399,6 +400,7 @@ function paint(){
   }
   precedentStyle();
   ligandFoldStyle();
+  asmStyle();
   V.render();
 }
 
@@ -706,6 +708,8 @@ function select(job){
                   document.getElementById('spat'), i, draw);
   })(0);
 
+  asmRender(job);
+
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';
 
@@ -723,6 +727,7 @@ function select(job){
     precModel = null;
     foldModels = {};
     complexModels = {};
+    asmReset();
     subunitColour = new Map();
     // clicking the gold partner in the stage centres it with its solved copies
     V.setClickable({chain: m.ligand_chain}, true, () => focusPartner());

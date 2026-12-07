@@ -1,0 +1,215 @@
+{
+ "ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227": {
+  "tested": true,
+  "partner_state": "covalent antiparallel homodimer, UniProt P49767 CHAIN 112-227",
+  "structures": [
+   {
+    "id": "asm_2to1",
+    "arm": "A1",
+    "job": "ASM_MRGPRF__VEGFC_112-227_x2",
+    "model": "seed-1_sample-2",
+    "label": "2:1 assembly",
+    "file": "s/ASM_MRGPRF_VEGFC_2to1.pdb",
+    "chains": {
+     "R": "MRGPRF",
+     "V": "VEGF-C, the protomer MRGPRF binds",
+     "W": "VEGF-C, the sibling protomer"
+    },
+    "residues": {
+     "R": 343,
+     "V": 116,
+     "W": 116
+    }
+   },
+   {
+    "id": "dimer",
+    "arm": "A3",
+    "job": "ASM_VEGFC_112-227_x2",
+    "model": "seed-1_sample-2",
+    "label": "dimer alone, no receptor",
+    "file": "s/ASM_MRGPRF_VEGFC_dimer.pdb",
+    "chains": {
+     "V": "VEGF-C protomer",
+     "W": "VEGF-C protomer"
+    },
+    "residues": {
+     "V": 116,
+     "W": 116
+    }
+   }
+  ],
+  "measured": {
+   "n_models": 15,
+   "dimer_vs_2X1W_rmsd": {
+    "in_assembly": {
+     "n": 15,
+     "min": 0.8,
+     "median": 0.95,
+     "max": 1.15
+    },
+    "alone": {
+     "n": 15,
+     "min": 0.79,
+     "median": 0.89,
+     "max": 0.98
+    }
+   },
+   "interchain_disulfides": {
+    "expected": [
+     [
+      156,
+      165
+     ],
+     [
+      165,
+      156
+     ]
+    ],
+    "in_assembly_n_models_with_both": 15,
+    "alone_n_models_with_both": 15
+   },
+   "receptor_footprint": {
+    "on_bound_protomer": {
+     "n": 15,
+     "min": 10,
+     "median": 17,
+     "max": 25
+    },
+    "of_which_tail": {
+     "n": 15,
+     "min": 1,
+     "median": 11,
+     "max": 12
+    },
+    "on_sibling": {
+     "n": 15,
+     "min": 0,
+     "median": 6,
+     "max": 12
+    },
+    "of_which_tail_on_sibling": {
+     "n": 15,
+     "min": 0,
+     "median": 0,
+     "max": 2
+    },
+    "tail_span": [
+     216,
+     227
+    ]
+   },
+   "dimerisation_face_overlap": {
+    "overlap_frac": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.5
+    },
+    "p_emp": {
+     "min": 0.0355,
+     "median": 1.0,
+     "max": 1.0
+    },
+    "n_tests": 26,
+    "n_below_0.05": 1,
+    "draws": 2000,
+    "null": "same-size contiguous surface patch, randomised walk over the surface still accessible with the sibling bound, both protomer orientations"
+   }
+  },
+  "why": "<b>The assembly, not the chain.</b> VEGF-C is secreted as a covalent antiparallel homodimer, so the 1:1 fold this entry is scored on is not the molecule a receptor meets &mdash; and a lone chain exposes every surface the real assembly buries, which is how a confident fold lands on a face that does not exist. Refolded as 1 MRGPRF + 2 VEGF-C 112&ndash;227 at the standard protocol, the homodimer builds 0.95 &#8491; from the 2X1W crystal dimer with both reciprocal Cys156&ndash;Cys165 bonds in 15 of 15 models (0.89 &#8491; with no receptor, so MRGPRF does not disturb it). MRGPRF engages <b>one</b> protomer: a median of 17 VEGF-C residues on the copy it binds, 11 of them in 216&ndash;227, against 6 residues and no tail residue on the sibling. Overlap with the dimerisation face is <b>0.00</b> (empirical p median 1.00, 1 of 26 tests under 0.05) against a within-structure null of same-size contiguous patches, 2,000 draws &mdash; so the receptor is not on the face the two protomers bury in each other. Interface PAE is deliberately not carried across from the 1:1 arm: it is conditioned on the whole complex folded, and ipTM rises with size, so the two are not comparable. Everything quoted here is measured inside one structure, where chain count cannot reach it. <a href=\"../vegfc_tail_2026-12-06/report.html#refolds\" style=\"color:#8fc3f0\">Section 5 of the write-up &rarr;</a>",
+  "frame": {
+   "why_here": "Both files are loaded into the same viewport as the pinned 1:1 hit model, so they are written already superposed. Done in Python with gemmi, not in the viewer: a client-side alignment is a second implementation of this and it would drift without saying so.",
+   "reference": {
+    "job": "ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227",
+    "file": "s/ARM_T1_MRGPRF__VEGFC__Vascular-endothelial-gro_112-227.pdb",
+    "chain": "A",
+    "what": "the pinned 1:1 hit model, written by 78 straight out of the AF3 CIF with no transform, so this frame is stable across 78 runs"
+   },
+   "files": [
+    {
+     "id": "asm_2to1",
+     "file": "s/ASM_MRGPRF_VEGFC_2to1.pdb",
+     "fitted": "its chain R (MRGPRF) onto the hit model's chain A (MRGPRF)",
+     "carried": [
+      "V",
+      "W"
+     ],
+     "in_words": "The receptor is fitted. The VEGF-C protomer MRGPRF binds (V) and the sibling (W) are carried by the receptor's transform and are never fitted to anything, so where they sit is a result."
+    },
+    {
+     "id": "dimer",
+     "file": "s/ASM_MRGPRF_VEGFC_dimer.pdb",
+     "fitted": "its chain V (the protomer MRGPRF binds) onto chain V of the already-placed asm_2to1 file",
+     "carried": [
+      "W"
+     ],
+     "in_words": "One protomer is fitted so the receptor-free baseline can share the camera. The sibling (W) is carried, so its agreement with the assembly's W is a measurement of the two folds against each other, not something the alignment arranged."
+    }
+   ],
+   "receptor_fit": {
+    "fitted": "asm_2to1 chain R onto hit chain A, CA, paired by residue number (identical sequence, identical numbering, asserted)",
+    "selection": "the seven UniProt transmembrane spans, meta.json tm_spans -- the same topology annotation the page's own veto runs on",
+    "n_atoms": 151,
+    "rmsd": 0.373,
+    "rmsd_all_ca": 15.88,
+    "n_all_ca": 343,
+    "why_not_all_ca": "A fit on all 343 CA lands at 13.5 A and pulls the helical bundle 5.5 A off its counterpart: MRGPRF's first ~44 residues are disordered in both folds (pLDDT 15-52, residue 1 alone 81 A out) and point different ways, so an all-atom fit chases them. The bundle is the frame. The 15.9 A over all CA is the tails disagreeing, which they do.",
+    "cross_check": {
+     "selection": "pLDDT >= 70 in both chains",
+     "n_atoms": 243,
+     "rmsd": 0.49,
+     "frame_disagreement_rmsd": 0.072,
+     "reading": "one annotation-based selection and one confidence-based one place the receptor in the same frame, so the frame is not an artefact of either choice"
+    },
+    "measured_from": "the published file, re-read from disk"
+   },
+   "carried_sibling_agreement": {
+    "is": "a MEASUREMENT, not an alignment: W is never fitted to anything",
+    "what": "after the dimer's V is fitted onto the assembly's V, how far the dimer's carried sibling lands from where the assembly puts its own",
+    "rmsd": 1.94,
+    "n_atoms": 116,
+    "fit_that_preceded_it": {
+     "fitted": "dimer chain V onto asm_2to1 chain V, all CA (the protomer is ordered end to end, min pLDDT 52, so no selection is needed)",
+     "n_atoms": 116,
+     "rmsd": 1.98,
+     "note": "two separate folds, so this does not go to zero; it goes to the difference between the two predictions"
+    },
+    "reading": "the receptor-free baseline reproduces the assembly's dimer to 1.94 A without being told where the second protomer goes, so the two folds agree about the dimer and one camera over both is showing structure, not framing"
+   },
+   "partner_placement": {
+    "is": "a MEASUREMENT, never fitted: both are in the receptor's frame",
+    "what": "where the 2:1 assembly puts the engaged VEGF-C protomer, against where the 1:1 fold this entry is scored on put its single VEGF-C",
+    "rmsd": 17.42,
+    "n_atoms": 116,
+    "centroid_offset": 9.78,
+    "protomer_fold_rmsd_self_fit": 2.58,
+    "tail_contacts_1to1": [
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227
+    ],
+    "tail_contacts_2to1": [
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227
+    ],
+    "reading": "EXPECT THE TWO VEGF-C BODIES NOT TO COINCIDE. The protomer itself folds the same (2.58 A on its own counterpart) and the interface is the 216-227 tail in both (10 tail residues on the receptor in the 1:1 fold, 12 in the assembly), but the body it hangs off sits 17.4 A away once the receptor carries a whole dimer. The overlay is not broken when they differ; that difference is the thing the 2:1 fold was run to see."
+   }
+  }
+ }
+}

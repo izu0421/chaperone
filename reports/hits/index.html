@@ -13,7 +13,6 @@
   --prec:#7FD99F;      /* where a ligand binds in a solved structure */
   --fold:#D98FC0;      /* the same molecule as a solved structure folds it */
   --ok:#2E8B57; --bad:#B2182B;
-  --spa:#8FC3F0;       /* spatial evidence: a separate axis from the structural verdict */
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -100,13 +99,13 @@ h2:first-child{margin-top:0}
 #foldbar .act{margin-left:auto;border-left:1px solid var(--rule)}
 footer{color:var(--mut);font-size:12px;padding:28px 0 50px}
 code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12px}
-
 </style>
 <link rel="stylesheet" href="../assets/spatial-evidence.css">
+<link rel="stylesheet" href="../assets/assembly.css">
 
 <div class="mast"><div class="wrap">
 <h1>Verification of protein–protein or protein–ligand interactions with the chaperone agent</h1>
-<p class="sub">An AlphaFold3 co-folding screen proposes that two molecules can sit together. That is a prediction, not an interaction, so every candidate is put to an agent that assembles orthogonal evidence from six databases and hands the judgement to fixed code — because an agent that both gathers evidence and rules on it will rationalise the hypothesis it was given. 73 protein pairs and 112 receptor–metabolite pairs were verified this way. A pair is kept only if it is unreported, if the partner is somewhere it could actually meet the receptor, and if the modelled interface is on the extracellular side of the membrane. Every entry carries the measurement that placed it. <a href="../../" style="color:#8fc3f0">chaperone</a> &middot; <a href="https://www.yizhouyu.com/humanspatialatlas/" style="color:#8fc3f0">Human Spatial Atlas</a>. Click one to load it.</p>
+<p class="sub"><a href="../../" style="color:#8fc3f0">chaperone</a> &middot; <a href="https://www.yizhouyu.com/humanspatialatlas/" style="color:#8fc3f0">Human Spatial Atlas</a></p>
 <div class="key">
   <span><i style="background:var(--tm)"></i>transmembrane</span>
   <span><i style="background:var(--ext)"></i>extracellular</span>
@@ -137,15 +136,18 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
         <button data-act="axis" aria-pressed="true">membrane axis</button>
         <button data-act="precedent" aria-pressed="true">known ligand</button>
         <button data-act="ligandfold" aria-pressed="true">solved partner</button>
+        <button data-act="assembly" aria-pressed="true">assembly</button>
         <button data-act="spin" aria-pressed="false">spin</button>
       </div>
       <div class="facts" id="facts"></div>
       <div class="precbar" id="precbar"></div>
       <p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p>
       <div class="precbar" id="foldbar"></div>
-      <p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p>
+      <div class="precbar" id="asmbar"></div>
+      <div class="asmnote" id="asmnote"></div>
       <div class="spatbar" id="spatbar"></div>
       <div class="spat" id="spat"></div>
+      <p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p>
     </div>
     <p class="note" id="groupnote"></p>
   </div>
@@ -160,6 +162,7 @@ loads at a time</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 <script src="../assets/spatial-evidence.js"></script>
+<script src="../assets/assembly.js"></script>
 <script>
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
@@ -277,7 +280,8 @@ function setComplexOption(job, key){
 }
 const FOLD_COLOURS = ['#D98FC0', '#A98BE0', '#F0A07A', '#7FC8E8', '#E8D27F'];
 const state = {surface: true, topology: true, axis: true, precedent: true,
-               ligandfold: true, receptor: true, partner: true, spin: false};
+               ligandfold: true, assembly: true, receptor: true, partner: true,
+               spin: false};
 let V = null, loading = null;
 
 function metric(m){
@@ -407,6 +411,7 @@ function paint(){
   }
   precedentStyle();
   ligandFoldStyle();
+  asmStyle();
   V.render();
 }
 
@@ -715,6 +720,8 @@ function select(job){
                   document.getElementById('spat'), i, draw);
   })(0);
 
+  asmRender(job);
+
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';
 
@@ -732,6 +739,7 @@ function select(job){
     precModel = null;
     foldModels = {};
     complexModels = {};
+    asmReset();
     subunitColour = new Map();
     // clicking the gold partner in the stage centres it with its solved copies
     V.setClickable({chain: m.ligand_chain}, true, () => focusPartner());

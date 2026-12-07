@@ -1,0 +1,58 @@
+/* The physiological-assembly panel: a third switchable overlay in the hit model's own
+   viewport, under #foldbar. Shared by the hits index and every per-pair page, so the two
+   cannot drift apart.
+
+   A pair with no assembly entry must render EXACTLY as it did before this panel existed.
+   assembly.js leaves both elements empty for such a pair, and the two :empty rules below
+   take them out of the flow -- without them the bar would show its 1px top rule and the
+   note its 20px of padding on 48 of 49 pairs.
+
+   Nothing here is coloured as pass or fail. The panel's claim is about WHERE the receptor
+   sits, and a receptor that did land on the dimerisation face would be reported in exactly
+   the same slot, with the same styling, as one that did not. */
+:root{--asm:#9D8DF1;}
+
+#asmbar:empty,#asmnote:empty{display:none}
+#asmbar button[aria-pressed="true"]{box-shadow:inset 0 2px 0 var(--asm)}
+#asmbar .act{margin-left:auto;border-left:1px solid var(--rule)}
+
+.asmnote{border-top:1px solid var(--rule);background:var(--surface)}
+.asmnote .ahd{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;padding:9px 14px 7px}
+.asmnote .ahd b{font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+                color:var(--asm)}
+.asmnote .ahd span{color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+
+/* the four numbers the result rests on, in the slot under the bar */
+.asmnote .anum{display:grid;grid-template-columns:repeat(4,1fr);
+               border-top:1px solid var(--rule);font-size:11px}
+.asmnote .anum>div{padding:7px 11px;border-right:1px solid var(--rule)}
+.asmnote .anum>div:last-child{border-right:0}
+@media(max-width:700px){.asmnote .anum{grid-template-columns:repeat(2,1fr)}}
+.asmnote .anum span{display:block;color:var(--mut);font-size:10px;letter-spacing:.04em;
+                    text-transform:uppercase}
+.asmnote .anum b{font-size:14px;font-variant-numeric:tabular-nums}
+.asmnote .anum u{display:block;text-decoration:none;color:var(--mut);font-size:10px;
+                 font-variant-numeric:tabular-nums}
+.asmnote .nil{color:var(--asm)}        /* nothing in common: the panel's own result */
+.asmnote .warn{color:#d8bd93}          /* some of the footprint IS on the buried face */
+
+.asmnote .arow{display:flex;gap:9px;padding:7px 14px;border-top:1px solid var(--rule);
+               font-size:11px;align-items:baseline}
+.asmnote .arow>i{flex:0 0 78px;color:var(--mut);font-style:normal;font-size:10px;
+                 letter-spacing:.04em;text-transform:uppercase;padding-top:1px}
+.asmnote .arow>div{flex:1 1 auto;color:var(--mut);font-variant-numeric:tabular-nums}
+
+/* one chip per chain: the swatch is the colour it is drawn in, so the legend and the
+   viewport cannot disagree about which molecule is which */
+.asmnote .achip{display:inline-block;margin:0 5px 3px 0;padding:1px 7px;border-radius:9px;
+                background:var(--surface-2);border:1px solid var(--rule);white-space:nowrap;
+                color:var(--mut)}
+.asmnote .achip i{display:inline-block;width:9px;height:9px;border-radius:2px;
+                  margin-right:5px;vertical-align:-1px}
+.asmnote .achip b{color:var(--ink);font-weight:400}
+.asmnote .achip u{text-decoration:none;color:var(--mut)}
+
+.asmnote .refused{color:#d8bd93}
+.asmnote .awhy{color:var(--mut);font-size:11px;padding:8px 14px 11px;margin:0;
+               border-top:1px solid var(--rule);max-width:84ch}
+.asmnote .awhy b{color:var(--ink);font-weight:600}
