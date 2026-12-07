@@ -1,0 +1,778 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPR26 + Glutamate &middot; chaperone</title>
+<style>
+:root{
+  --bg:#000; --surface:#000; --surface-2:#0c0c0c; --rule:#242428;
+  --ink:#f2f2f4; --mut:#8b8b93;
+  --tm:#2166AC;        /* transmembrane: where an orthosteric ligand belongs */
+  --ext:#6A8FB5;       /* extracellular */
+  --cyt:#B2182B;       /* cytoplasmic: the wrong side of the membrane */
+  --lig:#E8C547;       /* the partner itself */
+  --prec:#7FD99F;      /* where a ligand binds in a solved structure */
+  --fold:#D98FC0;      /* the same molecule as a solved structure folds it */
+  --ok:#2E8B57; --bad:#B2182B;
+  --spa:#8FC3F0;       /* spatial evidence: a separate axis from the structural verdict */
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.mast{background:var(--surface);border-bottom:1px solid var(--rule);padding:22px 20px 16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:72ch;margin:0}
+.key{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 0;font-size:12px;color:var(--mut)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;
+       vertical-align:-1px}
+
+.cols{display:grid;grid-template-columns:330px 1fr;gap:22px;margin:24px 0 0;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+
+h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);
+   margin:20px 0 7px;font-weight:600}
+h2:first-child{margin-top:0}
+.list{border:1px solid var(--rule);background:var(--surface)}
+.row{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;background:none;
+     border:0;border-bottom:1px solid var(--rule);color:var(--ink);font:inherit;
+     padding:9px 12px;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--surface-2)}
+.row[aria-current="true"]{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--tm)}
+.row .nm{flex:1 1 auto;font-size:13px}
+.row .num{color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .num.bad{color:var(--bad)}
+.row .num.ok{color:var(--ok)}
+.row .own{color:var(--mut);text-decoration:none;font-size:11px;padding:0 2px}
+.row .own:hover{color:var(--spa)}
+
+.stage{border:1px solid var(--rule);background:var(--surface);position:sticky;top:14px}
+.hd{padding:12px 14px 10px;border-bottom:1px solid var(--rule)}
+.hd b{font-size:15px}
+.hd .why{color:var(--mut);font-size:12px;display:block;margin-top:3px;max-width:72ch}
+.vp{position:relative;height:min(62vh,520px);background:var(--surface-2)}
+.vp.empty::after{content:'select a structure';position:absolute;inset:0;display:grid;
+  place-items:center;color:var(--mut);font-size:12px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);
+       font-size:11px}
+.facts>div{padding:8px 11px;border-right:1px solid var(--rule)}
+.facts>div:last-child{border-right:0}
+.facts span{display:block;color:var(--mut);font-size:10px;letter-spacing:.04em;
+            text-transform:uppercase}
+.facts b{font-size:15px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:9px;
+     text-transform:uppercase;letter-spacing:.06em;vertical-align:2px;margin-left:7px}
+.t-cognate{background:#13351f;color:#7fd99f}
+.t-candidate{background:#0f2a44;color:#8fc3f0}
+.t-non-binder{background:#3a1216;color:#f0a3ab}
+.t-rejected{background:#3a1216;color:#f0a3ab}
+.t-ecd-candidate{background:#13351f;color:#7fd99f}
+.t-ecd-decoy{background:#3a1216;color:#f0a3ab}
+.t-protein-confirmed{background:#13351f;color:#7fd99f}
+.t-protein-tentative{background:#2a2420;color:#d8bd93}
+.t-protein-undecided{background:#2a2420;color:#d8bd93}
+.t-protein-rejected{background:#3a1216;color:#f0a3ab}
+.t-ligand-confirmed{background:#13351f;color:#7fd99f}
+.t-ligand-tentative{background:#2a2420;color:#d8bd93}
+.t-ligand-undecided{background:#2a2420;color:#d8bd93}
+.t-ligand-rejected{background:#3a1216;color:#f0a3ab}
+.t-recommended{background:#13351f;color:#7fd99f}
+.ctrls{display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);background:var(--surface-2)}
+.ctrls button{flex:1 1 auto;background:none;border:0;border-right:1px solid var(--rule);
+  color:var(--mut);padding:8px 6px;font:inherit;font-size:11px;cursor:pointer}
+.ctrls button:last-child{border-right:0}
+.ctrls button:hover{color:var(--ink);background:var(--surface)}
+.ctrls button[aria-pressed="true"]{color:var(--ink);background:var(--surface);
+  box-shadow:inset 0 2px 0 var(--tm)}
+.note{color:var(--mut);font-size:12px;margin:9px 0 0;max-width:80ch}
+.precbar{display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);
+         background:var(--surface-2)}
+.precbar button{background:none;border:0;border-right:1px solid var(--rule);
+  color:var(--mut);padding:7px 11px;font:inherit;font-size:11px;cursor:pointer;
+  font-variant-numeric:tabular-nums}
+.precbar button:hover{color:var(--ink)}
+.precbar button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 2px 0 var(--prec)}
+.precbar .lbl{color:var(--mut);padding:7px 11px;font-size:11px}
+.precbar button .sw{display:inline-block;width:9px;height:9px;border-radius:2px;
+  margin-right:6px;vertical-align:-1px;opacity:.35}
+.precbar button[aria-pressed="true"] .sw{opacity:1}
+#foldbar button[aria-pressed="true"]{box-shadow:inset 0 2px 0 var(--fold)}
+#foldbar .act{margin-left:auto;border-left:1px solid var(--rule)}
+footer{color:var(--mut);font-size:12px;padding:28px 0 50px}
+code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12px}
+
+
+/* the per-pair page: one entry, every axis, nothing to click between */
+.pcol{display:grid;grid-template-columns:1fr 390px;gap:22px;margin:24px 0 0;align-items:start}
+@media(max-width:980px){.pcol{grid-template-columns:1fr}}
+.card{border:1px solid var(--rule);background:var(--surface);margin:0 0 18px}
+.card>h3{margin:0;padding:9px 13px 8px;font-size:11px;letter-spacing:.07em;
+         text-transform:uppercase;color:var(--mut);font-weight:600;
+         border-bottom:1px solid var(--rule)}
+.card>div{padding:10px 13px}
+.card p{margin:0 0 9px;font-size:13px}
+.card p:last-child{margin-bottom:0}
+.lede{font-size:15px;line-height:1.5;color:var(--ink);margin:0 0 10px}
+.tension{border-left:2px solid var(--spa);padding-left:11px;color:#cfd8e2}
+.back{color:var(--mut);font-size:12px;text-decoration:none}
+.back:hover{color:var(--spa)}
+.pnav{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px}
+.pnav .sib{color:var(--mut);font-size:12px;text-decoration:none}
+.pnav .sib:hover{color:var(--spa)}
+.card .mini{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.stage{position:static !important}
+</style>
+<link rel="stylesheet" href="../../../assets/spatial-evidence.css">
+
+<div class="mast"><div class="wrap">
+<h1>GPR26 + Glutamate <span class="tag t-ligand-confirmed">confirmed</span></h1><p class="sub">One pair from the chaperone screen, with every axis of evidence on it: the modelled interface, the solved structures it can be read against, and an independent spatial measurement across 65 cell-level Visium HD sections. The two verdicts are reported separately because they disagree. <a href="../index.html" style="color:#8fc3f0">all hits</a> &middot; <a href="../../../" style="color:#8fc3f0">chaperone</a></p>
+<div class="key">
+  <span><i style="background:var(--tm)"></i>transmembrane</span>
+  <span><i style="background:var(--ext)"></i>extracellular</span>
+  <span><i style="background:var(--cyt)"></i>cytoplasmic</span>
+  <span><i style="background:var(--lig)"></i>partner</span>
+  <span><i style="background:var(--prec)"></i>ligand of a solved structure</span>
+  <span><i style="background:var(--fold)"></i>this partner, as it was solved</span>
+  <span>grey surface &middot; residues it contacts</span>
+  <span><i style="background:var(--cyt);clip-path:polygon(50% 100%,0 0,100% 0)"></i>arrow
+  &middot; points to cytoplasm</span>
+</div>
+</div></div>
+
+<div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="GPR142_ADCYAP1.html">&#8592; GPR142 + ADCYAP1</a><a class="sib" href="GPR85_DBH.html">GPR85 + Noradrenaline &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><div class="card"><h3>structural verdict &middot; confirmed</h3><div><p class="mini">held against every control the arm applies</p><p><b>Clears both calibrated gates.</b> ipTM 0.94 (cut 0.89) and ligand pLDDT 87.4 (cut 71.80), with the ligand 0.97 enclosed, no clash, and no contact with the cytoplasmic face. Both cuts are fitted on 16 receptors whose ligand is known against 189 non-binding pairs.</p><p style="color:#d8bd93">Caveat: The receptor's pocket also scores for related metabolites. Carried as a caveat, not a rejection: a promiscuous orthosteric pocket is a property of the receptor.</p></div></div>
+<div class="card"><h3>putative disease link &middot; GWAS Catalog</h3><div><p><b>GPR26</b> 3 genome-wide disease associations over 3 traits, best P 7e-18 (19 in all; 66% of mapped genes have fewer) — Graves disease; acute myeloid leukemia; metabolic dysfunction-associated steatotic liver disease, type 2 diabetes mellitus</p></div></div></div></div><footer><div>AlphaFold3 top-ranked model, unmodified &middot; contacts within 4.5 &#8491;
+&middot; topology from UniProt &middot; enclosure by Shrake-Rupley &middot;
+<code>scripts/79_build_pair_pages.py</code></div>
+<div style="margin-top:6px">drag to rotate &middot; scroll to zoom &middot; one structure
+loads at a time</div></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
+<script src="../../assets/spatial-evidence.js"></script>
+<script>
+const FIXD = s => String(s || '').replace(/href="\.\.\//g, 'href="../../');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// The groups are the argument. A candidate is only readable against a pose whose
+// answer is known, so the controls are on the same page and in the same viewer.
+const GROUPS = [
+  {role: "protein-confirmed", title: "Proteins \u2014 confirmed novel and plausible  (6)",
+   note: "Three things have to hold at once, and each is checked by a different instrument. NOVEL: six evidence databases find the pair genuinely unreported, so it is not an interaction someone has already described. BIOLOGICALLY PLAUSIBLE: the partner is where it would have to be to meet the receptor \u2014 secreted, or on the cell surface \u2014 which is the check that rejects a cytosolic or nuclear protein however well it folds. STRUCTURALLY PLAUSIBLE: the modelled interface is on the extracellular side of the membrane, measured as the majority of contacts lying in the outer half of an axis from the cytoplasmic centroid to the extracellular one. A pair failing any one of the three is not here. The construct arm adds a fourth test of its own: the partner folded as the molecule the cell actually releases clears the gate across three seeds, beats its own precursor, and beats a decoy cut of identical length. Its partners satisfy the biological test by construction: the arm only builds a partner UniProt annotates as processed into a released PEPTIDE or CHAIN, which is what makes it a molecule the cell can present to a receptor at all."},
+  {role: "protein-tentative", title: "Proteins \u2014 mid/low confidence  (8)",
+   note: "The agent calls these novel and nothing contradicts the fold, but it returns every one at low or medium confidence: the evidence databases are thin rather than silent, or the fold itself is marginal. They are hypotheses, kept apart from the construct arm's hits because that arm cleared three seeds against its own precursor and a length-matched decoy, which is a different quality of evidence."},
+  {role: "protein-undecided", title: "Proteins \u2014 undecided  (2)",
+   note: "Novel, and nothing independent supports or refutes them. The agent returns INSUFFICIENT_EVIDENCE when the databases are silent and the fold alone is carrying the claim. These are not weak hits; they are untested ones."},
+  {role: "protein-rejected", title: "Proteins \u2014 rejected  (57)",
+   note: "Rejected for a stated reason, not for a low score. Most are a post-translational modification or a glycan the fold could not know about, a subcomplex the partner belongs to, or a compartment the pair cannot share. The construct-arm retirements are different again: the real released molecule does worse than an arbitrary cut of the same size."},
+  {role: "ligand-confirmed", title: "Small molecules \u2014 confirmed novel and plausible  (4)",
+   note: "The same three, read for a small molecule. NOVEL: the receptor has no annotated ligand. BIOLOGICALLY PLAUSIBLE: an enzyme or transporter in the atlas makes or releases the metabolite, so there is a cell that could present it. STRUCTURALLY PLAUSIBLE: the molecule sits in the orthosteric pocket \u2014 enclosed, no clash, no cytoplasmic contact, and no deeper in the bundle than any of 16 known cognate ligands sits. Both calibrated gates are fitted on those 16 receptors, never on the orphans themselves."},
+  {role: "ligand-tentative", title: "Small molecules \u2014 mid/low confidence  (2)",
+   note: "These clear the sensitive operating point, which recovers 94% of the 16 known cognate ligands, but not the stricter one, which recovers 75% at higher precision. Their poses are clean and no deeper than a real ligand sits. They exist because the gate was opened to stop discarding a quarter of real ligands, and they carry the cost of that choice."},
+  {role: "ligand-undecided", title: "Small molecules \u2014 undecided  (13)",
+   note: "The metabolite sits in the pocket with clean geometry, but the confidence falls under the calibrated cut. Nothing here is refuted; the screen has simply not resolved them."},
+  {role: "ligand-rejected", title: "Small molecules \u2014 rejected  (93)",
+   note: "Rejected on geometry, with the failing measurement named on each entry. The commonest reason by far is that the metabolite docks against the cytoplasmic face, where an orthosteric ligand cannot be: no cognate pair in the calibration set does this and 38% of known non-binders do."},
+];
+
+let META = {}, PREC = {}, LF = {}, SPA = {}, current = null;
+let precIdx = 0, precModel = null;
+// several solved copies of the partner can be on screen at once: index -> 3Dmol model
+let foldModels = {};
+// and, when asked for, the rest of each solved entry: index -> 3Dmol model
+let complexModels = {};
+let showComplex = false;
+// how the rest of a solved complex is coloured, and whether its subunits are named
+let complexBySubunit = false, complexLabels = false;
+// one colour per subunit NAME, shared by every copy on screen, so VEGFR-2 is the same
+// colour in 2X1W and 2X1X and a reader can match subunits across entries by eye
+const SUBUNIT_COLOURS = ['#4E79A7', '#F28E2B', '#59A14F', '#E15759', '#76B7B2',
+  '#EDC948', '#B07AA1', '#9C755F', '#FF9DA7', '#BAB0AC', '#86BCB6', '#D37295'];
+let subunitColour = new Map();
+
+function subunitName(part, resn){
+  if (resn) return 'bound ' + resn;
+  return (part && part.what ? part.what : 'chain ' + (part ? part.chain : '?'))
+    .toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+function colourOfSubunit(name){
+  if (!subunitColour.has(name))
+    subunitColour.set(name, SUBUNIT_COLOURS[subunitColour.size % SUBUNIT_COLOURS.length]);
+  return subunitColour.get(name);
+}
+
+function colourComplex(idx){
+  // written onto the atoms: on a CA-only trace 3Dmol ignores style colours
+  const mdl = complexModels[idx];
+  const f = ((LF[current] || {}).overlays || [])[idx];
+  if (!mdl || !f) return;
+  const parts = new Map((f.complex_parts || []).map(q => [q.id, q]));
+  const copy = parseInt(FOLD_COLOURS[idx % FOLD_COLOURS.length].slice(1), 16);
+  mdl.selectedAtoms({}).forEach(a => {
+    a.color = !complexBySubunit ? copy
+      : parseInt(colourOfSubunit(subunitName(parts.get(a.chain),
+                                             a.hetflag ? a.resn : null)).slice(1), 16);
+  });
+}
+
+function shortName(name, max){
+  // shorten from the middle: related subunits share a prefix ("vascular endothelial
+  // growth factor ...") and differ at the end ("... c" vs "... receptor 2")
+  if (name.length <= max) return name;
+  const w = name.split(' ');
+  let head = [], tail = [];
+  while (w.length && (tail.join(' ').length + w[w.length - 1].length + 1) <= max * 0.6)
+    tail.unshift(w.pop());
+  while (w.length && (head.join(' ').length + w[0].length + tail.join(' ').length + 3) <= max)
+    head.push(w.shift());
+  if (!tail.length) return name.slice(0, max - 1) + '\u2026';
+  return (head.length ? head.join(' ') + ' \u2026 ' : '\u2026 ') + tail.join(' ');
+}
+
+function labelComplex(idx){
+  // one label per chain, at the chain's centre, named by the entry's own description
+  const mdl = complexModels[idx];
+  const f = ((LF[current] || {}).overlays || [])[idx];
+  if (!mdl || !f) return;
+  for (const part of (f.complex_parts || [])){
+    const atoms = mdl.selectedAtoms({chain: part.id, hetflag: false});
+    const use = atoms.length ? atoms : mdl.selectedAtoms({chain: part.id});
+    if (!use.length) continue;
+    const c = use.reduce((t, a) => ({x: t.x + a.x, y: t.y + a.y, z: t.z + a.z}),
+                         {x: 0, y: 0, z: 0});
+    const pos = {x: c.x / use.length, y: c.y / use.length, z: c.z / use.length};
+    const name = atoms.length ? subunitName(part)
+      : 'bound ' + [...new Set(use.map(a => a.resn))].join(', ');
+    const short = shortName(name, 34);
+    const col = complexBySubunit ? colourOfSubunit(atoms.length ? name : subunitName(null, use[0].resn))
+      : FOLD_COLOURS[idx % FOLD_COLOURS.length];
+    V.addLabel(`${short} \u00b7 ${f.pdb} ${part.chain}`, {position: pos, fontSize: 10,
+      fontColor: '#fff', backgroundColor: col, backgroundOpacity: 0.78,
+      borderThickness: 0, inFront: true, alignment: 'center'});
+  }
+}
+
+function setComplexOption(job, key){
+  if (key === 'subunit') complexBySubunit = !complexBySubunit;
+  if (key === 'labels') complexLabels = !complexLabels;
+  const b1 = document.querySelector('#foldbar button[data-fold="subunit"]');
+  const b2 = document.querySelector('#foldbar button[data-fold="labels"]');
+  if (b1) b1.setAttribute('aria-pressed', String(complexBySubunit));
+  if (b2) b2.setAttribute('aria-pressed', String(complexLabels));
+  // either option only means something with the complex on, so asking turns it on
+  if (!showComplex){ setComplex(job, true); return; }
+  Object.keys(complexModels).forEach(i => colourComplex(Number(i)));
+  foldNote(job);
+  paint(); V.render();
+}
+const FOLD_COLOURS = ['#D98FC0', '#A98BE0', '#F0A07A', '#7FC8E8', '#E8D27F'];
+const state = {surface: true, topology: true, axis: true, precedent: true,
+               ligandfold: true, receptor: true, partner: true, spin: false};
+let V = null, loading = null;
+
+function metric(m){
+  // one number per row, the one its class is judged on
+  if (m.is_ppi){
+    const bad = m.cyt_contacts > 0 && m.ext_contacts === 0;
+    return {text: `${m.cyt_contacts}/${m.n_contacts} cyt`,
+            cls: bad ? 'bad' : (m.ext_contacts ? 'ok' : '')};
+  }
+  const b = m.buried_fraction;
+  if (b === null || b === undefined) return {text: '', cls: ''};
+  return {text: b.toFixed(3), cls: b >= 0.92 ? 'ok' : 'bad'};
+}
+
+// the per-pair page filename, and it must match 79_build_pair_pages.py exactly
+const slug = j => j.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+
+function buildMenu(){
+  const host = document.getElementById('menu');
+  let n = 0;
+  for (const g of GROUPS){
+    const jobs = Object.keys(META).filter(j => META[j].role === g.role);
+    if (!jobs.length) continue;
+    n += jobs.length;
+    const h = document.createElement('h2');
+    h.textContent = g.title;
+    host.appendChild(h);
+    const list = document.createElement('div');
+    list.className = 'list';
+    for (const job of jobs){
+      const m = META[job], mt = metric(m);
+      const b = document.createElement('button');
+      b.className = 'row';
+      b.dataset.job = job;
+      b.setAttribute('aria-current', 'false');
+      b.innerHTML = `<span class="nm">${m.label || job}</span>
+                     <span class="num ${mt.cls}">${mt.text}</span>
+                     <a class="own" href="pair/${slug(job)}.html" target="_blank" rel="noopener" title="open this pair on its own page">↗</a>`;
+      b.addEventListener('click', () => select(job));
+      list.appendChild(b);
+    }
+    host.appendChild(list);
+  }
+  document.getElementById('count').textContent =
+    `${n} structures. Enclosure for a small molecule, cytoplasmic share of the ` +
+    `interface for a protein partner.`;
+}
+
+function facts(m){
+  const burial = m.buried_fraction === null || m.buried_fraction === undefined
+    ? '&mdash;' : m.buried_fraction.toFixed(3);
+  const bcol = m.buried_fraction >= 0.92 ? 'var(--ok)' : 'var(--bad)';
+  const cytcol = m.cyt_contacts ? 'var(--bad)' : 'inherit';
+  // a protein partner is judged on WHICH FACE it is docked to, not on enclosure
+  return m.is_ppi
+    ? `<div><span>interface</span><b>${m.n_contacts}</b></div>
+       <div><span>extracellular</span><b>${m.ext_contacts}</b></div>
+       <div><span>on TM</span><b>${m.tm_contacts}</b></div>
+       <div><span>cytoplasmic</span><b style="color:${cytcol}">${m.cyt_contacts}</b></div>`
+    : `<div><span>enclosed</span><b style="color:${bcol}">${burial}</b></div>
+       <div><span>contacts</span><b>${m.n_contacts}</b></div>
+       <div><span>on TM</span><b>${m.tm_contacts}</b></div>
+       <div><span>cytoplasmic</span><b style="color:${cytcol}">${m.cyt_contacts}</b></div>`;
+}
+
+function paint(){
+  const m = META[current];
+  if (!V || !m) return;
+  V.removeAllSurfaces(); V.removeAllShapes(); V.removeAllLabels(); V.setStyle({}, {});
+  const R = {chain: m.receptor_chain}, L = {chain: m.ligand_chain};
+  if (!state.receptor){
+    // hidden: nothing of ours on the receptor side is drawn, its contact surface
+    // included, so a solved complex underneath can be read on its own
+  } else if (state.topology){
+    // colour each residue by the topological domain it belongs to, so "inside the
+    // bundle" and "on the cytoplasmic face" are visible without reading a number
+    const tm = new Set(), cyt = new Set(), ext = new Set();
+    (m.tm_spans || []).forEach(([a, b]) => { for (let i = a; i <= b; i++) tm.add(i); });
+    (m.spans.CYT || []).forEach(n => cyt.add(n));
+    (m.spans.EXT || []).forEach(n => ext.add(n));
+    V.setStyle(R, {cartoon: {colorfunc: at =>
+      cyt.has(at.resi) ? css('--cyt') : tm.has(at.resi) ? css('--tm')
+      : ext.has(at.resi) ? css('--ext') : '#4a4a52', thickness: 0.35}});
+  } else {
+    V.setStyle(R, {cartoon: {color: '#5a5a62', thickness: 0.3}});
+  }
+  if (!state.partner){
+    // hidden, so the solved copies of it and their complexes stand alone
+  } else if (m.is_ppi){
+    V.setStyle(L, {cartoon: {color: css('--lig'), thickness: 0.4}});
+  } else {
+    V.setStyle(L, {stick: {colorscheme: 'yellowCarbon', radius: 0.21},
+                   sphere: {colorscheme: 'yellowCarbon', scale: 0.26}});
+  }
+  if (state.surface && state.receptor && m.contacts.length){
+    V.addSurface($3Dmol.SurfaceType.MS, {color: '#9a9aa2', opacity: 0.55},
+                 {chain: m.receptor_chain, resi: m.contacts}, R);
+  }
+  // Which way is down. Without it the red cytoplasmic colouring is just a colour:
+  // in an arbitrary 3D view a reader cannot tell the intracellular face from the
+  // extracellular one, and that is the distinction the whole argument rests on.
+  if (state.axis && m.axis){
+    const e = m.axis.ext, c = m.axis.cyt;
+    const d = [c[0]-e[0], c[1]-e[1], c[2]-e[2]];
+    const len = Math.hypot(...d) || 1;
+    const u = d.map(v => v / len);
+    let t = Math.abs(u[0]) < 0.9 ? [1,0,0] : [0,1,0];
+    let o = [u[1]*t[2]-u[2]*t[1], u[2]*t[0]-u[0]*t[2], u[0]*t[1]-u[1]*t[0]];
+    const ol = Math.hypot(...o) || 1;
+    o = o.map(v => v / ol * 26);
+    const mid = [(e[0]+c[0])/2+o[0], (e[1]+c[1])/2+o[1], (e[2]+c[2])/2+o[2]];
+    // A FIXED arrow length, not the centroid separation. That separation runs 34 to
+    // 67 A across these structures because disordered tails -- ADRB2's C-terminus,
+    // DRD2's third intracellular loop -- drag a domain centroid well past the
+    // bilayer. The direction is unaffected and is what the arrow is for.
+    const half = u.map(v => v * 19);
+    const tail = {x: mid[0]-half[0], y: mid[1]-half[1], z: mid[2]-half[2]};
+    const head = {x: mid[0]+half[0], y: mid[1]+half[1], z: mid[2]+half[2]};
+    V.addArrow({start: tail, end: head, radius: 0.55, radiusRatio: 2.6,
+                mid: 0.72, color: css('--cyt')});
+    V.addLabel('cytoplasm', {position: head, fontSize: 11,
+      fontColor: css('--cyt'), backgroundColor: css('--surface-2'),
+      backgroundOpacity: 0.85, borderThickness: 0, inFront: true});
+    V.addLabel('extracellular', {position: tail, fontSize: 10,
+      fontColor: css('--ext'), backgroundColor: css('--surface-2'),
+      backgroundOpacity: 0.85, borderThickness: 0, inFront: true});
+  }
+  precedentStyle();
+  ligandFoldStyle();
+  V.render();
+}
+
+function precedentStyle(){
+  // The precedent is a second model in the same viewer and paint() clears every style
+  // on every model, so its style is re-applied here after each repaint. Chain P is the
+  // experimental ligand, chain Q the CA trace of the receptor it was solved in: the
+  // trace is what shows the reader that the two receptors really do superpose, so the
+  // ligand's position is being read in a frame that means something.
+  if (!V) return;
+  if (state.precedent){
+    V.setStyle({chain: 'P'}, {stick: {radius: 0.18, color: '#7FD99F'},
+                              sphere: {radius: 0.34, color: '#7FD99F'}});
+    V.setStyle({chain: 'Q'}, {cartoon: {style: 'trace', color: '#4f7f63',
+                                        thickness: 0.18, opacity: 0.65}});
+  } else {
+    V.setStyle({chain: 'P'}, {});
+    V.setStyle({chain: 'Q'}, {});
+  }
+}
+
+function ligandFoldStyle(){
+  // Chain L is the SAME molecule as the gold partner, taken from a solved structure and
+  // superposed on our copy of it. The receptor took no part in that fit: this overlay
+  // answers whether the partner is the right shape, and the one above answers whether
+  // it is in the right place, and neither can be used to argue the other.
+  if (!V) return;
+  for (const [i, mdl] of Object.entries(foldModels)){
+    V.setStyle({model: mdl, chain: 'L'}, state.ligandfold
+      ? {cartoon: {color: FOLD_COLOURS[i % FOLD_COLOURS.length],
+                   thickness: 0.22, opacity: 0.9}}
+      : {});
+  }
+  // The rest of the solved entry: its protein chains as a thin trace in the copy's
+  // colour, so it reads as belonging to that copy and stays behind our own model,
+  // and anything bound in it as sticks.
+  for (const [i, mdl] of Object.entries(complexModels)){
+    const col = FOLD_COLOURS[i % FOLD_COLOURS.length];
+    V.setStyle({model: mdl}, {});
+    if (!state.ligandfold || !showComplex) continue;
+    V.setStyle({model: mdl, hetflag: false},
+               {cartoon: {style: 'trace', thickness: 0.4, opacity: 0.8}});
+    V.setStyle({model: mdl, hetflag: true},
+               {stick: {radius: 0.16}});
+    if (complexLabels) labelComplex(Number(i));
+  }
+}
+
+function complexLabel(atom, i){
+  // hovering a solved chain names it, from the entry's own entity description
+  const job = current, f = ((LF[job] || {}).overlays || [])[i];
+  const part = f && (f.complex_parts || []).find(p => p.id === atom.chain);
+  if (!part || atom.label) return;
+  const what = atom.hetflag ? `${atom.resn} (bound in ${f.pdb})`
+    : `${part.what || 'chain ' + part.chain} \u00b7 ${f.pdb} chain ${part.chain}`;
+  atom.label = V.addLabel(what, {position: atom, fontSize: 11,
+    fontColor: '#fff', backgroundColor: '#1d1d22', backgroundOpacity: 0.85,
+    borderThickness: 0, inFront: true});
+}
+
+function loadComplex(job, idx){
+  const f = ((LF[job] || {}).overlays || [])[idx];
+  if (!V || !f || !f.complex || complexModels[idx]) return Promise.resolve();
+  const token = loading;
+  return fetch('../' + f.complex).then(r => r.text()).then(txt => {
+    if (token !== loading || !showComplex || !foldModels[idx]) return;
+    const mdl = V.addModel(txt, 'pdb');
+    // On a CA-only chain 3Dmol draws the trace from each atom's own colour and ignores
+    // both `color` and `colorfunc` in the style, which came out grey. Writing the
+    // copy's colour onto the atoms is the one route every renderer honours.
+    complexModels[idx] = mdl;
+    colourComplex(idx);
+    V.setHoverable({model: mdl}, true,
+      atom => { complexLabel(atom, idx); V.render(); },
+      atom => { if (atom.label){ V.removeLabel(atom.label); delete atom.label; V.render(); } });
+    paint(); V.render();
+  }).catch(() => {});
+}
+
+function dropComplex(idx){
+  if (complexModels[idx]){ V.removeModel(complexModels[idx]); delete complexModels[idx]; }
+}
+
+function setComplex(job, on){
+  showComplex = on;
+  const b = document.querySelector('#foldbar button[data-fold="complex"]');
+  if (b) b.setAttribute('aria-pressed', String(on));
+  if (on) foldPressed().forEach(i => loadComplex(job, i));
+  else Object.keys(complexModels).forEach(dropComplex);
+  foldNote(job);
+  paint(); V.render();
+  if (on) setTimeout(() => { if (V){ V.zoomTo({}, 600); V.render(); } }, 500);
+}
+
+function foldPressed(){
+  return [...document.querySelectorAll('#foldbar button[data-i]')]
+    .filter(b => b.getAttribute('aria-pressed') === 'true').map(b => Number(b.dataset.i));
+}
+
+function focusPartner(){
+  // bring the partner and every solved copy of it to the middle of the stage
+  if (!V) return;
+  V.zoomTo({chain: ['B', 'L']}, 600);
+  V.render();
+}
+
+function toggleLigandFold(job, idx, on, focus){
+  // Each button adds or removes ONE solved copy; the others stay. Comparing two
+  // copies side by side is how a reader sees whether the disagreement is ours or
+  // the record's: two crystal forms that differ from each other as much as from the
+  // model are not evidence against it.
+  const list = (LF[job] || {}).overlays || [];
+  const f = list[idx];
+  const btn = document.querySelector(`#foldbar button[data-i="${idx}"]`);
+  if (on === undefined) on = !(btn && btn.getAttribute('aria-pressed') === 'true');
+  if (btn) btn.setAttribute('aria-pressed', String(on));
+  if (!on){
+    if (foldModels[idx]){ V.removeModel(foldModels[idx]); delete foldModels[idx]; }
+    dropComplex(idx);
+    foldNote(job);
+    paint(); V.render();
+    return Promise.resolve();
+  }
+  if (!state.ligandfold){            // asking to see a copy turns the layer back on
+    state.ligandfold = true;
+    const c = document.querySelector('.ctrls button[data-act="ligandfold"]');
+    if (c) c.setAttribute('aria-pressed', 'true');
+  }
+  foldNote(job);
+  if (!V || !f || !f.file || foldModels[idx]) return Promise.resolve();
+  const token = loading;
+  return fetch('../' + f.file).then(r => r.text()).then(txt => {
+    if (token !== loading) return;
+    const still = document.querySelector(`#foldbar button[data-i="${idx}"]`);
+    if (!still || still.getAttribute('aria-pressed') !== 'true') return;
+    foldModels[idx] = V.addModel(txt, 'pdb');
+    paint();
+    if (focus) focusPartner(); else V.render();
+    if (showComplex) loadComplex(job, idx);
+  }).catch(() => {});
+}
+
+function setAllFolds(job, on){
+  const list = (LF[job] || {}).overlays || [];
+  list.forEach((_, i) => toggleLigandFold(job, i, on, false));
+  if (on) setTimeout(focusPartner, 400);
+}
+
+function foldNote(job){
+  const el = document.getElementById('foldnote');
+  const rec = LF[job] || {};
+  const list = rec.overlays || [];
+  const on = foldPressed();
+  if (!on.length){
+    el.innerHTML = list.length
+      ? (rec.summary ? 'Partner fold: ' + rec.summary + ' ' : '')
+        + '<span style="color:var(--ink)">Click a structure above to overlay it on '
+        + 'the partner; click several to compare them.</span>'
+      : (rec.summary ? 'Partner fold: ' + rec.summary
+                     : 'The partner\u2019s own fold was not tested.');
+    return;
+  }
+  el.innerHTML = on.map(i => foldLine(rec, list[i], i)).join('<br>');
+}
+
+function complexLine(f){
+  if (!showComplex) return '';
+  const parts = f.complex_parts || [];
+  if (!parts.length) return ' <i>Solved alone: nothing else is in this entry.</i>';
+  // group chains by what they are, so a tetramer reads as one item with four chains
+  const by = new Map();
+  for (const p of parts){
+    const k = p.what || (p.residues ? 'unnamed chain' : 'bound ligand');
+    if (!by.has(k)) by.set(k, {chains: [], ligs: new Set()});
+    by.get(k).chains.push(p.chain);
+    (p.ligands || []).forEach(l => by.get(k).ligs.add(l));
+  }
+  const sw = k => complexBySubunit
+    ? `<i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 2px;`
+      + `vertical-align:-1px;background:${colourOfSubunit(k.toLowerCase().replace(/\s+/g, ' ').trim())}"></i>`
+    : '';
+  const items = [...by.entries()].map(([k, v]) =>
+    `${sw(k)}${k.toLowerCase()} (${v.chains.length > 1 ? 'chains ' : 'chain '}${v.chains.join(', ')})`
+    + (v.ligs.size ? ` with ${[...v.ligs].join(', ')}` : ''));
+  return ` <span style="color:var(--ink)">Solved with:</span> ${items.join('; ')}.`
+    + (f.complex_dropped ? ` ${f.complex_dropped} more distant chains not drawn.` : '');
+}
+
+function foldLine(rec, f, i){
+  if (!f) return '';
+  const ss = f.ss_possible
+    ? ` ${f.ss_matched} of ${f.ss_possible} disulfides reproduced`
+      + (f.ss_outside ? `, ${f.ss_outside} more cut out of the construct.` : '.')
+    : (f.ss_ref ? ` All ${f.ss_ref} of its disulfides lie outside this span.` : '');
+  const cov = f.n_aligned < rec.n_residues
+    ? ` Only ${f.n_aligned} of our ${rec.n_residues} residues exist in it.` : '';
+  const sw = `<i class="sw" style="display:inline-block;width:9px;height:9px;`
+    + `border-radius:2px;margin-right:6px;background:${FOLD_COLOURS[i % FOLD_COLOURS.length]}"></i>`;
+  return sw + `<b style="color:var(--ink)">${f.pdb}</b> chain ${f.chain} &middot; `
+    + `${f.same_protein ? 'this protein' : Math.round(f.identity * 100)
+       + '% identical'}, `
+    + (f.short ? '' : `TM <b style="color:var(--ink)">${f.tm}</b>, `)
+    + `backbone RMSD <b style="color:var(--ink)">${f.rmsd}</b> &#8491; over `
+    + `${f.n_aligned} residues.${ss}${cov}`
+    + (f.short ? ' A peptide this short has no fold of its own: this is the'
+                 + ' conformation it takes when bound, not a fold to reproduce.' : '')
+    + complexLine(f);
+}
+
+function showPrecedent(job, idx){
+  // Swap which solved complex is drawn, without reloading the model the reader is
+  // looking at: only the precedent model is removed and replaced.
+  const list = (PREC[job] || {}).precedents || [];
+  precIdx = idx;
+  document.querySelectorAll('#precbar button').forEach((b, i) =>
+    b.setAttribute('aria-pressed', String(i === idx)));
+  const pr = list[idx];
+  precNote(pr);
+  if (!V || !pr || !pr.file) return;
+  if (precModel){ V.removeModel(precModel); precModel = null; }
+  const token = loading;
+  fetch('../' + pr.file).then(r => r.text()).then(txt => {
+    if (token !== loading) return;
+    precModel = V.addModel(txt, 'pdb');
+    paint();
+    V.render();
+  }).catch(() => {});
+}
+
+function precNote(pr){
+  const el = document.getElementById('precnote');
+  if (!pr){ el.textContent = 'No experimental precedent could be tested for this receptor.';
+            return; }
+  const where = pr.overlaps
+    ? `the partner sits where its ligand sits (${pr.atoms_in_ligand_space} atoms within 4 &#8491;)`
+    : `the partner misses its ligand site by ${pr.min_dist} &#8491;`;
+  el.innerHTML = `<b style="color:var(--ink)">${pr.pdb}</b> &middot; `
+    + `${pr.own ? 'this receptor' : pr.reference + ', ' + Math.round(pr.identity * 100)
+       + '% identical'}`
+    + `${pr.state ? ', ' + pr.state.toLowerCase() : ''}, superposed at ${pr.rmsd} &#8491;. `
+    + `Bound there: ${pr.ligand_names || pr.ligand}. In this frame ${where}.`;
+}
+
+function select(job){
+  if (!META[job] || job === current) return;
+  const m = META[job];
+  current = job;
+
+  document.getElementById('hd').innerHTML =
+    `<b>${m.label || job}</b><span class="tag t-${m.role}">${m.role.split("-")[1]}</span>
+     <span class="why">${FIXD(m.why)}</span>` +
+    (m.caveat ? `<span class="why" style="color:#d8bd93">Caveat: ${FIXD(m.caveat)}</span>` : '') +    (m.gwas ? `<span class="why" style="color:#8fc3f0">Putative disease link (GWAS Catalog): ${m.gwas}</span>` : '');
+  document.getElementById('facts').innerHTML = facts(m);
+  // the solved complexes this pose can be read against, most similar first
+  const list = (PREC[job] || {}).precedents || [];
+  const bar = document.getElementById('precbar');
+  bar.innerHTML = list.length
+    ? '<span class="lbl">solved complexes</span>' + list.map((p, i) =>
+        `<button data-i="${i}" aria-pressed="${i === 0}">${p.pdb}`
+        + ` <span style="color:var(--mut)">${p.own ? 'same receptor'
+            : p.reference}</span></button>`).join('')
+    : '';
+  bar.querySelectorAll('button').forEach(b =>
+    b.onclick = () => showPrecedent(job, Number(b.dataset.i)));
+  if (!list.length){
+    const why = (PREC[job] || {}).why;
+    document.getElementById('precnote').textContent = why
+      ? `No experimental precedent tested — ${why}.`
+      : 'No experimental precedent could be tested for this receptor.';
+  }
+  // the solved copies of the PARTNER itself, best fold agreement first
+  const flist = (LF[job] || {}).overlays || [];
+  const fbar = document.getElementById('foldbar');
+  fbar.innerHTML = flist.length
+    ? '<span class="lbl">partner solved in</span>' + flist.map((f, i) =>
+        `<button data-i="${i}" aria-pressed="${i === 0}" title="click to add or remove">`
+        + `<i class="sw" style="background:${FOLD_COLOURS[i % FOLD_COLOURS.length]}"></i>`
+        + `${f.pdb} <span style="color:var(--mut)">${f.short ? f.rmsd + ' &#8491;'
+            : 'TM ' + f.tm}</span></button>`).join('')
+      + '<button class="act" data-fold="all">all</button>'
+      + '<button data-fold="none">none</button>'
+      + '<button data-fold="focus">focus partner</button>'
+      + `<button data-fold="complex" aria-pressed="${showComplex}" `
+      + `title="draw everything else the partner was solved with">solved complex</button>`
+      + `<button data-fold="subunit" aria-pressed="${complexBySubunit}" `
+      + `title="one colour per subunit name, the same across copies">colour by subunit</button>`
+      + `<button data-fold="labels" aria-pressed="${complexLabels}" `
+      + `title="name every chain of the solved complex">labels</button>`
+    : '';
+  fbar.querySelectorAll('button[data-i]').forEach(b =>
+    b.onclick = () => toggleLigandFold(job, Number(b.dataset.i), undefined, true));
+  const act = (k, fn) => { const b = fbar.querySelector(`button[data-fold="${k}"]`);
+                           if (b) b.onclick = fn; };
+  act('all', () => setAllFolds(job, true));
+  act('none', () => setAllFolds(job, false));
+  act('focus', focusPartner);
+  act('complex', () => setComplex(job, !showComplex));
+  act('subunit', () => setComplexOption(job, 'subunit'));
+  act('labels', () => setComplexOption(job, 'labels'));
+  if (!flist.length) foldNote(job);
+
+  // one shared renderer; the proxy buttons call back in with a new index
+  (function draw(i){
+    spatialRender(SPA[job], SPACORP, document.getElementById('spatbar'),
+                  document.getElementById('spat'), i, draw);
+  })(0);
+
+  const g = GROUPS.find(x => x.role === m.role);
+  document.getElementById('groupnote').textContent = g ? g.note : '';
+
+  // one viewer, reused. A fetch in flight for a structure the reader has already
+  // clicked past must not be allowed to paint over the newer one, so each load
+  // checks that it is still the current selection before it touches the viewer.
+  const el = document.getElementById('vp');
+  const token = loading = job;
+  el.classList.remove('empty');
+  fetch('../' + m.file).then(r => r.text()).then(txt => {
+    if (token !== loading) return;
+    if (!V) V = $3Dmol.createViewer(el, {backgroundAlpha: 0, antialias: true});
+    V.removeAllModels();
+    V.addModel(txt, 'pdb');
+    precModel = null;
+    foldModels = {};
+    complexModels = {};
+    subunitColour = new Map();
+    // clicking the gold partner in the stage centres it with its solved copies
+    V.setClickable({chain: m.ligand_chain}, true, () => focusPartner());
+    paint();
+    V.zoomTo({chain: m.ligand_chain});
+    V.zoom(0.45);
+    V.spin(state.spin ? 'y' : false);
+    V.render();
+    // the most similar complex is shown first; the bar switches between them. Placed
+    // in THIS model's frame by scripts/95_hits_precedent_overlay.py, so nothing the
+    // reader is looking at has to move.
+    if (((PREC[job] || {}).precedents || []).length) showPrecedent(job, 0);
+    // the best-agreeing copy is shown first; the others are a click away
+    if (((LF[job] || {}).overlays || []).length) toggleLigandFold(job, 0, true, false);
+    else foldNote(job);
+  }).catch(() => {
+    if (token === loading) el.classList.add('empty');
+  });
+}
+
+// All three load before anything is selected. Fetched independently, the first entry
+// opened on page load could beat the overlay files to it and come up with an empty
+// precedent bar and no solved partner, and clicking it again did nothing because it
+// was already the current entry.
+const optional = (url, pick) => fetch(url).then(r => r.ok ? r.json() : {})
+  .then(pick).catch(() => ({}));
+Promise.all([
+  fetch('../meta.json').then(r => r.json()),
+  optional('../precedent.json', p => p),
+  optional('../ligand_fold.json', p => p.entries || {}),
+  optional('../spatial.json', p => p),
+]).then(([meta, prec, lf, spa]) => {
+  PREC = prec; LF = lf;
+  SPA = spa.entries || {}; SPACORP = spa.corpus || {};
+  META = meta;
+  // one entry, pinned: there is no menu to build
+  document.querySelectorAll('.ctrls button').forEach(b =>
+    b.addEventListener('click', () => {
+      const act = b.dataset.act;
+      state[act] = !state[act];
+      b.setAttribute('aria-pressed', String(state[act]));
+      if (act === 'spin'){ if (V) V.spin(state.spin ? 'y' : false); }
+      else paint();
+    }));
+  // Deep link: #GPR158__NMS opens that structure directly, so a claim made
+  // anywhere else can point at the fold it rests on instead of describing it.
+  function fromHash(){
+    const want = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!want) return null;
+    return document.querySelector(`.row[data-job="${CSS.escape(want)}"]`);
+  }
+  select("GPR26__SLC1A1");
+
+});
+</script>

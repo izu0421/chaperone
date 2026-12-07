@@ -43,6 +43,8 @@ h2:first-child{margin-top:0}
 .row .num{color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .row .num.bad{color:var(--bad)}
 .row .num.ok{color:var(--ok)}
+.row .own{color:var(--mut);text-decoration:none;font-size:11px;padding:0 2px}
+.row .own:hover{color:var(--spa)}
 
 .stage{border:1px solid var(--rule);background:var(--surface);position:sticky;top:14px}
 .hd{padding:12px 14px 10px;border-bottom:1px solid var(--rule)}
@@ -98,43 +100,9 @@ h2:first-child{margin-top:0}
 #foldbar .act{margin-left:auto;border-left:1px solid var(--rule)}
 footer{color:var(--mut);font-size:12px;padding:28px 0 50px}
 code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12px}
-/* --- spatial evidence: a SECOND, independent verdict ------------------------------------
-   Kept visually apart from the structural facts strip above because the two disagree, and
-   the disagreement is the point. Nothing here is coloured as pass or fail: a pair sitting
-   closer than its null is not thereby a real interaction. */
-.spat{border-top:1px solid var(--rule);background:var(--surface)}
-.spat .shd{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;padding:9px 14px 7px}
-.spat .shd b{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--spa)}
-.spat .shd span{color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
-.spat .snum{display:grid;grid-template-columns:repeat(4,1fr);
-            border-top:1px solid var(--rule);font-size:11px}
-.spat .snum>div{padding:7px 11px;border-right:1px solid var(--rule)}
-.spat .snum>div:last-child{border-right:0}
-.spat .snum span{display:block;color:var(--mut);font-size:10px;letter-spacing:.04em;
-                 text-transform:uppercase}
-.spat .snum b{font-size:14px;font-variant-numeric:tabular-nums}
-.spat .srow{display:flex;gap:9px;padding:7px 14px;border-top:1px solid var(--rule);
-            font-size:11px;align-items:baseline}
-.spat .srow>i{flex:0 0 72px;color:var(--mut);font-style:normal;font-size:10px;
-              letter-spacing:.04em;text-transform:uppercase;padding-top:1px}
-.spat .srow>div{flex:1 1 auto;color:var(--ink);font-variant-numeric:tabular-nums}
-.spat .chip{display:inline-block;margin:0 5px 3px 0;padding:1px 7px;border-radius:9px;
-            background:var(--surface-2);border:1px solid var(--rule);white-space:nowrap}
-.spat .chip u{text-decoration:none;color:var(--mut)}
-.spat .chip.one{opacity:.55}            /* one study: a pseudoreplicate, not a replication */
-.spat .near{color:var(--spa)}
-.spat .far{color:var(--mut)}
-.spat .floor{color:#d8bd93}
-.spat .scav{color:var(--mut);font-size:11px;padding:7px 14px 10px;
-            border-top:1px solid var(--rule);max-width:84ch}
-.spatbar{display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);background:var(--surface-2)}
-.spatbar button{background:none;border:0;border-right:1px solid var(--rule);color:var(--mut);
-  padding:6px 10px;font:inherit;font-size:11px;cursor:pointer;font-variant-numeric:tabular-nums}
-.spatbar button:hover{color:var(--ink)}
-.spatbar button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 2px 0 var(--spa)}
-.spatbar .lbl{color:var(--mut);padding:6px 10px;font-size:11px}
 
 </style>
+<link rel="stylesheet" href="../assets/spatial-evidence.css">
 
 <div class="mast"><div class="wrap">
 <h1>Verification of protein–protein or protein–ligand interactions with the chaperone agent</h1>
@@ -191,6 +159,7 @@ loads at a time</div></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
+<script src="../assets/spatial-evidence.js"></script>
 <script>
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
@@ -215,8 +184,7 @@ const GROUPS = [
    note: "Rejected on geometry, with the failing measurement named on each entry. The commonest reason by far is that the metabolite docks against the cytoplasmic face, where an orthosteric ligand cannot be: no cognate pair in the calibration set does this and 38% of known non-binders do."},
 ];
 
-let META = {}, PREC = {}, LF = {}, SPA = {}, SPACORP = {}, current = null;
-let spaIdx = 0;
+let META = {}, PREC = {}, LF = {}, SPA = {}, current = null;
 let precIdx = 0, precModel = null;
 // several solved copies of the partner can be on screen at once: index -> 3Dmol model
 let foldModels = {};
@@ -324,6 +292,9 @@ function metric(m){
   return {text: b.toFixed(3), cls: b >= 0.92 ? 'ok' : 'bad'};
 }
 
+// the per-pair page filename, and it must match 79_build_pair_pages.py exactly
+const slug = j => j.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+
 function buildMenu(){
   const host = document.getElementById('menu');
   let n = 0;
@@ -343,7 +314,8 @@ function buildMenu(){
       b.dataset.job = job;
       b.setAttribute('aria-current', 'false');
       b.innerHTML = `<span class="nm">${m.label || job}</span>
-                     <span class="num ${mt.cls}">${mt.text}</span>`;
+                     <span class="num ${mt.cls}">${mt.text}</span>
+                     <a class="own" href="pair/${slug(job)}.html" target="_blank" rel="noopener" title="open this pair on its own page">↗</a>`;
       b.addEventListener('click', () => select(job));
       list.appendChild(b);
     }
@@ -678,117 +650,6 @@ function precNote(pr){
     + `Bound there: ${pr.ligand_names || pr.ligand}. In this frame ${where}.`;
 }
 
-// --- spatial evidence --------------------------------------------------------------------
-// Second axis, rendered from `spatial.json`. Deliberately NOT folded into the structural
-// verdict: in this set the two disagree, and a reader who sees one number cannot tell that
-// GPR4 + FLT1 is the closest pair in the corpus AND structurally rejected.
-const fmt = (x, d) => (x === null || x === undefined || !isFinite(x)) ? '\u2014'
-  : Number(x).toFixed(d === undefined ? 2 : d);
-
-function ratioClass(r){ return (r !== null && r !== undefined && r < 1) ? 'near' : 'far'; }
-
-function chips(list, total, kind){
-  if (!list || !list.length) return '\u2014';
-  // `one` marks a row that rests on a single study: eight sections from one deposit are one
-  // observation of that tissue, not eight.
-  const body = list.map(x => kind === 'tissue'
-    ? `<span class="chip${x.rep ? '' : ' one'}" title="${x.n} measurable section`
-      + `${x.n === 1 ? '' : 's'}, ${x.s} stud${x.s === 1 ? 'y' : 'ies'}">`
-      + `${x.t.replace(/_/g, ' ')} <u>\u00b7 ${x.n} \u00b7</u> `
-      + `<span class="${ratioClass(x.r)}">${fmt(x.r)}</span></span>`
-    : `<span class="chip">${x.s} <u>\u00b7 ${x.n} \u00b7</u> `
-      + `<span class="${ratioClass(x.r)}">${fmt(x.r)}</span></span>`).join('');
-  const more = total > list.length ? `<span class="chip" style="opacity:.6">`
-    + `+${total - list.length} more</span>` : '';
-  return body + more;
-}
-
-function spatial(job){
-  const bar = document.getElementById('spatbar');
-  const host = document.getElementById('spat');
-  const e = SPA[job];
-  if (!e || !e.pairs || !e.pairs.length){
-    bar.innerHTML = '';
-    host.innerHTML = '<p class="scav" style="border-top:0">No cell-level Visium HD measurement '
-      + 'for this pair: neither gene is on a panel the cell-level product covers.</p>';
-    return;
-  }
-  // A metabolite hit has no transcript, so it is measured through each gene that makes or
-  // releases the ligand. Those are different measurements and get their own button.
-  if (e.pairs.length > 1){
-    bar.innerHTML = '<span class="lbl">measured through</span>' + e.pairs.map((p, i) =>
-      `<button data-i="${i}" aria-pressed="${i === spaIdx}" title="${p.proxy || 'partner'}">`
-      + `${p.b}${p.proxy ? ' <span style="color:var(--mut)">' + p.proxy + '</span>' : ''}`
-      + `</button>`).join('');
-    bar.querySelectorAll('button').forEach(b => b.onclick = () => {
-      spaIdx = Number(b.dataset.i); spatial(job);
-    });
-  } else {
-    bar.innerHTML = '';
-  }
-  const p = e.pairs[Math.min(spaIdx, e.pairs.length - 1)];
-  const cells = SPACORP.sections || 65, studies = SPACORP.studies || 36;
-
-  let head = `<div class="shd"><b>spatial \u00b7 cell-level Visium HD</b>`;
-  if (p.meas_sections){
-    const via = p.proxy
-      ? ` <span style="color:var(--mut)">(${p.ligand} ${p.proxy}, a marker of the source `
-        + `cell\u2019s capacity and not of release)</span>` : '';
-    head += `<span>${p.a} and ${p.b}${via} both measurable in <b style="color:var(--ink)">`
-      + `${p.meas_sections}</b> of ${cells} sections \u00b7 ${p.meas_studies} of ${studies} `
-      + `studies \u00b7 ${p.n_tissues} tissues, ${p.n_tissues_rep} of them with more than `
-      + `one study</span>`;
-  } else {
-    head += `<span class="floor">${p.b} is in the matrix and `
-      + `${p.floor || 'was not measurable'} \u2014 the detection floor, not a distance</span>`;
-  }
-  head += '</div>';
-
-  let body = '';
-  if (p.meas_sections){
-    body += `<div class="snum">
-      <div><span>nearest ${p.b}+ cell</span><b>${fmt(p.obs_um, 0)} <small>\u00b5m</small></b></div>
-      <div><span>in cell diameters</span><b>${fmt(p.obs_diam, 1)}</b></div>
-      <div><span>vs depth-matched null</span>
-           <b class="${ratioClass(p.ratio_depth)}">${fmt(p.ratio_depth)}\u00d7</b></div>
-      <div><span>closer in</span><b>${p.closer}/${p.meas_sections}</b></div></div>`;
-    if (p.ct){
-      body += `<div class="srow"><i>cell types</i><div>`
-        + `${p.a} in <b>${p.ct.a}</b> (${fmt(p.ct.a_enr, 1)}\u00d7 that section\u2019s own `
-        + `share) \u00b7 ${p.b} in <b>${p.ct.b}</b> (${fmt(p.ct.b_enr, 1)}\u00d7)`
-        + `${p.ct.link ? ' \u00b7 nearest pairing <b>' + p.ct.link + '</b> in '
-            + Math.round(100 * (p.ct.link_frac || 0)) + '% of cases' : ''}`
-        + ` <span style="color:var(--mut)">\u2014 ${p.ct.sections} section`
-        + `${p.ct.sections === 1 ? '' : 's'} deep enough to type, ${p.ct.studies} stud`
-        + `${p.ct.studies === 1 ? 'y' : 'ies'}</span></div></div>`;
-    }
-    if (p.xen){
-      body += `<div class="srow"><i>labelled</i><div>On annotated Xenium: ${p.a} in `
-        + `<b>${p.xen.a}</b> (${Math.round(100 * (p.xen.a_frac || 0))}% of positive cells), `
-        + `${p.b} in <b>${p.xen.b}</b> (${Math.round(100 * (p.xen.b_frac || 0))}%) `
-        + `\u2014 ${p.xen.sections} sections, ${p.xen.studies} studies</div></div>`;
-    }
-    body += `<div class="srow"><i>tissues</i><div>${chips(p.tissues, p.n_tissues, 'tissue')}`
-      + `</div></div>`;
-    body += `<div class="srow"><i>studies</i><div>${chips(p.studies, p.n_studies, 'study')}`
-      + `</div></div>`;
-    body += `<p class="scav">Each chip is <u>measurable sections</u> and the ratio within that `
-      + `tissue or study; a faded chip rests on one study and is a pseudoreplicate. The null `
-      + `is matched on genes per cell, because a gene is only detected in a cell deep enough `
-      + `to detect it and deep cells are not spread evenly \u2014 against a uniform null this `
-      + `pair reads ${fmt(p.ratio)}\u00d7. <b>Proximity is not evidence the interaction is `
-      + `real:</b> across this corpus spatial co-expression separates canonical ligand\u2013`
-      + `receptor pairs from decoys no better than abundance alone (AUROC 0.589 against `
-      + `0.588), so this says where the pair could meet, not that it does.</p>`;
-  } else {
-    body += `<p class="scav">${p.n_b === 0 ? p.b + ' is detected in no cell of any of the '
-      + cells + ' sections' : 'Fewer than 20 positive cells on one side in every section'}, `
-      + `so no distance exists to report. The gene is present in the matrix, so this is a `
-      + `floor on detection and not an absence of the molecule.</p>`;
-  }
-  host.innerHTML = head + body;
-}
-
 function select(job){
   if (!META[job] || job === current) return;
   const m = META[job];
@@ -848,8 +709,11 @@ function select(job){
   act('labels', () => setComplexOption(job, 'labels'));
   if (!flist.length) foldNote(job);
 
-  spaIdx = 0;
-  spatial(job);
+  // one shared renderer; the proxy buttons call back in with a new index
+  (function draw(i){
+    spatialRender(SPA[job], SPACORP, document.getElementById('spatbar'),
+                  document.getElementById('spat'), i, draw);
+  })(0);
 
   const g = GROUPS.find(x => x.role === m.role);
   document.getElementById('groupnote').textContent = g ? g.note : '';

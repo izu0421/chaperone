@@ -1,0 +1,40 @@
+/* Spatial evidence block: the second, independent verdict on a chaperone hit.
+   Shared by the hits index and every per-pair page, so the two cannot drift apart.
+   Nothing here is coloured as pass or fail: a pair sitting closer than its null is not
+   thereby a real interaction. */
+:root{--spa:#8FC3F0;}
+/* --- spatial evidence: a SECOND, independent verdict ------------------------------------
+   Kept visually apart from the structural facts strip above because the two disagree, and
+   the disagreement is the point. Nothing here is coloured as pass or fail: a pair sitting
+   closer than its null is not thereby a real interaction. */
+.spat{border-top:1px solid var(--rule);background:var(--surface)}
+.spat .shd{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;padding:9px 14px 7px}
+.spat .shd b{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--spa)}
+.spat .shd span{color:var(--mut);font-size:11px;font-variant-numeric:tabular-nums}
+.spat .snum{display:grid;grid-template-columns:repeat(4,1fr);
+            border-top:1px solid var(--rule);font-size:11px}
+.spat .snum>div{padding:7px 11px;border-right:1px solid var(--rule)}
+.spat .snum>div:last-child{border-right:0}
+.spat .snum span{display:block;color:var(--mut);font-size:10px;letter-spacing:.04em;
+                 text-transform:uppercase}
+.spat .snum b{font-size:14px;font-variant-numeric:tabular-nums}
+.spat .srow{display:flex;gap:9px;padding:7px 14px;border-top:1px solid var(--rule);
+            font-size:11px;align-items:baseline}
+.spat .srow>i{flex:0 0 72px;color:var(--mut);font-style:normal;font-size:10px;
+              letter-spacing:.04em;text-transform:uppercase;padding-top:1px}
+.spat .srow>div{flex:1 1 auto;color:var(--ink);font-variant-numeric:tabular-nums}
+.spat .chip{display:inline-block;margin:0 5px 3px 0;padding:1px 7px;border-radius:9px;
+            background:var(--surface-2);border:1px solid var(--rule);white-space:nowrap}
+.spat .chip u{text-decoration:none;color:var(--mut)}
+.spat .chip.one{opacity:.55}            /* one study: a pseudoreplicate, not a replication */
+.spat .near{color:var(--spa)}
+.spat .far{color:var(--mut)}
+.spat .floor{color:#d8bd93}
+.spat .scav{color:var(--mut);font-size:11px;padding:7px 14px 10px;
+            border-top:1px solid var(--rule);max-width:84ch}
+.spatbar{display:flex;flex-wrap:wrap;border-top:1px solid var(--rule);background:var(--surface-2)}
+.spatbar button{background:none;border:0;border-right:1px solid var(--rule);color:var(--mut);
+  padding:6px 10px;font:inherit;font-size:11px;cursor:pointer;font-variant-numeric:tabular-nums}
+.spatbar button:hover{color:var(--ink)}
+.spatbar button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 2px 0 var(--spa)}
+.spatbar .lbl{color:var(--mut);padding:6px 10px;font-size:11px}
