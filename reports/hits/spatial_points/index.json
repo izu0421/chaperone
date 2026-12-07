@@ -1,218 +1,26 @@
 {
- "GPR139+SLC17A7": {
-  "file": "GPR139_SLC17A7.json",
-  "n_a": 29,
-  "n_b": 21,
-  "celltypes": false
- },
- "GPR132+CCL11": {
-  "file": "GPR132_CCL11.json",
-  "n_a": 170,
-  "n_b": 247,
-  "celltypes": false
- },
- "GPR4+CTSG": {
-  "file": "GPR4_CTSG.json",
-  "n_a": 184,
-  "n_b": 128,
-  "celltypes": false
- },
- "GPR151+GAD1": {
-  "file": "GPR151_GAD1.json",
-  "n_a": 170,
-  "n_b": 213,
-  "celltypes": false
- },
- "GPR87+SLC6A5": {
-  "file": "GPR87_SLC6A5.json",
-  "n_a": 681,
-  "n_b": 120,
-  "celltypes": false
- },
- "GPRC5C+SLC29A2": {
-  "file": "GPRC5C_SLC29A2.json",
-  "n_a": 5004,
-  "n_b": 648,
-  "celltypes": false
- },
- "MAS1L+CALCB": {
-  "file": "MAS1L_CALCB.json",
-  "n_a": 134,
-  "n_b": 101,
-  "celltypes": false
- },
- "MRGPRX2+SPX": {
-  "file": "MRGPRX2_SPX.json",
-  "n_a": 146,
-  "n_b": 244,
-  "celltypes": false
- },
- "MRGPRX2+SST": {
-  "file": "MRGPRX2_SST.json",
-  "n_a": 146,
-  "n_b": 54,
-  "celltypes": false
- },
- "GPR152+GHRL": {
-  "file": "GPR152_GHRL.json",
-  "n_a": 31,
-  "n_b": 418,
+ "GPR101+GLS": {
+  "file": "GPR101_GLS.json",
+  "n_a": 1127,
+  "n_b": 3063,
   "celltypes": true
  },
- "GPR153+TH": {
-  "file": "GPR153_TH.json",
-  "n_a": 1786,
-  "n_b": 203,
-  "celltypes": true
- },
- "GPR82+HPGDS": {
-  "file": "GPR82_HPGDS.json",
-  "n_a": 245,
-  "n_b": 100,
+ "GPR101+GLS2": {
+  "file": "GPR101_GLS2.json",
+  "n_a": 187,
+  "n_b": 1672,
   "celltypes": false
  },
- "GPR82+PTGDS": {
-  "file": "GPR82_PTGDS.json",
-  "n_a": 245,
-  "n_b": 5424,
-  "celltypes": false
- },
- "GPR82+PTGS1": {
-  "file": "GPR82_PTGS1.json",
-  "n_a": 245,
-  "n_b": 3914,
-  "celltypes": false
- },
- "GPR82+PTGS2": {
-  "file": "GPR82_PTGS2.json",
-  "n_a": 245,
-  "n_b": 158,
-  "celltypes": false
- },
- "GPR39+FGA": {
-  "file": "GPR39_FGA.json",
-  "n_a": 182,
-  "n_b": 5349,
+ "GPR101+GOT1": {
+  "file": "GPR101_GOT1.json",
+  "n_a": 373,
+  "n_b": 4058,
   "celltypes": true
  },
- "GPR39+FGB": {
-  "file": "GPR39_FGB.json",
-  "n_a": 182,
-  "n_b": 7436,
-  "celltypes": true
- },
- "GPRC5C+GAD1": {
-  "file": "GPRC5C_GAD1.json",
-  "n_a": 11627,
-  "n_b": 134,
-  "celltypes": true
- },
- "GPR87+SHMT1": {
-  "file": "GPR87_SHMT1.json",
-  "n_a": 263,
-  "n_b": 297,
-  "celltypes": false
- },
- "GPR87+SHMT2": {
-  "file": "GPR87_SHMT2.json",
-  "n_a": 263,
-  "n_b": 251,
-  "celltypes": false
- },
- "GPR87+SLC6A9": {
-  "file": "GPR87_SLC6A9.json",
-  "n_a": 263,
-  "n_b": 243,
-  "celltypes": false
- },
- "GPRC5C+SLC29A1": {
-  "file": "GPRC5C_SLC29A1.json",
-  "n_a": 186,
-  "n_b": 111,
-  "celltypes": false
- },
- "GPR31+BMP6": {
-  "file": "GPR31_BMP6.json",
-  "n_a": 129,
-  "n_b": 570,
-  "celltypes": true
- },
- "GPR4+FLT1": {
-  "file": "GPR4_FLT1.json",
-  "n_a": 334,
-  "n_b": 3870,
-  "celltypes": true
- },
- "GPRC5C+ADA": {
-  "file": "GPRC5C_ADA.json",
-  "n_a": 185,
-  "n_b": 1481,
-  "celltypes": true
- },
- "GPRC5C+ENTPD1": {
-  "file": "GPRC5C_ENTPD1.json",
-  "n_a": 185,
-  "n_b": 4614,
-  "celltypes": true
- },
- "GPR85+SLC18A2": {
-  "file": "GPR85_SLC18A2.json",
-  "n_a": 174,
-  "n_b": 235,
-  "celltypes": true
- },
- "GPR78+HPGDS": {
-  "file": "GPR78_HPGDS.json",
-  "n_a": 1258,
-  "n_b": 775,
-  "celltypes": true
- },
- "GPR78+PTGDS": {
-  "file": "GPR78_PTGDS.json",
-  "n_a": 1258,
-  "n_b": 14680,
-  "celltypes": true
- },
- "GPR78+PTGS1": {
-  "file": "GPR78_PTGS1.json",
-  "n_a": 1258,
-  "n_b": 4071,
-  "celltypes": true
- },
- "GPRC5C+ADK": {
-  "file": "GPRC5C_ADK.json",
-  "n_a": 1432,
-  "n_b": 9979,
-  "celltypes": true
- },
- "GPR153+SLC18A2": {
-  "file": "GPR153_SLC18A2.json",
-  "n_a": 886,
-  "n_b": 427,
-  "celltypes": false
- },
- "GPR142+ADCYAP1": {
-  "file": "GPR142_ADCYAP1.json",
-  "n_a": 212,
-  "n_b": 460,
-  "celltypes": true
- },
- "MRGPRD+SLC17A7": {
-  "file": "MRGPRD_SLC17A7.json",
-  "n_a": 20,
-  "n_b": 39,
-  "celltypes": true
- },
- "GPR65+HCST": {
-  "file": "GPR65_HCST.json",
-  "n_a": 126,
-  "n_b": 173,
-  "celltypes": false
- },
- "GPR85+TH": {
-  "file": "GPR85_TH.json",
-  "n_a": 159,
-  "n_b": 316,
+ "GPR101+GOT2": {
+  "file": "GPR101_GOT2.json",
+  "n_a": 373,
+  "n_b": 2296,
   "celltypes": true
  },
  "GPR101+SLC17A6": {
@@ -220,6 +28,24 @@
   "n_a": 143,
   "n_b": 217,
   "celltypes": true
+ },
+ "GPR101+SLC17A7": {
+  "file": "GPR101_SLC17A7.json",
+  "n_a": 110,
+  "n_b": 1639,
+  "celltypes": true
+ },
+ "GPR101+SLC17A8": {
+  "file": "GPR101_SLC17A8.json",
+  "n_a": 187,
+  "n_b": 202,
+  "celltypes": false
+ },
+ "GPR132+CCL11": {
+  "file": "GPR132_CCL11.json",
+  "n_a": 170,
+  "n_b": 247,
+  "celltypes": false
  },
  "GPR139+GLS": {
   "file": "GPR139_GLS.json",
@@ -251,10 +77,28 @@
   "n_b": 217,
   "celltypes": true
  },
+ "GPR139+SLC17A7": {
+  "file": "GPR139_SLC17A7.json",
+  "n_a": 29,
+  "n_b": 21,
+  "celltypes": false
+ },
  "GPR139+SLC17A8": {
   "file": "GPR139_SLC17A8.json",
   "n_a": 2711,
   "n_b": 170,
+  "celltypes": true
+ },
+ "GPR142+ADCYAP1": {
+  "file": "GPR142_ADCYAP1.json",
+  "n_a": 212,
+  "n_b": 460,
+  "celltypes": true
+ },
+ "GPR150+GAD1": {
+  "file": "GPR150_GAD1.json",
+  "n_a": 422,
+  "n_b": 7564,
   "celltypes": true
  },
  "GPR150+GAD2": {
@@ -269,6 +113,12 @@
   "n_b": 128,
   "celltypes": true
  },
+ "GPR151+GAD1": {
+  "file": "GPR151_GAD1.json",
+  "n_a": 170,
+  "n_b": 213,
+  "celltypes": false
+ },
  "GPR151+GAD2": {
   "file": "GPR151_GAD2.json",
   "n_a": 284,
@@ -279,6 +129,54 @@
   "file": "GPR151_SLC32A1.json",
   "n_a": 284,
   "n_b": 128,
+  "celltypes": true
+ },
+ "GPR152+GHRL": {
+  "file": "GPR152_GHRL.json",
+  "n_a": 31,
+  "n_b": 418,
+  "celltypes": true
+ },
+ "GPR152+PF4": {
+  "file": "GPR152_PF4.json",
+  "n_a": 50,
+  "n_b": 20,
+  "celltypes": true
+ },
+ "GPR153+DBH": {
+  "file": "GPR153_DBH.json",
+  "n_a": 1609,
+  "n_b": 3487,
+  "celltypes": false
+ },
+ "GPR153+SLC18A2": {
+  "file": "GPR153_SLC18A2.json",
+  "n_a": 886,
+  "n_b": 427,
+  "celltypes": false
+ },
+ "GPR153+SLC6A2": {
+  "file": "GPR153_SLC6A2.json",
+  "n_a": 706,
+  "n_b": 277,
+  "celltypes": true
+ },
+ "GPR153+TH": {
+  "file": "GPR153_TH.json",
+  "n_a": 1786,
+  "n_b": 203,
+  "celltypes": true
+ },
+ "GPR179+NCR3LG1": {
+  "file": "GPR179_NCR3LG1.json",
+  "n_a": 191,
+  "n_b": 731,
+  "celltypes": false
+ },
+ "GPR25+GAD1": {
+  "file": "GPR25_GAD1.json",
+  "n_a": 1420,
+  "n_b": 893,
   "celltypes": true
  },
  "GPR25+GAD2": {
@@ -311,10 +209,52 @@
   "n_b": 162,
   "celltypes": true
  },
+ "GPR26+GLS": {
+  "file": "GPR26_GLS.json",
+  "n_a": 685,
+  "n_b": 3063,
+  "celltypes": true
+ },
+ "GPR26+GLS2": {
+  "file": "GPR26_GLS2.json",
+  "n_a": 365,
+  "n_b": 1673,
+  "celltypes": true
+ },
+ "GPR26+GOT1": {
+  "file": "GPR26_GOT1.json",
+  "n_a": 685,
+  "n_b": 4975,
+  "celltypes": true
+ },
+ "GPR26+GOT2": {
+  "file": "GPR26_GOT2.json",
+  "n_a": 685,
+  "n_b": 3724,
+  "celltypes": true
+ },
+ "GPR26+SLC17A6": {
+  "file": "GPR26_SLC17A6.json",
+  "n_a": 566,
+  "n_b": 1699,
+  "celltypes": true
+ },
+ "GPR26+SLC17A7": {
+  "file": "GPR26_SLC17A7.json",
+  "n_a": 566,
+  "n_b": 1639,
+  "celltypes": true
+ },
  "GPR26+SLC17A8": {
   "file": "GPR26_SLC17A8.json",
   "n_a": 472,
   "n_b": 170,
+  "celltypes": true
+ },
+ "GPR26+SLC18A3": {
+  "file": "GPR26_SLC18A3.json",
+  "n_a": 685,
+  "n_b": 700,
   "celltypes": true
  },
  "GPR26+SLC32A1": {
@@ -323,17 +263,251 @@
   "n_b": 128,
   "celltypes": true
  },
+ "GPR31+BMP6": {
+  "file": "GPR31_BMP6.json",
+  "n_a": 129,
+  "n_b": 570,
+  "celltypes": true
+ },
+ "GPR37+CADM4": {
+  "file": "GPR37_CADM4.json",
+  "n_a": 2238,
+  "n_b": 5986,
+  "celltypes": true
+ },
+ "GPR37+MST1": {
+  "file": "GPR37_MST1.json",
+  "n_a": 156,
+  "n_b": 6998,
+  "celltypes": false
+ },
+ "GPR39+FGA": {
+  "file": "GPR39_FGA.json",
+  "n_a": 182,
+  "n_b": 5349,
+  "celltypes": true
+ },
+ "GPR39+FGB": {
+  "file": "GPR39_FGB.json",
+  "n_a": 182,
+  "n_b": 7436,
+  "celltypes": true
+ },
+ "GPR4+CTSG": {
+  "file": "GPR4_CTSG.json",
+  "n_a": 184,
+  "n_b": 128,
+  "celltypes": false
+ },
+ "GPR4+FLT1": {
+  "file": "GPR4_FLT1.json",
+  "n_a": 334,
+  "n_b": 3870,
+  "celltypes": true
+ },
+ "GPR45+CCK": {
+  "file": "GPR45_CCK.json",
+  "n_a": 166,
+  "n_b": 6255,
+  "celltypes": true
+ },
+ "GPR65+CCL23": {
+  "file": "GPR65_CCL23.json",
+  "n_a": 202,
+  "n_b": 201,
+  "celltypes": true
+ },
+ "GPR65+HCST": {
+  "file": "GPR65_HCST.json",
+  "n_a": 126,
+  "n_b": 173,
+  "celltypes": false
+ },
+ "GPR65+TNFRSF13B": {
+  "file": "GPR65_TNFRSF13B.json",
+  "n_a": 12828,
+  "n_b": 35340,
+  "celltypes": true
+ },
+ "GPR65+TNFRSF8": {
+  "file": "GPR65_TNFRSF8.json",
+  "n_a": 1396,
+  "n_b": 721,
+  "celltypes": true
+ },
+ "GPR78+HPGDS": {
+  "file": "GPR78_HPGDS.json",
+  "n_a": 1258,
+  "n_b": 775,
+  "celltypes": true
+ },
+ "GPR78+PTGDS": {
+  "file": "GPR78_PTGDS.json",
+  "n_a": 1258,
+  "n_b": 14680,
+  "celltypes": true
+ },
+ "GPR78+PTGS1": {
+  "file": "GPR78_PTGS1.json",
+  "n_a": 1258,
+  "n_b": 4071,
+  "celltypes": true
+ },
+ "GPR78+PTGS2": {
+  "file": "GPR78_PTGS2.json",
+  "n_a": 251,
+  "n_b": 1263,
+  "celltypes": true
+ },
+ "GPR82+HPGDS": {
+  "file": "GPR82_HPGDS.json",
+  "n_a": 245,
+  "n_b": 100,
+  "celltypes": false
+ },
+ "GPR82+PTGDS": {
+  "file": "GPR82_PTGDS.json",
+  "n_a": 245,
+  "n_b": 5424,
+  "celltypes": false
+ },
+ "GPR82+PTGS1": {
+  "file": "GPR82_PTGS1.json",
+  "n_a": 245,
+  "n_b": 3914,
+  "celltypes": false
+ },
+ "GPR82+PTGS2": {
+  "file": "GPR82_PTGS2.json",
+  "n_a": 245,
+  "n_b": 158,
+  "celltypes": false
+ },
+ "GPR83+GRIA4": {
+  "file": "GPR83_GRIA4.json",
+  "n_a": 344,
+  "n_b": 2335,
+  "celltypes": true
+ },
+ "GPR83+SLITRK3": {
+  "file": "GPR83_SLITRK3.json",
+  "n_a": 830,
+  "n_b": 2074,
+  "celltypes": true
+ },
+ "GPR85+DBH": {
+  "file": "GPR85_DBH.json",
+  "n_a": 158,
+  "n_b": 11574,
+  "celltypes": true
+ },
+ "GPR85+SLC18A2": {
+  "file": "GPR85_SLC18A2.json",
+  "n_a": 174,
+  "n_b": 235,
+  "celltypes": true
+ },
+ "GPR85+SLC6A2": {
+  "file": "GPR85_SLC6A2.json",
+  "n_a": 1368,
+  "n_b": 100,
+  "celltypes": true
+ },
+ "GPR85+TH": {
+  "file": "GPR85_TH.json",
+  "n_a": 159,
+  "n_b": 316,
+  "celltypes": true
+ },
+ "GPR87+SHMT1": {
+  "file": "GPR87_SHMT1.json",
+  "n_a": 263,
+  "n_b": 297,
+  "celltypes": false
+ },
+ "GPR87+SHMT2": {
+  "file": "GPR87_SHMT2.json",
+  "n_a": 263,
+  "n_b": 251,
+  "celltypes": false
+ },
  "GPR87+SLC32A1": {
   "file": "GPR87_SLC32A1.json",
   "n_a": 291,
   "n_b": 128,
   "celltypes": true
  },
+ "GPR87+SLC6A5": {
+  "file": "GPR87_SLC6A5.json",
+  "n_a": 681,
+  "n_b": 120,
+  "celltypes": false
+ },
+ "GPR87+SLC6A9": {
+  "file": "GPR87_SLC6A9.json",
+  "n_a": 263,
+  "n_b": 243,
+  "celltypes": false
+ },
+ "GPRC5C+ADA": {
+  "file": "GPRC5C_ADA.json",
+  "n_a": 185,
+  "n_b": 1481,
+  "celltypes": true
+ },
+ "GPRC5C+ADK": {
+  "file": "GPRC5C_ADK.json",
+  "n_a": 1432,
+  "n_b": 9979,
+  "celltypes": true
+ },
+ "GPRC5C+ENTPD1": {
+  "file": "GPRC5C_ENTPD1.json",
+  "n_a": 185,
+  "n_b": 4614,
+  "celltypes": true
+ },
+ "GPRC5C+GAD1": {
+  "file": "GPRC5C_GAD1.json",
+  "n_a": 11627,
+  "n_b": 134,
+  "celltypes": true
+ },
+ "GPRC5C+GAD2": {
+  "file": "GPRC5C_GAD2.json",
+  "n_a": 416,
+  "n_b": 895,
+  "celltypes": false
+ },
+ "GPRC5C+NT5E": {
+  "file": "GPRC5C_NT5E.json",
+  "n_a": 547,
+  "n_b": 1616,
+  "celltypes": true
+ },
+ "GPRC5C+SLC29A1": {
+  "file": "GPRC5C_SLC29A1.json",
+  "n_a": 186,
+  "n_b": 111,
+  "celltypes": false
+ },
+ "GPRC5C+SLC29A2": {
+  "file": "GPRC5C_SLC29A2.json",
+  "n_a": 5004,
+  "n_b": 648,
+  "celltypes": false
+ },
  "GPRC5C+SLC32A1": {
   "file": "GPRC5C_SLC32A1.json",
   "n_a": 6206,
   "n_b": 128,
   "celltypes": true
+ },
+ "MAS1L+CALCB": {
+  "file": "MAS1L_CALCB.json",
+  "n_a": 134,
+  "n_b": 101,
+  "celltypes": false
  },
  "MRGPRD+GLS": {
   "file": "MRGPRD_GLS.json",
@@ -365,208 +539,16 @@
   "n_b": 217,
   "celltypes": true
  },
+ "MRGPRD+SLC17A7": {
+  "file": "MRGPRD_SLC17A7.json",
+  "n_a": 20,
+  "n_b": 39,
+  "celltypes": true
+ },
  "MRGPRD+SLC17A8": {
   "file": "MRGPRD_SLC17A8.json",
   "n_a": 114,
   "n_b": 170,
-  "celltypes": true
- },
- "MRGPRX2+GNRH2": {
-  "file": "MRGPRX2_GNRH2.json",
-  "n_a": 150,
-  "n_b": 858,
-  "celltypes": true
- },
- "MRGPRX2+GAST": {
-  "file": "MRGPRX2_GAST.json",
-  "n_a": 20,
-  "n_b": 4621,
-  "celltypes": false
- },
- "GPR37+MST1": {
-  "file": "GPR37_MST1.json",
-  "n_a": 156,
-  "n_b": 6998,
-  "celltypes": false
- },
- "GPR85+SLC6A2": {
-  "file": "GPR85_SLC6A2.json",
-  "n_a": 1368,
-  "n_b": 100,
-  "celltypes": true
- },
- "GPRC5C+NT5E": {
-  "file": "GPRC5C_NT5E.json",
-  "n_a": 547,
-  "n_b": 1616,
-  "celltypes": true
- },
- "GPRC5C+GAD2": {
-  "file": "GPRC5C_GAD2.json",
-  "n_a": 416,
-  "n_b": 895,
-  "celltypes": false
- },
- "GPR152+PF4": {
-  "file": "GPR152_PF4.json",
-  "n_a": 50,
-  "n_b": 20,
-  "celltypes": true
- },
- "GPR65+TNFRSF13B": {
-  "file": "GPR65_TNFRSF13B.json",
-  "n_a": 12828,
-  "n_b": 35340,
-  "celltypes": true
- },
- "GPR78+PTGS2": {
-  "file": "GPR78_PTGS2.json",
-  "n_a": 251,
-  "n_b": 1263,
-  "celltypes": true
- },
- "GPR101+GLS2": {
-  "file": "GPR101_GLS2.json",
-  "n_a": 187,
-  "n_b": 1672,
-  "celltypes": false
- },
- "GPR101+SLC17A8": {
-  "file": "GPR101_SLC17A8.json",
-  "n_a": 187,
-  "n_b": 202,
-  "celltypes": false
- },
- "GPR179+NCR3LG1": {
-  "file": "GPR179_NCR3LG1.json",
-  "n_a": 191,
-  "n_b": 731,
-  "celltypes": false
- },
- "MRGPRF+VEGFC": {
-  "file": "MRGPRF_VEGFC.json",
-  "n_a": 133,
-  "n_b": 272,
-  "celltypes": false
- },
- "GPR153+DBH": {
-  "file": "GPR153_DBH.json",
-  "n_a": 1609,
-  "n_b": 3487,
-  "celltypes": false
- },
- "GPR101+GLS": {
-  "file": "GPR101_GLS.json",
-  "n_a": 1127,
-  "n_b": 3063,
-  "celltypes": true
- },
- "GPR150+GAD1": {
-  "file": "GPR150_GAD1.json",
-  "n_a": 422,
-  "n_b": 7564,
-  "celltypes": true
- },
- "GPR26+GLS": {
-  "file": "GPR26_GLS.json",
-  "n_a": 685,
-  "n_b": 3063,
-  "celltypes": true
- },
- "GPR26+GOT1": {
-  "file": "GPR26_GOT1.json",
-  "n_a": 685,
-  "n_b": 4975,
-  "celltypes": true
- },
- "GPR26+GOT2": {
-  "file": "GPR26_GOT2.json",
-  "n_a": 685,
-  "n_b": 3724,
-  "celltypes": true
- },
- "GPR26+SLC18A3": {
-  "file": "GPR26_SLC18A3.json",
-  "n_a": 685,
-  "n_b": 700,
-  "celltypes": true
- },
- "GPR83+SLITRK3": {
-  "file": "GPR83_SLITRK3.json",
-  "n_a": 830,
-  "n_b": 2074,
-  "celltypes": true
- },
- "GPR153+SLC6A2": {
-  "file": "GPR153_SLC6A2.json",
-  "n_a": 706,
-  "n_b": 277,
-  "celltypes": true
- },
- "GPR65+CCL23": {
-  "file": "GPR65_CCL23.json",
-  "n_a": 202,
-  "n_b": 201,
-  "celltypes": true
- },
- "GPR101+SLC17A7": {
-  "file": "GPR101_SLC17A7.json",
-  "n_a": 110,
-  "n_b": 1639,
-  "celltypes": true
- },
- "GPR26+SLC17A6": {
-  "file": "GPR26_SLC17A6.json",
-  "n_a": 566,
-  "n_b": 1699,
-  "celltypes": true
- },
- "GPR26+SLC17A7": {
-  "file": "GPR26_SLC17A7.json",
-  "n_a": 566,
-  "n_b": 1639,
-  "celltypes": true
- },
- "GPR45+CCK": {
-  "file": "GPR45_CCK.json",
-  "n_a": 166,
-  "n_b": 6255,
-  "celltypes": true
- },
- "GPR83+GRIA4": {
-  "file": "GPR83_GRIA4.json",
-  "n_a": 344,
-  "n_b": 2335,
-  "celltypes": true
- },
- "GPR101+GOT1": {
-  "file": "GPR101_GOT1.json",
-  "n_a": 373,
-  "n_b": 4058,
-  "celltypes": true
- },
- "GPR101+GOT2": {
-  "file": "GPR101_GOT2.json",
-  "n_a": 373,
-  "n_b": 2296,
-  "celltypes": true
- },
- "GPR26+GLS2": {
-  "file": "GPR26_GLS2.json",
-  "n_a": 365,
-  "n_b": 1673,
-  "celltypes": true
- },
- "GPR37+CADM4": {
-  "file": "GPR37_CADM4.json",
-  "n_a": 2238,
-  "n_b": 5986,
-  "celltypes": true
- },
- "GPR85+DBH": {
-  "file": "GPR85_DBH.json",
-  "n_a": 158,
-  "n_b": 11574,
   "celltypes": true
  },
  "MRGPRF+DIO1": {
@@ -575,28 +557,46 @@
   "n_b": 20958,
   "celltypes": true
  },
+ "MRGPRF+DIO2": {
+  "file": "MRGPRF_DIO2.json",
+  "n_a": 4938,
+  "n_b": 20310,
+  "celltypes": true
+ },
  "MRGPRF+SLC16A2": {
   "file": "MRGPRF_SLC16A2.json",
   "n_a": 708,
   "n_b": 270,
   "celltypes": true
  },
- "GPR25+GAD1": {
-  "file": "GPR25_GAD1.json",
-  "n_a": 1420,
-  "n_b": 893,
+ "MRGPRF+VEGFC": {
+  "file": "MRGPRF_VEGFC.json",
+  "n_a": 133,
+  "n_b": 272,
+  "celltypes": false
+ },
+ "MRGPRX2+GAST": {
+  "file": "MRGPRX2_GAST.json",
+  "n_a": 20,
+  "n_b": 4621,
+  "celltypes": false
+ },
+ "MRGPRX2+GNRH2": {
+  "file": "MRGPRX2_GNRH2.json",
+  "n_a": 150,
+  "n_b": 858,
   "celltypes": true
  },
- "GPR65+TNFRSF8": {
-  "file": "GPR65_TNFRSF8.json",
-  "n_a": 1396,
-  "n_b": 721,
-  "celltypes": true
+ "MRGPRX2+SPX": {
+  "file": "MRGPRX2_SPX.json",
+  "n_a": 146,
+  "n_b": 244,
+  "celltypes": false
  },
- "MRGPRF+DIO2": {
-  "file": "MRGPRF_DIO2.json",
-  "n_a": 4938,
-  "n_b": 20310,
-  "celltypes": true
+ "MRGPRX2+SST": {
+  "file": "MRGPRX2_SST.json",
+  "n_a": 146,
+  "n_b": 54,
+  "celltypes": false
  }
 }

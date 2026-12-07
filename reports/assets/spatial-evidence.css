@@ -30,6 +30,26 @@
 .spat .near{color:var(--spa)}
 .spat .far{color:var(--mut)}
 .spat .floor{color:#d8bd93}
+/* a ratio within two standard errors of 1.0 has no side: it must not read like 0.30x, and it
+   must not read like 1.10x either, so it gets neither of those colours */
+.spat .unres{color:var(--mut);text-decoration:underline dotted;text-underline-offset:3px}
+/* The panel strip carries six tiles against the corpus strip's four, so it wraps instead of
+   squeezing. Grid gaps over a rule-coloured backing draw the dividers, which keeps them
+   correct on a wrapped row where :last-child is not the last tile in its line. */
+.spat .snum.six{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));
+                gap:1px;background:var(--rule)}
+.spat .snum.six>div{border-right:0;background:var(--surface)}
+/* the pair's own figure under the section's, not beside it: a tile this narrow breaks the
+   phrase mid-way and "pair" ends up on the line above the number it belongs to */
+.spat .snum b small.sub{display:block;color:var(--mut);margin-left:0}
+/* the dotted rule marks the unresolved FIGURE, not the pair's number sitting beside it */
+.spat .snum b small{text-decoration:none}
+/* a decided state, on the header where the eye lands before the numbers */
+.spat .shd span.stag{font-size:10px;letter-spacing:.04em;text-transform:uppercase;
+  padding:1px 7px;border-radius:9px;border:1px solid var(--rule);background:var(--surface-2)}
+.spat .shd span.stag.floor{color:#d8bd93;border-color:#54452c}
+.spat .shd span.stag.unres{color:var(--mut);text-decoration:none}
+.spat .shd span.stag.pass{color:var(--spa);border-color:#2c4f6b}
 .spat .scav{color:var(--mut);font-size:11px;padding:7px 14px 10px;
             border-top:1px solid var(--rule);max-width:84ch}
 /* --- the section itself ------------------------------------------------------------------
