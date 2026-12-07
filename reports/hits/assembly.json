@@ -99,23 +99,73 @@
     ]
    },
    "dimerisation_face_overlap": {
-    "overlap_frac": {
-     "min": 0.0,
-     "median": 0.0,
-     "max": 0.5
+    "bound_protomer": {
+     "overlap_frac": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.5
+     },
+     "p_emp": {
+      "min": 0.0355,
+      "median": 1.0,
+      "max": 1.0
+     },
+     "n_tests": 15,
+     "n_below_0.05": 1,
+     "is": "the group the claim rests on: B is the bound protomer in all 15 models (median 17 receptor residues against 6)"
     },
-    "p_emp": {
-     "min": 0.0355,
-     "median": 1.0,
-     "max": 1.0
+    "sibling": {
+     "overlap_frac": {
+      "min": 0.0,
+      "median": 0.167,
+      "max": 0.5
+     },
+     "p_emp": {
+      "min": 0.1404,
+      "median": 0.5182,
+      "max": 1.0
+     },
+     "n_tests": 11,
+     "n_below_0.05": 0,
+     "is": "a different measurement, not a symmetric second look: whether the receptor's incidental contact with the sibling lands on the sibling's dimer face. Its median overlap is NOT 0.00."
     },
-    "n_tests": 26,
-    "n_below_0.05": 1,
+    "n_tests_total": 30,
+    "n_tests_usable": 26,
+    "n_tests_dropped": 4,
+    "dropped_why": "the 4 dropped are the models where the receptor does not touch the sibling at all, so there is no footprint to test. They are zero-overlap cases: including them would lower the sibling group's median overlap and its hit rate, so dropping them costs the claim rather than helping it.",
+    "effective_n": "15 models; each contributes up to 2 tests from one structure, so the tests are not independent",
+    "p_is": "an UPPER-tail (enrichment) p, so for a depletion claim p = 1.00 is the strongest possible outcome, not an absence of evidence. Read the observed overlap: 10 of the 15 bound-protomer tests observe ZERO overlapping residues against roughly 4 expected for a randomly placed patch of the same size.",
+    "multiplicity": "the single nominal hit does not survive correction (BH over the 26 usable tests, min q = 0.92). It is also the worst model in the arm on every other statistic.",
     "draws": 2000,
-    "null": "same-size contiguous surface patch, randomised walk over the surface still accessible with the sibling bound, both protomer orientations"
+    "null": "same-size contiguous surface patch grown by randomised walk over the partner surface still solvent-accessible with the sibling bound, computed inside one structure so chain count cannot reach it"
+   },
+   "seed_split": {
+    "found_the_receptor": "10 models (seeds 1 and 3), interface PAE 4.96-5.83",
+    "lost_it": "5 models (all of seed 2), interface PAE 14.97-18.54, 17-26 receptor contacts against 57-77 and 1-6 tail residues against 10-12",
+    "effect_on_the_medians": "tail footprint median is 11 over all 15, 11.5 over the 10 that found the receptor and 3 over the 5 that did not"
+   },
+   "interface_pae": {
+    "assembly_2to1": {
+     "min": 4.96,
+     "median": 5.32,
+     "max": 18.54,
+     "n_under_gate": 0,
+     "n": 15
+    },
+    "hit_1to1": {
+     "min": 1.95,
+     "median": 3.58,
+     "max": 5.88,
+     "n_under_gate": 9,
+     "n": 15
+    },
+    "gate": 3.76,
+    "field": "chain_pair_pae_min[0][1], the same field and code path the screen gates on",
+    "why_it_does_not_bite": "this project measured the chain-count penalty by adding a size-matched, assembly-UNRELATED third chain: median +10.92 A over 11 pairs, and in 5 of 11 the unrelated chain wrecked the fold harder than the real subunit (scripts/56). The shift here is +1.74 A on the median and +3.01 A on the min, well inside that penalty, so it cannot be read as evidence against the interface. That is why this panel rests on footprint geometry inside one structure instead of on confidence.",
+    "not_the_ipTM_argument": "an earlier version of this text blamed size via ipTM. That was the wrong confound: protein_thresholds.json measured size_rho_orphan_arm at -0.071 for pae_min_AB and +0.362 for ipTM, which is exactly why pae_min is the gate and ipTM is not. Size does not move pae_min; chain count does."
    }
   },
-  "why": "<b>The assembly, not the chain.</b> VEGF-C is secreted as a covalent antiparallel homodimer, so the 1:1 fold this entry is scored on is not the molecule a receptor meets &mdash; and a lone chain exposes every surface the real assembly buries, which is how a confident fold lands on a face that does not exist. Refolded as 1 MRGPRF + 2 VEGF-C 112&ndash;227 at the standard protocol, the homodimer builds 0.95 &#8491; from the 2X1W crystal dimer with both reciprocal Cys156&ndash;Cys165 bonds in 15 of 15 models (0.89 &#8491; with no receptor, so MRGPRF does not disturb it). MRGPRF engages <b>one</b> protomer: a median of 17 VEGF-C residues on the copy it binds, 11 of them in 216&ndash;227, against 6 residues and no tail residue on the sibling. Overlap with the dimerisation face is <b>0.00</b> (empirical p median 1.00, 1 of 26 tests under 0.05) against a within-structure null of same-size contiguous patches, 2,000 draws &mdash; so the receptor is not on the face the two protomers bury in each other. Interface PAE is deliberately not carried across from the 1:1 arm: it is conditioned on the whole complex folded, and ipTM rises with size, so the two are not comparable. Everything quoted here is measured inside one structure, where chain count cannot reach it. <a href=\"../vegfc_tail_2026-12-06/report.html#refolds\" style=\"color:#8fc3f0\">Section 5 of the write-up &rarr;</a>",
+  "why": "<b>The assembly, not the chain.</b> VEGF-C is secreted as a covalent antiparallel homodimer, so the 1:1 fold this entry is scored on is not the molecule a receptor meets &mdash; and a lone chain exposes every surface the real assembly buries, which is how a confident fold lands on a face that does not exist. Refolded as 1 MRGPRF + 2 VEGF-C 112&ndash;227, 15 models: the homodimer builds <b>0.95 &#8491;</b> from the 2X1W crystal dimer with both reciprocal Cys156&ndash;Cys165 bonds in 15 of 15 models. That RMSD is over the 196 C&alpha; the crystal models &mdash; 2X1W stops at 213/214 and contains <i>none</i> of 216&ndash;227, so it validates the VHD core and the dimerisation geometry, not the interface this entry is about. With no receptor the dimer is 0.89 &#8491;, so MRGPRF shifts it by 0.06 &#8491; &mdash; nominally detectable (p = 0.034) and far below structural meaning.<br><br>MRGPRF engages <b>one</b> protomer: a median of 17 VEGF-C residues on the copy it binds, 11 of them in 216&ndash;227, against 6 on the sibling, where the tail median is 0 (max 2; 3 of 15 models put one or two tail residues there). Overlap with the dimerisation face, on the protomer the receptor binds, is <b>0.00</b> &mdash; 10 of 15 tests observe <i>zero</i> overlapping residues against roughly 4 expected for a randomly placed patch of the same size, against a null of same-size contiguous patches grown over the surface still accessible with the sibling bound (2,000 draws, computed inside one structure so chain count cannot reach it). One test is nominally significant and does not survive correction (BH min q = 0.92); it is also the worst model in the arm on every other statistic. So the receptor is not on the face the two protomers bury in each other.<br><br><b>The 2:1 arm's own interface PAE is worse, and here it is.</b> 4.96 &#8491; min, 5.32 median, <b>0 of 15</b> under the screen's 3.76 &#8491; gate, against 1.95 / 3.58 and 9 of 15 for the 1:1 arm on the same field and code path. It is not read as evidence against the interface, because this project measured the chain-count penalty by adding a size-matched, assembly-<i>unrelated</i> third chain: median <b>+10.92 &#8491;</b> over 11 pairs, and in 5 of 11 the unrelated chain wrecked the fold harder than the real subunit. The shift here is +1.74 &#8491; on the median, a sixth of that. A three-chain PAE is simply not on the same scale as a two-chain one, which is why this panel rests on footprint geometry inside one structure. The arm is also bimodal by seed: all five seed-2 models lost the receptor entirely (PAE 14.97&ndash;18.54, 1&ndash;6 tail residues), and the medians above are taken across them. <a href=\"../vegfc_tail_2026-12-06/report.html#refolds\" style=\"color:#8fc3f0\">Section 5 of the write-up &rarr;</a>",
   "frame": {
    "why_here": "Both files are loaded into the same viewport as the pinned 1:1 hit model, so they are written already superposed. Done in Python with gemmi, not in the viewer: a client-side alignment is a second implementation of this and it would drift without saying so.",
    "reference": {
