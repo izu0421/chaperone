@@ -1,0 +1,62 @@
+<svg viewBox="0 0 820 298" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<text x="464.0" y="18" font-size="11" fill="#f2f2f4" text-anchor="middle">216&#8211;227 is <tspan font-style="italic">mid-chain</tspan> here</text>
+<text x="464.0" y="32" font-size="10" fill="#8b8b93" text-anchor="middle">no free &#8211;COO&#8315; &#183; no CendR &#183; cannot bind NRP2 or MRGPRF</text>
+<line x1="464.0" y1="38" x2="464.0" y2="50" stroke="#8b8b93" stroke-width="1" stroke-dasharray="2 2"/>
+<rect x="100.0" y="52" width="51.2" height="20" fill="#35353d" opacity="1.0"/>
+<rect x="151.2" y="52" width="132.1" height="20" fill="#4a4a55" opacity="1.0"/>
+<rect x="283.2" y="52" width="171.7" height="20" fill="#2166AC" opacity="1.0"/>
+<rect x="454.9" y="52" width="19.8" height="20" fill="#c98f2e" opacity="1.0"/>
+<rect x="474.7" y="52" width="316.9" height="20" fill="#4a4a55" opacity="1.0"/>
+<text x="94.0" y="59" font-size="10.5" fill="#f2f2f4" text-anchor="end" font-weight="600">pre-pro VEGF-C</text>
+<text x="94.0" y="70" font-size="9.5" fill="#8b8b93" text-anchor="end">1&#8211;419</text>
+<text x="180.9" y="65.5" font-size="9.5" fill="#b4b4bd" text-anchor="start">N-propeptide</text>
+<text x="329.4" y="65.5" font-size="10" fill="#cfe0f2" text-anchor="start" font-weight="600">VHD</text>
+<text x="593.6" y="65.5" font-size="10" fill="#b4b4bd" text-anchor="start">C-propeptide</text>
+<line x1="100.0" y1="73" x2="100.0" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="100.0" y="87" font-size="9.5" fill="#8b8b93" text-anchor="start">1</text>
+<line x1="149.5" y1="73" x2="149.5" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="149.5" y="87" font-size="9.5" fill="#8b8b93" text-anchor="middle">31</text>
+<line x1="281.6" y1="73" x2="281.6" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="281.6" y="87" font-size="9.5" fill="#8b8b93" text-anchor="middle">111</text>
+<line x1="453.3" y1="73" x2="453.3" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="453.3" y="87" font-size="9.5" fill="#8b8b93" text-anchor="middle">215</text>
+<line x1="473.1" y1="73" x2="473.1" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="473.1" y="87" font-size="9.5" fill="#8b8b93" text-anchor="middle">227</text>
+<line x1="790.0" y1="73" x2="790.0" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="790.0" y="87" font-size="9.5" fill="#8b8b93" text-anchor="middle">419</text>
+<line x1="474.7" y1="92" x2="474.7" y2="112" stroke="#c98f2e" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="466.7" y="100" font-size="10" fill="#c98f2e" text-anchor="end">furin / PC5 / PC7 cut after Arg227</text>
+<text x="466.7" y="111" font-size="9.5" fill="#8b8b93" text-anchor="end">HSIIRR&#178;&#178;&#8311; &#8595; SL &#183; inside the cell</text>
+<rect x="100.0" y="118" width="51.2" height="20" fill="#35353d" opacity="1.0"/>
+<rect x="151.2" y="118" width="132.1" height="20" fill="#4a4a55" opacity="1.0"/>
+<rect x="283.2" y="118" width="171.7" height="20" fill="#2166AC" opacity="1.0"/>
+<rect x="454.9" y="118" width="19.8" height="20" fill="#c98f2e" opacity="1.0"/>
+<text x="94.0" y="125" font-size="10.5" fill="#f2f2f4" text-anchor="end" font-weight="600">C-propeptide gone</text>
+<text x="94.0" y="136" font-size="9.5" fill="#8b8b93" text-anchor="end">1&#8211;227</text>
+<line x1="475.6" y1="114" x2="475.6" y2="142" stroke="#c98f2e" stroke-width="2.6"/>
+<text x="484.1" y="126" font-size="10.5" fill="#c98f2e" text-anchor="start" font-weight="600">free &#8211;COO&#8315; created here</text>
+<text x="484.1" y="137" font-size="10" fill="#8b8b93" text-anchor="start" font-style="italic">the tail now exists</text>
+<line x1="283.2" y1="144" x2="283.2" y2="164" stroke="#8b8b93" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="291.2" y="152" font-size="10" fill="#8b8b93" text-anchor="start">ADAMTS3 / CCBE1 cut near Arg111</text>
+<text x="291.2" y="163" font-size="9.5" fill="#8b8b93" text-anchor="start">outside the cell &#183; does not touch the tail</text>
+<rect x="283.2" y="170" width="171.7" height="20" fill="#2166AC" opacity="1.0"/>
+<rect x="454.9" y="170" width="19.8" height="20" fill="#c98f2e" opacity="1.0"/>
+<text x="94.0" y="177" font-size="10.5" fill="#f2f2f4" text-anchor="end" font-weight="600">mature VEGF-C</text>
+<text x="94.0" y="188" font-size="9.5" fill="#8b8b93" text-anchor="end">112&#8211;227</text>
+<line x1="475.6" y1="166" x2="475.6" y2="194" stroke="#c98f2e" stroke-width="2.6"/>
+<text x="484.1" y="182" font-size="10.5" fill="#2a9d5c" text-anchor="start">binds VEGFR-2 / VEGFR-3, and NRP2 by CendR</text>
+<line x1="100" y1="208" x2="790" y2="208" stroke="#2f2f35" stroke-width="1"/>
+<text x="100.0" y="224" font-size="9.5" fill="#8b8b93" text-anchor="start" font-weight="600">WHAT WAS ACTUALLY CRYSTALLISED</text>
+<rect x="283.2" y="234" width="171.7" height="11" fill="#2166AC" opacity="0.6"/>
+<text x="94.0" y="242.5" font-size="10" fill="#8b8b93" text-anchor="end">5 PDB entries</text>
+<line x1="456.3" y1="239.5" x2="461.3" y2="239.5" stroke="#8b8b93" stroke-width="1" opacity="0.6"/>
+<text x="465.3" y="242.5" font-size="9.5" fill="#8b8b93" text-anchor="start">112&#8211;215 &#183; domain only, tail not in the construct</text>
+<rect x="466.5" y="256" width="8.3" height="11" fill="#c98f2e" opacity="1.0"/>
+<text x="94.0" y="264.5" font-size="10" fill="#f2f2f4" text-anchor="end">6TJT</text>
+<line x1="476.1" y1="261.5" x2="481.1" y2="261.5" stroke="#8b8b93" stroke-width="1" opacity="0.6"/>
+<text x="485.1" y="264.5" font-size="9.5" fill="#8b8b93" text-anchor="start">223&#8211;227 &#183; synthetic peptide, in the pocket, no domain</text>
+<rect x="466.5" y="278" width="8.3" height="11" fill="#c98f2e" opacity="0.5"/>
+<text x="94.0" y="286.5" font-size="10" fill="#f2f2f4" text-anchor="end">4QDQ</text>
+<line x1="476.1" y1="283.5" x2="481.1" y2="283.5" stroke="#8b8b93" stroke-width="1" opacity="0.6"/>
+<text x="485.1" y="286.5" font-size="9.5" fill="#8b8b93" text-anchor="start">223&#8211;227 &#183; fused to the receptor, dangling in solvent</text>
+</svg>

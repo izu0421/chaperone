@@ -40,6 +40,12 @@ h3{font-size:15px;font-weight:600;margin:26px 0 8px;color:var(--ink)}
 #v3d canvas{outline:none}
 .v3d-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   color:var(--mut);font-size:13px}
+.svgscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.svgscroll svg{min-width:730px}
+ol.refs{max-width:78ch;font-size:13.5px;color:var(--mut);line-height:1.62;
+  padding-left:20px;margin:10px 0 0}
+ol.refs li{margin:0 0 11px}
+ol.refs b{color:var(--ink)}
 figure{margin:16px 0 0;background:var(--surface);border:1px solid var(--rule);padding:12px}
 figure img{display:block;width:100%;background:#fff;border:1px solid var(--rule);padding:8px}
 figure svg{display:block;width:100%;height:auto}
@@ -183,10 +189,128 @@ over the whole extracellular face with no agreement between samples.</figcaption
 
 <h2>2. Is the tail there on the real secreted protein?</h2>
 <p>Yes, and this part does not depend on any model. The proprotein convertase cut after
-Arg227 is what <i>creates</i> this terminus &mdash; the tail is produced by processing, not
-removed by it, and every mature form of VEGF-C shares that C-terminus ending Arg226-Arg227.
-Mutating Arg227 abolishes processing. That is UniProt P49767 and the papers behind it, not
-something I computed.</p>
+Arg227 is what <i>creates</i> this terminus. Processing makes the tail; every mature form of
+VEGF-C ends Arg226-Arg227, and mutating Arg227 abolishes the cut. That is UniProt P49767 and
+the papers behind it, not something I computed.</p>
+
+<p>That one sentence also resolves the thing that reads as a contradiction in the literature.
+<b>The tail is a switch, not a constant.</b> In the precursor it does not exist as a tail at
+all.</p>
+
+<figure>
+<div class="svgscroll">
+<svg viewBox="0 0 820 298" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<text x="464.0" y="18" font-size="11" fill="#f2f2f4" text-anchor="middle">216&#8211;227 is <tspan font-style="italic">mid-chain</tspan> here</text>
+<text x="464.0" y="32" font-size="10" fill="#8b8b93" text-anchor="middle">no free &#8211;COO&#8315; &#183; no CendR &#183; cannot bind NRP2 or MRGPRF</text>
+<line x1="464.0" y1="38" x2="464.0" y2="50" stroke="#8b8b93" stroke-width="1" stroke-dasharray="2 2"/>
+<rect x="100.0" y="52" width="51.2" height="20" fill="#35353d" opacity="1.0"/>
+<rect x="151.2" y="52" width="132.1" height="20" fill="#4a4a55" opacity="1.0"/>
+<rect x="283.2" y="52" width="171.7" height="20" fill="#2166AC" opacity="1.0"/>
+<rect x="454.9" y="52" width="19.8" height="20" fill="#c98f2e" opacity="1.0"/>
+<rect x="474.7" y="52" width="316.9" height="20" fill="#4a4a55" opacity="1.0"/>
+<text x="94.0" y="59" font-size="10.5" fill="#f2f2f4" text-anchor="end" font-weight="600">pre-pro VEGF-C</text>
+<text x="94.0" y="70" font-size="9.5" fill="#8b8b93" text-anchor="end">1&#8211;419</text>
+<text x="180.9" y="65.5" font-size="9.5" fill="#b4b4bd" text-anchor="start">N-propeptide</text>
+<text x="329.4" y="65.5" font-size="10" fill="#cfe0f2" text-anchor="start" font-weight="600">VHD</text>
+<text x="593.6" y="65.5" font-size="10" fill="#b4b4bd" text-anchor="start">C-propeptide</text>
+<line x1="100.0" y1="73" x2="100.0" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="100.0" y="87" font-size="9.5" fill="#8b8b93" text-anchor="start">1</text>
+<line x1="149.5" y1="73" x2="149.5" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="149.5" y="87" font-size="9.5" fill="#8b8b93" text-anchor="middle">31</text>
+<line x1="281.6" y1="73" x2="281.6" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="281.6" y="87" font-size="9.5" fill="#8b8b93" text-anchor="middle">111</text>
+<line x1="453.3" y1="73" x2="453.3" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="453.3" y="87" font-size="9.5" fill="#8b8b93" text-anchor="middle">215</text>
+<line x1="473.1" y1="73" x2="473.1" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="473.1" y="87" font-size="9.5" fill="#8b8b93" text-anchor="middle">227</text>
+<line x1="790.0" y1="73" x2="790.0" y2="77" stroke="#8b8b93" stroke-width="1"/>
+<text x="790.0" y="87" font-size="9.5" fill="#8b8b93" text-anchor="middle">419</text>
+<line x1="474.7" y1="92" x2="474.7" y2="112" stroke="#c98f2e" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="466.7" y="100" font-size="10" fill="#c98f2e" text-anchor="end">furin / PC5 / PC7 cut after Arg227</text>
+<text x="466.7" y="111" font-size="9.5" fill="#8b8b93" text-anchor="end">HSIIRR&#178;&#178;&#8311; &#8595; SL &#183; inside the cell</text>
+<rect x="100.0" y="118" width="51.2" height="20" fill="#35353d" opacity="1.0"/>
+<rect x="151.2" y="118" width="132.1" height="20" fill="#4a4a55" opacity="1.0"/>
+<rect x="283.2" y="118" width="171.7" height="20" fill="#2166AC" opacity="1.0"/>
+<rect x="454.9" y="118" width="19.8" height="20" fill="#c98f2e" opacity="1.0"/>
+<text x="94.0" y="125" font-size="10.5" fill="#f2f2f4" text-anchor="end" font-weight="600">C-propeptide gone</text>
+<text x="94.0" y="136" font-size="9.5" fill="#8b8b93" text-anchor="end">1&#8211;227</text>
+<line x1="475.6" y1="114" x2="475.6" y2="142" stroke="#c98f2e" stroke-width="2.6"/>
+<text x="484.1" y="126" font-size="10.5" fill="#c98f2e" text-anchor="start" font-weight="600">free &#8211;COO&#8315; created here</text>
+<text x="484.1" y="137" font-size="10" fill="#8b8b93" text-anchor="start" font-style="italic">the tail now exists</text>
+<line x1="283.2" y1="144" x2="283.2" y2="164" stroke="#8b8b93" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="291.2" y="152" font-size="10" fill="#8b8b93" text-anchor="start">ADAMTS3 / CCBE1 cut near Arg111</text>
+<text x="291.2" y="163" font-size="9.5" fill="#8b8b93" text-anchor="start">outside the cell &#183; does not touch the tail</text>
+<rect x="283.2" y="170" width="171.7" height="20" fill="#2166AC" opacity="1.0"/>
+<rect x="454.9" y="170" width="19.8" height="20" fill="#c98f2e" opacity="1.0"/>
+<text x="94.0" y="177" font-size="10.5" fill="#f2f2f4" text-anchor="end" font-weight="600">mature VEGF-C</text>
+<text x="94.0" y="188" font-size="9.5" fill="#8b8b93" text-anchor="end">112&#8211;227</text>
+<line x1="475.6" y1="166" x2="475.6" y2="194" stroke="#c98f2e" stroke-width="2.6"/>
+<text x="484.1" y="182" font-size="10.5" fill="#2a9d5c" text-anchor="start">binds VEGFR-2 / VEGFR-3, and NRP2 by CendR</text>
+<line x1="100" y1="208" x2="790" y2="208" stroke="#2f2f35" stroke-width="1"/>
+<text x="100.0" y="224" font-size="9.5" fill="#8b8b93" text-anchor="start" font-weight="600">WHAT WAS ACTUALLY CRYSTALLISED</text>
+<rect x="283.2" y="234" width="171.7" height="11" fill="#2166AC" opacity="0.6"/>
+<text x="94.0" y="242.5" font-size="10" fill="#8b8b93" text-anchor="end">5 PDB entries</text>
+<line x1="456.3" y1="239.5" x2="461.3" y2="239.5" stroke="#8b8b93" stroke-width="1" opacity="0.6"/>
+<text x="465.3" y="242.5" font-size="9.5" fill="#8b8b93" text-anchor="start">112&#8211;215 &#183; domain only, tail not in the construct</text>
+<rect x="466.5" y="256" width="8.3" height="11" fill="#c98f2e" opacity="1.0"/>
+<text x="94.0" y="264.5" font-size="10" fill="#f2f2f4" text-anchor="end">6TJT</text>
+<line x1="476.1" y1="261.5" x2="481.1" y2="261.5" stroke="#8b8b93" stroke-width="1" opacity="0.6"/>
+<text x="485.1" y="264.5" font-size="9.5" fill="#8b8b93" text-anchor="start">223&#8211;227 &#183; synthetic peptide, in the pocket, no domain</text>
+<rect x="466.5" y="278" width="8.3" height="11" fill="#c98f2e" opacity="0.5"/>
+<text x="94.0" y="286.5" font-size="10" fill="#f2f2f4" text-anchor="end">4QDQ</text>
+<line x1="476.1" y1="283.5" x2="481.1" y2="283.5" stroke="#8b8b93" stroke-width="1" opacity="0.6"/>
+<text x="485.1" y="286.5" font-size="9.5" fill="#8b8b93" text-anchor="start">223&#8211;227 &#183; fused to the receptor, dangling in solvent</text>
+</svg>
+</div>
+<figcaption><b>A protease creates the tail, so whether VEGF-C &ldquo;has&rdquo; one depends on
+which processing state is meant.</b> Top three rows: the same chain at three stages, drawn on
+one residue axis. In the 419-residue precursor, residues 216&ndash;227 (orange) sit between the
+receptor-binding domain and the C-propeptide &mdash; present, but <i>mid-chain</i>, with no
+free carboxylate, so there is no CendR motif to bind anything. Furin, PC5 and PC7 cut after
+Arg227 inside the cell, and that cut is what makes the terminus. The later ADAMTS3/CCBE1 cut
+near Arg111 removes the N-propeptide and never touches the tail. Bottom three rows: the
+constructs that were actually crystallised, on the same axis. The five domain entries stop at
+215; the two neuropilin entries carry 223&ndash;227 and no domain. Nothing solved holds both,
+which is why the two literatures never had to agree with each other.</figcaption>
+</figure>
+
+<h3>Why the literature looks inconsistent</h3>
+<p>Several different molecules are all called &ldquo;VEGF-C&rdquo;, and the tail question has a
+different answer for each. The neuropilin field states this outright: the motif is
+<b>cryptic, and released upon proteolysis</b>
+(<a href="https://doi.org/10.1016/j.str.2015.01.018">Parker et al. 2015</a>).</p>
+
+<table>
+<tr><th>what a paper means by &ldquo;VEGF-C&rdquo;</th><th>tail?</th><th>why</th></tr>
+<tr><td>58&nbsp;kDa full-length precursor</td><td class="dead">no</td>
+    <td>216&ndash;227 is mid-chain, C-propeptide still attached</td></tr>
+<tr><td>29/31&nbsp;kDa partially processed</td><td>depends</td>
+    <td>on which of the two cuts has happened</td></tr>
+<tr><td>21&nbsp;kDa mature</td><td class="live">yes</td>
+    <td>the convertase cut is what produced it</td></tr>
+<tr><td>crystallography construct 112&ndash;215</td><td class="dead">no</td>
+    <td>engineered out &mdash; a choice about what crystallises</td></tr>
+<tr><td>synthetic peptide 223&ndash;227</td><td class="live">tail only</td>
+    <td>no VEGF-C domain in the crystal at all</td></tr>
+</table>
+
+<p style="margin-top:16px">Two further things muddy it, and both are real. <b>A cell secretes a
+mixture.</b> Processing is incomplete, so precursor, intermediates and mature protein appear in
+the medium together
+(<a href="https://doi.org/10.1093/emboj/16.13.3898">Joukov et al. 1997</a>). That matters at the
+bench: a recombinant VEGF-C preparation contains both tailed and untailed species unless someone
+checked which. And <b>the mature C-terminus is not quoted consistently</b> &mdash; you will see
+both 103&ndash;226 and 103&ndash;227 for the same molecule. Both end in arginine, so both are
+CendR-competent, but the exact last residue in any one paper is not reliable.</p>
+
+<p class="note"><b>Even the neuropilin field never had the tail on its own domain.</b> Its first
+structure, <b>4QDQ</b>, fused VEGF-C 223&ndash;227 to the C-terminus of the receptor construct
+itself. In the deposited coordinates that fused peptide touches nothing but its own two
+preceding residues: no partner residue within 4.5&nbsp;&#8491; from any other chain or symmetry
+mate, and nothing whatever within 4.0&nbsp;&#8491; of the terminal carboxylate &mdash; it dangles
+in solvent. It took <b>6TJT</b> seven years later, a free synthetic pentapeptide, to put the
+motif into the pocket. Across the entire PDB the tail has only ever been solved detached from
+the protein it belongs to.</p>
 
 <p class="note warn"><b>The accessibility number is a model, and I should have said so.</b>
 In an AlphaFold3 model of the mature VHD homodimer the twelve residues have 1360.9&nbsp;&#8491;&sup2;
@@ -507,6 +631,56 @@ validated core (112&ndash;215) sits at 8.8&ndash;9.2&nbsp;&#8491; interface PAE 
 3.76 gate, is also softer than it read: calibrated on 1,325 models of 265 labelled folds, an
 interface PAE that high carries a likelihood ratio of 0.58, roughly 1.7:1. Three tests, three
 nulls I had not run.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Joukov V, <i>et al.</i> <b>Proteolytic processing regulates receptor specificity and activity
+of VEGF-C.</b> <i>EMBO J</i> <b>16</b>, 3898&ndash;3911 (1997).
+<a href="https://doi.org/10.1093/emboj/16.13.3898">10.1093/emboj/16.13.3898</a><br>
+Stepwise processing; the C-terminal propeptide is removed before secretion; processing is
+incomplete, so several forms are secreted together; only the fully processed form activates
+VEGFR-2.</li>
+
+<li>Siegfried G, <i>et al.</i> <b>The secretory proprotein convertases furin, PC5, and PC7
+activate VEGF-C to induce tumorigenesis.</b> <i>J Clin Invest</i> <b>111</b>, 1723&ndash;1732
+(2003). <a href="https://doi.org/10.1172/JCI17220">10.1172/JCI17220</a><br>
+Identifies the convertases and the site; mutating the cleavage site blocks activation. This is
+the cut that creates the free Arg227 terminus.</li>
+
+<li>Jeltsch M, <i>et al.</i> <b>CCBE1 enhances lymphangiogenesis via ADAMTS3-mediated VEGF-C
+activation.</b> <i>Circulation</i> <b>129</b>, 1962&ndash;1971 (2014).
+<a href="https://doi.org/10.1161/CIRCULATIONAHA.113.002779">10.1161/CIRCULATIONAHA.113.002779</a><br>
+The N-terminal cut. CCBE1 does not itself process VEGF-C; it promotes ADAMTS3 cleavage of the
+29/31&nbsp;kDa form. This step does not touch the tail.</li>
+
+<li>Parker MW, Linkugel AD, Goel HL, Wu T, Mercurio AM, Vander Kooi CW. <b>Structural basis for
+VEGF-C binding to neuropilin-2 and sequestration by a soluble splice form.</b> <i>Structure</i>
+<b>23</b>, 677&ndash;687 (2015).
+<a href="https://doi.org/10.1016/j.str.2015.01.018">10.1016/j.str.2015.01.018</a><br>
+Source of the &ldquo;cryptic motif released upon proteolysis&rdquo; framing. Deposited
+<a href="https://www.rcsb.org/structure/4QDQ">4QDQ</a>, 4QDR and 4QDS; 4QDQ is the b1b2 construct
+with 223&ndash;227 fused to its own C-terminus.</li>
+
+<li>Eldrid C, Zloh M, Fotinou C, Yelland T, Yu L, Mota F, Selwood DL, Djordjevic S.
+<b>VEGFA, B, C: implications of the C-terminal sequence variations for the interaction with
+neuropilins.</b> <i>Biomolecules</i> <b>12</b>, 372 (2022).
+<a href="https://doi.org/10.3390/biom12030372">10.3390/biom12030372</a><br>
+Deposited <a href="https://www.rcsb.org/structure/6TJT">6TJT</a> at 1.31&nbsp;&#8491; &mdash; the
+NRP2 b1 domain with the free synthetic pentapeptide in the CendR pocket. This is the reference
+structure for the positive control in section&nbsp;4.</li>
+
+<li><a href="https://www.uniprot.org/uniprotkb/P49767/entry">UniProt P49767</a> (VEGFC_HUMAN,
+419&nbsp;aa) &mdash; SIGNAL 1&ndash;31, PROPEP 32&ndash;111, CHAIN 112&ndash;227, PROPEP
+228&ndash;419. The coordinates the schematic above is drawn from.</li>
+</ol>
+
+<p class="note" style="margin-top:18px"><b>What I verified and what I did not.</b> Every citation
+above was checked against the journal or PDBe for volume, pages and DOI before it went on this
+page, and the 4QDQ contact numbers in section&nbsp;2 are my own measurement on the deposited
+coordinates. Two things are weaker: the ordering of the two cuts &mdash; C-terminal inside the
+cell, N-terminal outside &mdash; comes from review-level summaries rather than a primary figure I
+read myself, and the 226-versus-227 heterogeneity of the mature C-terminus comes from a patent.
+Check both against the primary literature before either goes in a manuscript.</p>
 
 <footer>
 <a href="../../">chaperone</a>
