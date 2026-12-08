@@ -462,6 +462,8 @@ function asmNote(job, e){
   const m = e.measured || {};
   const fp = m.receptor_footprint || {};
   const ov = m.dimerisation_face_overlap || {};
+  // the group the claim rests on, with the pre-split shape as the fallback
+  const bp = ov.bound_protomer || ov;
   const span = fp.tail_span || e.tail_span;
   const tail = span ? span[0] + '–' + span[1] : 'the tail';
   const list = e.structures || [];
@@ -475,7 +477,7 @@ function asmNote(job, e){
   // The numbers the result rests on, in the slot under the bar, so the panel is readable
   // without the prose underneath it.
   let num = '';
-  if (fp.on_bound_protomer || ov.overlap_frac){
+  if (fp.on_bound_protomer || bp.overlap_frac){
     num = '<div class="anum">'
       + `<div><span>receptor on the protomer it binds</span><b>`
       + `${asmFmt((fp.on_bound_protomer || {}).median, 0)}</b>`
@@ -489,12 +491,18 @@ function asmNote(job, e){
       + `${asmFmt((fp.on_sibling || {}).median, 0)}</b>`
       + `<u>${asmFmt((fp.of_which_tail_on_sibling || {}).median, 0)} of them in the `
       + `tail</u></div>`
+      // The claim is about the protomer the receptor BINDS, so the tile reads that group,
+      // not a pool of it with the 11 sibling tests of a different question. `bound_protomer`
+      // is where the producer moved it; the flat shape is the older file and still renders.
       + `<div><span>overlap with the dimerisation face</span>`
-      + `<b class="${((ov.overlap_frac || {}).median > 0) ? 'warn' : 'nil'}">`
-      + `${asmFmt((ov.overlap_frac || {}).median)}</b>`
-      + `<u>empirical p ${asmFmt((ov.p_emp || {}).median)}`
-      + (ov.n_tests ? `, ${asmInt(ov['n_below_0.05'])} of ${asmInt(ov.n_tests)} tests under `
-                      + `0.05` : '') + `</u></div>`
+      + `<b class="${(((bp.overlap_frac || {}).median) > 0) ? 'warn' : 'nil'}">`
+      + `${asmFmt((bp.overlap_frac || {}).median)}</b>`
+      // NOT the median p. It is an upper-tail (enrichment) p, so an observed zero gives
+      // p = 1.00, the strongest possible depletion, which on a tile reads as no evidence.
+      // The count of tests that observed zero says the same thing the right way round.
+      + `<u>${bp.n_zero !== undefined && bp.n_tests
+               ? `${asmInt(bp.n_zero)} of ${asmInt(bp.n_tests)} tests see zero`
+               : `empirical p ${asmFmt((bp.p_emp || {}).median)}`}</u></div>`
       + '</div>';
   }
 
@@ -535,7 +543,9 @@ function asmNote(job, e){
 
   // `why` is HTML the producer wrote, rendered as it was written. Only the base of its
   // links is rewritten, because one copy of this file is read from two depths.
-  const why = e.why ? `<p class="awhy">${asmFixHref(e.why)}</p>` : '';
+  // A DIV, not a P: `why` is point form and a <ul> inside a <p> is invalid -- the browser
+  // closes the paragraph before the list and .awhy stops applying to everything after it.
+  const why = e.why ? `<div class="awhy">${asmFixHref(e.why)}</div>` : '';
   el.innerHTML = h + num + rows + why;
 }
 

@@ -56,3 +56,13 @@
 .asmnote .awhy{color:var(--mut);font-size:11px;padding:8px 14px 11px;margin:0;
                border-top:1px solid var(--rule);max-width:84ch}
 .asmnote .awhy b{color:var(--ink);font-weight:600}
+
+/* `why` is point form. The marker sits outside the text block so a wrapped line stays under
+   its own first word, and it is light enough to read on this surface: --rule is 1.4:1 here,
+   which is a bullet list with no visible bullets. A lead sentence keeps its own spacing. */
+.asmnote .awhy ul{margin:5px 0 11px;padding-left:16px;list-style:disc}
+.asmnote .awhy ul:last-child{margin-bottom:0}
+.asmnote .awhy li{margin:0 0 4px;line-height:1.55}
+.asmnote .awhy li:last-child{margin-bottom:0}
+.asmnote .awhy li::marker{color:#6a6a72}
+.asmnote .awhy>b:not(:first-child){display:inline-block;margin-top:4px}
