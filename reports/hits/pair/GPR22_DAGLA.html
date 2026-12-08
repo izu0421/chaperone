@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GPR22 + 2arachidonoylglycerol &middot; chaperone</title>
+<title>GPR22 + 2arachidonoylglycerol | chaperone</title>
 <style>
 :root{
   --bg:#000; --surface:#000; --surface-2:#0c0c0c; --rule:#242428;
@@ -124,7 +124,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 <link rel="stylesheet" href="../../assets/assembly.css">
 
 <div class="mast"><div class="wrap">
-<h1>GPR22 + 2arachidonoylglycerol <span class="tag t-ligand-rejected">rejected</span></h1><p class="sub">One pair from the chaperone screen, with every axis of evidence on it: the modelled interface, the solved structures it can be read against, and an independent spatial measurement across 65 cell-level Visium HD sections. The two verdicts are reported separately because they disagree. <a href="../index.html" style="color:#8fc3f0">all hits</a> &middot; <a href="../../../" style="color:#8fc3f0">chaperone</a></p>
+<h1>GPR22 + 2arachidonoylglycerol <span class="tag t-ligand-rejected">rejected</span></h1><p class="sub">One pair from the chaperone screen, with every axis of evidence on it: the modelled interface, the solved structures it can be read against, and an independent spatial measurement across 65 cell-level Visium HD sections. The two verdicts are reported separately because they disagree. <a href="../index.html" style="color:#8fc3f0">all hits</a> / <a href="../../../" style="color:#8fc3f0">chaperone</a></p>
 <div class="key">
   <span><i style="background:var(--tm)"></i>transmembrane</span>
   <span><i style="background:var(--ext)"></i>extracellular</span>
@@ -132,18 +132,16 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
   <span><i style="background:var(--lig)"></i>partner</span>
   <span><i style="background:var(--prec)"></i>ligand of a solved structure</span>
   <span><i style="background:var(--fold)"></i>this partner, as it was solved</span>
-  <span>grey surface &middot; residues it contacts</span>
-  <span><i style="background:var(--cyt);clip-path:polygon(50% 100%,0 0,100% 0)"></i>arrow
-  &middot; points to cytoplasm</span>
+  <span>grey surface, residues it contacts</span>
+  <span><i style="background:var(--cyt);clip-path:polygon(50% 100%,0 0,100% 0)"></i>arrow points to cytoplasm</span>
 </div>
 </div></div>
 
 <div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="GPR25_SLC6A6.html">&#8592; GPR25 + GABA</a><a class="sib" href="GPR87_SLC6A9.html">GPR87 + Glycine &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="assembly" aria-pressed="true">assembly</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="asmbar"></div><div class="asmnote" id="asmnote"></div><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">GPR22 with 2-AG is rejected on pose, and no section carried enough GPR22-positive cells to measure.</p>
-<div class="card"><h3>structural verdict &middot; rejected</h3><div><p class="mini">the arm found a reason not to believe it</p><p><b>Fails the pose check: </b>the interface touches the <b>cytoplasmic face</b>, where a metabolite in the orthosteric pocket cannot be — 0 of 16 cognate pairs do this and 72 of 189 non-binders do; the ligand is only <b>0.55 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was high (ipTM 0.89), which is the point — the geometry decides.</p></div></div>
-<div class="card"><h3>what the two axes say together</h3><div><p>The pose check rejects this one twice over. The interface touches the cytoplasmic face, 10 transmembrane and 2 cytoplasmic contacts with no extracellular contact and the interface centred at 0.45, a pattern seen in <b>0 of 16</b> cognate pairs and in 72 of 189 non-binders, and the ligand is only 0.55 enclosed against a cut of 0.92, which puts it on the surface instead of in a pocket. Confidence was high, ipTM 0.89, so the geometry is what decided. The spatial axis adds nothing: GPR22 runs at a median of 0 positive cells per section, too few in any section to measure, so both proxy rows return 0 measurable sections.</p><p class="tension">There is no spatial disagreement to resolve: 2-arachidonoylglycerol has no transcript, so it is measured through DAGLA and DAGLB, which mark a source cell's capacity to synthesise it and never its release, and those genes run at medians of 1403 and 973 positive cells per section while GPR22 runs at 0, leaving no section with enough positive cells. The structural rejection therefore stands on its own, with ipTM 0.89 alongside 0.55 enclosure showing that confidence and pocket occupancy are separate readings.</p></div></div></div></div><footer><div>AlphaFold3 top-ranked model, unmodified &middot; contacts within 4.5 &#8491;
-&middot; topology from UniProt &middot; enclosure by Shrake-Rupley &middot;
+<div class="card"><h3>structural verdict: rejected</h3><div><p class="mini">the arm found a reason not to believe it</p><p><b>Fails the pose check: </b>the interface touches the <b>cytoplasmic face</b>, where a metabolite in the orthosteric pocket cannot be — 0 of 16 cognate pairs do this and 72 of 189 non-binders do; the ligand is only <b>0.55 enclosed</b> against a cut of 0.92, so it lies on the surface instead of in a pocket. Confidence was high (ipTM 0.89), which is the point — the geometry decides.</p></div></div>
+<div class="card"><h3>what the two axes say together</h3><div><p>The pose check rejects this one twice over. The interface touches the cytoplasmic face, 10 transmembrane and 2 cytoplasmic contacts with no extracellular contact and the interface centred at 0.45, a pattern seen in <b>0 of 16</b> cognate pairs and in 72 of 189 non-binders, and the ligand is only 0.55 enclosed against a cut of 0.92, which puts it on the surface instead of in a pocket. Confidence was high, ipTM 0.89, so the geometry is what decided. The spatial axis adds nothing: GPR22 runs at a median of 0 positive cells per section, too few in any section to measure, so both proxy rows return 0 measurable sections.</p><p class="tension">There is no spatial disagreement to resolve: 2-arachidonoylglycerol has no transcript, so it is measured through DAGLA and DAGLB, which mark a source cell's capacity to synthesise it and never its release, and those genes run at medians of 1403 and 973 positive cells per section while GPR22 runs at 0, leaving no section with enough positive cells. The structural rejection therefore stands on its own, with ipTM 0.89 alongside 0.55 enclosure showing that confidence and pocket occupancy are separate readings.</p></div></div></div></div><footer><div>AlphaFold3 top-ranked model, unmodified. Contacts within 4.5 &#8491;, topology from UniProt, enclosure by Shrake-Rupley.
 <code>scripts/79_build_pair_pages.py</code></div>
-<div style="margin-top:6px">drag to rotate &middot; scroll to zoom &middot; one structure
+<div style="margin-top:6px">drag to rotate, scroll to zoom, one structure
 loads at a time</div></footer>
 </div>
 
@@ -247,7 +245,7 @@ function labelComplex(idx){
     const short = shortName(name, 34);
     const col = complexBySubunit ? colourOfSubunit(atoms.length ? name : subunitName(null, use[0].resn))
       : FOLD_COLOURS[idx % FOLD_COLOURS.length];
-    V.addLabel(`${short} \u00b7 ${f.pdb} ${part.chain}`, {position: pos, fontSize: 10,
+    V.addLabel(`${short}, ${f.pdb} ${part.chain}`, {position: pos, fontSize: 10,
       fontColor: '#fff', backgroundColor: col, backgroundOpacity: 0.78,
       borderThickness: 0, inFront: true, alignment: 'center'});
   }
@@ -454,7 +452,7 @@ function complexLabel(atom, i){
   const part = f && (f.complex_parts || []).find(p => p.id === atom.chain);
   if (!part || atom.label) return;
   const what = atom.hetflag ? `${atom.resn} (bound in ${f.pdb})`
-    : `${part.what || 'chain ' + part.chain} \u00b7 ${f.pdb} chain ${part.chain}`;
+    : `${part.what || 'chain ' + part.chain}, ${f.pdb} chain ${part.chain}`;
   atom.label = V.addLabel(what, {position: atom, fontSize: 11,
     fontColor: '#fff', backgroundColor: '#1d1d22', backgroundOpacity: 0.85,
     borderThickness: 0, inFront: true});
@@ -598,7 +596,7 @@ function foldLine(rec, f, i){
     ? ` Only ${f.n_aligned} of our ${rec.n_residues} residues exist in it.` : '';
   const sw = `<i class="sw" style="display:inline-block;width:9px;height:9px;`
     + `border-radius:2px;margin-right:6px;background:${FOLD_COLOURS[i % FOLD_COLOURS.length]}"></i>`;
-  return sw + `<b style="color:var(--ink)">${f.pdb}</b> chain ${f.chain} &middot; `
+  return sw + `<b style="color:var(--ink)">${f.pdb}</b> chain ${f.chain}, `
     + `${f.same_protein ? 'this protein' : Math.round(f.identity * 100)
        + '% identical'}, `
     + (f.short ? '' : `TM <b style="color:var(--ink)">${f.tm}</b>, `)
@@ -636,7 +634,7 @@ function precNote(pr){
   const where = pr.overlaps
     ? `the partner sits where its ligand sits (${pr.atoms_in_ligand_space} atoms within 4 &#8491;)`
     : `the partner misses its ligand site by ${pr.min_dist} &#8491;`;
-  el.innerHTML = `<b style="color:var(--ink)">${pr.pdb}</b> &middot; `
+  el.innerHTML = `<b style="color:var(--ink)">${pr.pdb}</b>, `
     + `${pr.own ? 'this receptor' : pr.reference + ', ' + Math.round(pr.identity * 100)
        + '% identical'}`
     + `${pr.state ? ', ' + pr.state.toLowerCase() : ''}, superposed at ${pr.rmsd} &#8491;. `

@@ -81,3 +81,18 @@
 .spatbar button:hover{color:var(--ink)}
 .spatbar button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 2px 0 var(--spa)}
 .spatbar .lbl{color:var(--mut);padding:6px 10px;font-size:11px}
+
+/* --- one fact per line ---------------------------------------------------------------------
+   Replaces the panel's caption, which was a single 90-word paragraph that restated the rank
+   header and the ratio tile before it reached anything new. A marker outside the text block,
+   so a wrapped line stays aligned under its own first word and the column of markers reads as
+   the list's spine. `tight` is the variant that sits inside a .srow, where the row's own label
+   already supplies the heading and the list needs no top margin. */
+.spat .spul{margin:0;padding:7px 14px 10px 30px;border-top:1px solid var(--rule);
+            color:var(--mut);font-size:11px;max-width:84ch;list-style:disc}
+.spat .spul li{margin:0 0 3px;line-height:1.5}
+.spat .spul li:last-child{margin-bottom:0}
+/* --rule (1.36:1 on this surface) was invisible, which makes a bullet list a list with no
+   bullets. 3.9:1 reads as a marker and still sits under the text's own 6.2:1. */
+.spat .spul li::marker{color:#6a6a72}
+.spat .srow .spul.tight{border-top:0;padding:0 0 0 15px;color:var(--ink);max-width:none}

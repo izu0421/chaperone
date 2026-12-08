@@ -32,9 +32,9 @@ function chips(list, total, kind){
       // the fade used to be explained by a paragraph under the chips; it says the same thing
       // here, where a reader who wonders about it will look, instead of on every pair page
       + `${x.rep ? '' : ' — faded: one study, so a pseudoreplicate'}">`
-      + `${x.t.replace(/_/g, ' ')} <u>\u00b7 ${x.n} \u00b7</u> `
+      + `${x.t.replace(/_/g, ' ')} <u>${x.n}</u> `
       + `<span class="${ratioClass(x.r)}">${fmt(x.r)}</span></span>`
-    : `<span class="chip">${x.s} <u>\u00b7 ${x.n} \u00b7</u> `
+    : `<span class="chip">${x.s} <u>${x.n}</u> `
       + `<span class="${ratioClass(x.r)}">${fmt(x.r)}</span></span>`).join('');
   const more = total > list.length ? `<span class="chip" style="opacity:.6">`
     + `+${total - list.length} more</span>` : '';
@@ -52,8 +52,8 @@ function spatialRender(entry, corpus, barEl, hostEl, idx, onPick){
   SPACORP = corpus || SPACORP; spaIdx = idx || 0;
   if (!e || !e.pairs || !e.pairs.length){
     bar.innerHTML = '';
-    host.innerHTML = '<p class="scav" style="border-top:0">No cell-level Visium HD measurement '
-      + 'for this pair: neither gene is on a panel the cell-level product covers.</p>';
+    host.innerHTML = '<p class="scav" style="border-top:0">No cell-level Visium HD panel '
+      + 'covers either gene.</p>';
     return;
   }
   // A metabolite hit has no transcript, so it is measured through each gene that makes or
@@ -72,15 +72,15 @@ function spatialRender(entry, corpus, barEl, hostEl, idx, onPick){
   const p = e.pairs[Math.min(spaIdx, e.pairs.length - 1)];
   const cells = SPACORP.sections || 65, studies = SPACORP.studies || 36;
 
-  let head = `<div class="shd"><b>spatial \u00b7 cell-level Visium HD</b>`;
+  let head = `<div class="shd"><b>spatial, cell-level Visium HD</b>`;
   if (p.meas_sections){
     const via = p.proxy
-      ? ` <span style="color:var(--mut)">(${p.ligand} ${p.proxy}, a marker of the source `
-        + `cell\u2019s capacity and not of release)</span>` : '';
-    head += `<span>${p.a} and ${p.b}${via} both measurable in <b style="color:var(--ink)">`
-      + `${p.meas_sections}</b> of ${cells} sections \u00b7 ${p.meas_studies} of ${studies} `
-      + `studies \u00b7 ${p.n_tissues} tissues, ${p.n_tissues_rep} of them with more than `
-      + `one study</span>`;
+      ? ` <span style="color:var(--mut)">(via ${p.ligand} ${p.proxy}, source-cell capacity, `
+        + `not release)</span>` : '';
+    head += `<span>${p.a} and ${p.b}${via}</span>`
+      + `<span><b style="color:var(--ink)">${p.meas_sections}</b>/${cells} sections</span>`
+      + `<span>${p.meas_studies}/${studies} studies</span>`
+      + `<span>${p.n_tissues} tissues, ${p.n_tissues_rep} replicated</span>`;
   } else {
     // `p.floor` rests on the corpus entry's MEDIAN per-section counts, so it reads "never
     // detected" for NMS, a gene that reaches 12 positive cells on its best section. The
@@ -99,14 +99,15 @@ function spatialRender(entry, corpus, barEl, hostEl, idx, onPick){
            <b class="${ratioClass(p.ratio_depth)}">${fmt(p.ratio_depth)}\u00d7</b></div>
       <div><span>closer in</span><b>${p.closer}/${p.meas_sections}</b></div></div>`;
     if (p.ct){
-      body += `<div class="srow"><i>cell types</i><div>`
-        + `${p.a} in <b>${p.ct.a}</b> (${fmt(p.ct.a_enr, 1)}\u00d7 that section\u2019s own `
-        + `share) \u00b7 ${p.b} in <b>${p.ct.b}</b> (${fmt(p.ct.b_enr, 1)}\u00d7)`
-        + `${p.ct.link ? ' \u00b7 nearest pairing <b>' + p.ct.link + '</b> in '
-            + Math.round(100 * (p.ct.link_frac || 0)) + '% of cases' : ''}`
-        + ` <span style="color:var(--mut)">\u2014 ${p.ct.sections} section`
-        + `${p.ct.sections === 1 ? '' : 's'} deep enough to type, ${p.ct.studies} stud`
-        + `${p.ct.studies === 1 ? 'y' : 'ies'}</span></div></div>`;
+      body += `<div class="srow"><i>cell types</i><div><ul class="spul tight">`
+        + `<li>${p.a} in <b>${p.ct.a}</b>, ${fmt(p.ct.a_enr, 1)}\u00d7 its share of that `
+        + `section</li>`
+        + `<li>${p.b} in <b>${p.ct.b}</b>, ${fmt(p.ct.b_enr, 1)}\u00d7</li>`
+        + (p.ct.link ? `<li>nearest pairing <b>${p.ct.link}</b> in `
+            + `${Math.round(100 * (p.ct.link_frac || 0))}% of cases</li>` : '')
+        + `<li>${p.ct.sections} section${p.ct.sections === 1 ? '' : 's'} deep enough to type, `
+        + `${p.ct.studies} stud${p.ct.studies === 1 ? 'y' : 'ies'}</li>`
+        + `</ul></div></div>`;
     }
     if (p.xen){
       body += `<div class="srow"><i>labelled</i><div>On annotated Xenium: ${p.a} in `
@@ -123,9 +124,9 @@ function spatialRender(entry, corpus, barEl, hostEl, idx, onPick){
     // write-out below, because the points are a separate file fetched only on open.
     body += `<div class="spaplot" id="spaplot"></div>`;
   } else {
-    body += `<p class="scav spaskip">Fewer than 20 positive cells on one side in every `
-      + `section, so no distance exists to report. Both genes are in the matrix, so this is a `
-      + `floor on detection and not an absence of the molecule.</p>`;
+    body += `<p class="scav spaskip">Under 20 positive cells on one side in every section, `
+      + `so there is no distance to report. Both genes are in the matrix: a detection floor, `
+      + `not an absent molecule.</p>`;
   }
   host.innerHTML = head + body;
   if (!p.meas_sections && p.a && p.b) spaSkipFill(host, p.a, p.b, epoch);
@@ -136,8 +137,7 @@ function spatialRender(entry, corpus, barEl, hostEl, idx, onPick){
   // `p` goes down with it: the drawn section's ratio is only honest next to the pair's, and
   // the pair's lives here in the corpus entry, not in the per-pair points file.
   if (plotEl && p.a && p.b) spaPlot(plotEl, p.a + '+' + p.b, epoch, p);
-  else if (plotEl) spaSay(plotEl, 'This pair is not named by gene, so its section cannot be '
-                          + 'looked up.');
+  else if (plotEl) spaSay(plotEl, 'Not named by gene, so its section cannot be looked up.');
 }
 
 
@@ -189,39 +189,33 @@ var spaNum = n => isFinite(n) ? Number(n).toLocaleString('en-US') : '—';
 // isFinite(null) is true, so every read of an optional producer field goes through this.
 var spaOf = v => (v === null || v === undefined || !isFinite(v)) ? null : Number(v);
 
-// --- what the DRAWN section scored -------------------------------------------------------
-// A nearest-neighbour distance is partly a measure of co-detection: when the nearest B+ cell
-// IS the A+ cell the distance is zero, which looks like perfect colocalisation and is one
-// cell expressing both genes. So every panel states |A and B| / |A or B| on its own section.
-// The producer writes result.jaccard_same_cell. The fallback recomputes it from counts
-// already in the file, which are the section's true positive-cell totals and not the drawn
-// points: a file written before the producer carried the field still states the one number
-// that separates proximity from co-detection instead of going silent. Checked against the
-// producer's own figure on all 100 files: equal to its 4 decimal places.
-function spaJaccard(d){
-  const j = spaOf((d.result || {}).jaccard_same_cell);
-  if (j !== null) return j;
-  const c = d.counts || {}, u = (c.n_a || 0) + (c.n_b || 0) - (c.n_both || 0);
-  return u > 0 ? (c.n_both || 0) / u : null;
+// --- the section's ID, short enough to read -----------------------------------------------
+// `section.study` is a deposit PATH, 13 to 115 characters ("GEO/GSE342738", but also
+// "10x Datasets/10xgenomics.com/datasets/visium-hd-cytassist-gene-expression-..."). The
+// accession is the identifier; where there is none, the depositor is. Full path and the
+// section's own title stay in the tooltip.
+function spaStudyId(study){
+  const t = String(study || '');
+  if (!t) return '';
+  const acc = /(GSE\d+|GSM\d+|E-[A-Z]+-\d+|SRP\d+|PRJ[A-Z]+\d+|HRA\d+|CNP\d+)/i.exec(t);
+  if (acc) return acc[1];
+  const first = t.split('/')[0].trim();
+  return first.length > 24 ? first.slice(0, 23) + '\u2026' : first;
 }
-// Two decimals would print 0.008 and 0.001 as the same number and a true zero as "0.00", and
-// the small values are exactly where the reading changes: 0.18 is partly one cell expressing
-// both genes, 0.008 is two cells near each other. So resolution follows the magnitude.
-var spaJacFmt = j => j === null ? '—' : j === 0 ? '0'
-  : j >= 0.01 ? fmt(j, 2) : j >= 0.001 ? fmt(j, 3) : '<0.001';
+// `section.disease` is the word "disease" or the word "healthy", so it is a state and reads as
+// one. Anything else the producer writes is passed through as given.
+function spaState(v){
+  const t = String(v || '').trim().toLowerCase();
+  return t === 'disease' ? 'diseased' : t;
+}
 
-// "partly same-cell" is the PRODUCER's call, and the cutoff it used is recorded in the file
-// (result.jaccard_how: "labelled on the panel above 0.25"). The renderer honours that number
-// instead of carrying one of its own, so the two cannot drift and nothing here invents a
-// cutoff: a file with no cutoff in it gets no label, only the number.
-function spaJacLabel(d, j){
-  if (j === null) return '';
-  const r = d.result || {};
-  if (r.jaccard_partly_same_cell === true) return 'partly same-cell';
-  if (r.jaccard_partly_same_cell === false) return '';
-  const m = /above\s+([0-9]*\.?[0-9]+)/.exec(String(r.jaccard_how || ''));
-  return (m && j > Number(m[1])) ? 'partly same-cell' : '';
-}
+// --- same-cell co-detection: FILTERED AT SELECTION, NOT RENDERED ---------------------------
+// A nearest-neighbour distance scores a cell carrying both genes as zero, so a section whose
+// A+ cells are themselves B+ reads as perfect colocalisation. That is handled where it has to
+// be: `obs_um > 0` is a candidacy rule in the producer's `choose()`, so no degenerate section
+// can reach a panel. The producer still writes `result.jaccard_same_cell`; the median drawn
+// panel is 0.0045 and the maximum over all 100 is 0.30, which is why nothing on the panel
+// prints it. Re-render it only if that filter is ever relaxed.
 
 // --- is the panel's ratio on a side of 1.0 at all? ---------------------------------------
 // The printed ratio is the selection table's 10-draw median, so the noise that decides "is
@@ -319,13 +313,6 @@ function spaRank(sec){
 // the dataviz validator against this page's #000 surface, all-pairs (the scatter pairlist):
 // worst CVD dE 16.6 (protan), worst normal-vision dE 31.1, every mark over 3:1 on black. Gold
 // and pink sit above the dark lightness band, which on a pure-black surface errs bright.
-// At or below this many double-positive cells the panel is tagged with the count. Over the 100
-// panels: 28 at zero, 16 at 1-5, then three at 6. The line is a judgement and three panels sit
-// just the wrong side of it, so the tag prints the count rather than a word -- a reader who
-// disagrees with the cutoff can still see the number, and the count is in the caption on every
-// panel either way.
-var SPA_THIN = 5;
-
 var SPA_C = {bg: 'rgba(139,139,147,.34)', bgKey: '#4b4b53',
              a: '#2166AC', b: '#E8C547', both: '#F07AE8'};
 
@@ -469,14 +456,12 @@ function spaScatter(cv, d, mode, only){
 function spaRenderPlot(el, d, only, pair){
   el._spa = {d: d, only: only, pair: pair};
   const sec = d.section || {}, c = d.counts || {};
-  const res = d.result || {}, jac = spaJaccard(d), rk = spaRank(sec);
+  const res = d.result || {}, rk = spaRank(sec);
   // the drawn section's own ratio, and the pair's over all of its measurable sections
   const sr = spaOf(res.ratio_depth), pr = pair ? spaOf(pair.ratio_depth) : null;
-  // the error bar on that ratio, the selection null for the pick, and whether a single cell on
-  // this section carries both genes at all -- 28 of the 100 panels have none
+  // the error bar on that ratio, and the selection null for the pick
   const se = spaSE(d), unres = spaUnres(d);
   const sel = spaSelNull(res), sv = spaSelVerdict(res);
-  const zero = spaOf(c.n_both) === 0;
   const n = k => ((d.points || {})[k] || []).length / 2;
   const refusal = spaCtRefusal(d);
   const classes = (d.celltypes || {}).classes || [];
@@ -546,7 +531,7 @@ function spaRenderPlot(el, d, only, pair){
   // (a panel reading "closer than chance" at 58 diameters is not contact) and the selection
   // null came in beside the ratio, because on 36 of the 64 sub-1 panels it is the whole answer.
   let snum = '';
-  if (sr !== null || spaOf(res.obs_um) !== null || jac !== null){
+  if (sr !== null || spaOf(res.obs_um) !== null){
     const mut = ' <small style="color:var(--mut)">', end = '</small>';
     const sub = ' <small class="sub">';          // same, but on a line of its own
     const tObs = 'median distance from a ' + spaEsc(d.gene_a) + '+ cell to the nearest '
@@ -561,33 +546,6 @@ function spaRenderPlot(el, d, only, pair){
       + 'reports them; a median is shown only where it disagrees with the pair figure.'
       + (unres ? ' This panel is inside two standard errors of 1.0, so the measurement does '
                  + 'not resolve which side of chance it is on (check.straddles_one).' : '');
-    const tJac = (res.jaccard_how ? spaEsc(res.jaccard_how) + '. '
-                  : 'double-positive cells divided by cells positive for either gene, on '
-                    + 'this section. ')
-      + 'A nearest-neighbour distance scores a cell carrying both as zero, so this is how '
-      + 'much of the measurement is co-detection inside one cell and not distance between '
-      + 'separate ones.'
-      + (zero ? ' Here it is none: no cell on this section carries both genes, so the panel '
-                + 'maps where each gene is and every distance in it is between separate '
-                + 'cells.' : '');
-    // the line between "survives" and "fails" is the producer's own, and the tooltip says so
-    const tSel = !sel ? '' : (sel.txt ? spaEsc(sel.txt) + '. ' : '')
-      + (sel.rule ? spaEsc(sel.rule) + '. ' : '')
-      + 'The verdict is the producer’s, not this page’s: result.selection_verdict, cut at '
-      + 'p ≤ ' + (sel.alpha === null ? '0.05' : fmt(sel.alpha, 2))
-      + ' (selection_null.alpha) and only where the pick ranged over '
-      + (sel.minN === null ? 'enough' : spaNum(sel.minN) + '+') + ' sections.'
-      // the two denominators, stated wherever they differ
-      + (sel.n !== null && rk && rk.n !== null && rk.n !== sel.n
-         ? ' This null ranges over ' + spaNum(sel.n) + ' of the ' + spaNum(rk.n)
-           + ' sections the header names: it needs a matched pool of other pairs measured on '
-           + 'the same section, which the remaining ' + spaNum(rk.n - sel.n) + ' do not have. '
-           + 'The two Ns are different section sets, so the p tests a slightly narrower claim '
-           + 'than the header states.' : '')
-      + (sv && sv.na ? ' No p is printed here: over this few sections the statistic is not a '
-         + 'selection p, and the one it would print is lower than the same null gives over '
-         + 'the full set the header names.' : '');
-    const jlab = spaJacLabel(d, jac);
     const tiles = [
       [`nearest ${spaEsc(d.gene_b)}+ cell here`, `${fmt(res.obs_um, 1)} <small>µm</small>`,
        tObs, '']];
@@ -612,6 +570,21 @@ function spaRenderPlot(el, d, only, pair){
       + (rk && rk.med !== null && (pr === null || Math.abs(rk.med - pr) > 0.005)
          ? mut + `median ${fmt(rk.med)}×` + end : ''),
       tRat, ratioClass(sr, unres)]);
+    // the line between "survives" and "fails" is the producer's own, and the tooltip says so
+    const tSel = !sel ? '' : (sel.txt ? spaEsc(sel.txt) + ' ' : '')
+      + (sel.rule ? spaEsc(sel.rule) + '. ' : '')
+      + 'The verdict is the producer’s: result.selection_verdict, cut at p ≤ '
+      + (sel.alpha === null ? '0.05' : fmt(sel.alpha, 2)) + ' and only where the pick ranged '
+      + 'over ' + (sel.minN === null ? 'enough' : spaNum(sel.minN) + '+') + ' sections.'
+      // the two denominators, stated wherever they differ
+      + (sel.n !== null && rk && rk.n !== null && rk.n !== sel.n
+         ? ' This null ranges over ' + spaNum(sel.n) + ' of the ' + spaNum(rk.n)
+           + ' sections the header names: the other ' + spaNum(rk.n - sel.n) + ' have no '
+           + 'matched pool of other pairs measured on the same section. Two different section '
+           + 'sets, so the p tests a slightly narrower claim than the header states.' : '')
+      + (sv && sv.na ? ' No p is printed: over this few sections the statistic is not a '
+         + 'selection p, and the one it would print is lower than the same null gives over '
+         + 'the full set the header names.' : '');
     if (sel) tiles.push([
       // Two different section sets were printed side by side before this: the header's N is
       // every measurable section the pick ranged over, while the null only ranges over those
@@ -633,61 +606,33 @@ function spaRenderPlot(el, d, only, pair){
       // deliberately uncoloured: the null's median is below 1 on every panel with sections to
       // choose from, and painting it blue would read as a second win rather than the correction
       tSel, '']);
-    tiles.push(['both genes, same cell',
-      zero ? `none${mut}0 of ${spaNum((c.n_a || 0) + (c.n_b || 0))} positive${end}`
-           : `${spaJacFmt(jac)} <small>jaccard</small>`
-             + (jlab ? mut + jlab + end : ''),
-      tJac, zero ? 'floor' : '']);
     snum = '<div class="snum six">' + tiles.map(t =>
       `<div title="${t[2]}"><span>${t[0]}</span><b${t[3] ? ` class="${t[3]}"` : ''}>${t[1]}`
       + `</b></div>`).join('') + '</div>';
   }
 
-  // Tags on the panel's own header, where a reader's eye lands before the numbers. Only states
-  // the producer decided: a zero-co-expression panel is not an example of co-expression, an
-  // unresolved ratio has no side, and the survivor badge is how the user finds the few panels
-  // the selection null leaves standing.
+  // Two decided states, on the header where the eye lands before the numbers. Same-cell
+  // co-detection used to carry a third and a fourth: the `obs_um > 0` candidate rule already
+  // keeps every degenerate section off the page, and the median drawn panel is 0.4% same-cell,
+  // so there is nothing left for a tag to warn about.
   let tags = '';
-  if (zero) tags += `<span class="stag floor" title="0 of the `
-    + `${spaNum((c.n_a || 0) + (c.n_b || 0))} cells positive for either gene are positive for `
-    + `both, so nothing here co-expresses them: a location map, not an example of `
-    + `co-expression">no co-expression here</span>`;
-  // Zero was tagged and 3 was not, which is the wrong place to put the line when the page's
-  // purpose is examples of co-expression: 44 of the 100 panels have 5 or fewer double-positive
-  // cells, and 16 of those carried no tag at all. A handful of cells is a handful whether or
-  // not it is zero, so the count itself goes in the tag.
-  else if (spaOf(c.n_both) !== null && c.n_both <= SPA_THIN)
-    tags += `<span class="stag floor" title="only ${spaNum(c.n_both)} of the `
-      + `${spaNum((c.n_a || 0) + (c.n_b || 0))} cells positive for either gene carry both, so `
-      + `this panel is a location map with a handful of co-expressing cells in it rather than `
-      + `an example of co-expression. Whatever the distance measurement says, there is very `
-      + `little co-expression here to look at">only ${spaNum(c.n_both)} cell`
-      + `${c.n_both === 1 ? '' : 's'} co-express</span>`;
-  // the error bar itself is in the tile, so the tag states only the consequence
-  if (unres) tags += `<span class="stag unres" title="check.straddles_one: the printed ratio `
-    + `is within two standard errors (${spaSeFmt(se)}) of 1.0, so this measurement does not `
-    + `resolve which side of chance the section is on">side of 1.0 not resolved</span>`;
-  // The badge is the one high-salience element on the page, and it marks what the SELECTION
-  // null leaves standing -- which is a statement about the ratio, not about co-expression. Two
-  // of the three panels it marks have almost none (3 and 116 double-positives), and one of the
-  // two belongs to a pair whose own corpus answer is not closer than chance. So the badge
-  // carries its own cost: the co-expression count rides with it, and it is never the only
-  // thing a reader sees.
+  if (unres) tags += `<span class="stag unres" title="the printed ratio is within two standard `
+    + `errors (${spaSeFmt(se)}) of 1.0, so it has no side">side of 1.0 not resolved</span>`;
   if (sv && sv.pass) tags += `<span class="stag pass" title="${spaEsc(sel && sel.txt || '')}`
-    + ` — result.selection_verdict, the producer's own call. It says the section's low ratio `
-    + `is not what a random pair's best of the same sections reaches. It does NOT say this `
-    + `panel shows co-expression, nor that the pair is closer than chance overall: both of `
-    + `those are the other tiles.">survives the selection null`
-    + `${sel && sel.p !== null ? ' · p ' + spaPSel(sel.p, sel.draws) : ''}`
-    + `${spaOf(c.n_both) === null ? '' : ' · ' + spaNum(c.n_both) + ' co-express'}</span>`;
+    + ` The section's low ratio is not what a random pair's best of the same sections reaches. `
+    + `It does not say the pair is closer than chance overall: that is the ratio tile.`
+    + `">survives the selection null`
+    + `${sel && sel.p !== null ? ', p ' + spaPSel(sel.p, sel.draws) : ''}</span>`;
 
+  // The section's identity only. Its size and depth moved to the list below, which is where
+  // the panel's other counts are. `.shd` is a flex row with a gap, so separate spans read as
+  // separate fields with no separator glyph between them.
   el.innerHTML =
-    `<div class="shd"><b>the section it was looked at in</b>`
+    `<div class="shd"><b>section ID</b>`
     + `<span title="${spaEsc(sec.title)}">${spaEsc(String(sec.tissue || '')
-        .replace(/_/g, ' '))} · ${spaEsc(sec.study)}`
-    + `${sec.disease ? ' · ' + spaEsc(sec.disease) : ''} · `
-    + `${spaNum(sec.n_cells)} cells on tissue, median ${spaNum(sec.median_genes)} genes per `
-    + `cell</span>`
+        .replace(/_/g, ' '))}</span>`
+    + `<span title="${spaEsc(sec.study)}">${spaEsc(spaStudyId(sec.study))}</span>`
+    + (spaState(sec.disease) ? `<span>${spaEsc(spaState(sec.disease))}</span>` : '')
     + (rankTxt ? `<span title="${spaEsc(rankHow)}">${rankTxt}</span>` : '')
     + tags
     + `</div>`
@@ -698,25 +643,27 @@ function spaRenderPlot(el, d, only, pair){
     + (refusal ? '' : `<div class="spapan"><div class="spalab">cell type</div>`
        + `<canvas data-mode="ct"></canvas>${ckey}</div>`)
     + `</div>`
-    + (refusal ? `<p class="scav">No cell-type panel: ${spaEsc(refusal)}.</p>` : '')
-    + `<p class="scav">${spaEsc(sec.why)}. On this section ${spaNum(c.n_a)} cells are `
-    + `${spaEsc(d.gene_a)}-positive, ${spaNum(c.n_b)} are ${spaEsc(d.gene_b)}-positive and `
-    + `${spaNum(c.n_both)} are both`
-    // The number that decides whether this panel is proximity or co-detection, next to the
-    // counts it comes from. At zero the tile says it and this clause would be vacuous; above
-    // zero this is the only place the consequence is visible without hovering a tooltip.
-    + (!jac ? '' : ` (Jaccard ${spaJacFmt(jac)}: a cell carrying both scores zero distance)`)
-    + `; the key counts what is drawn, so its two single-gene `
-    + `rows leave the double-positives out`
-    // the producer decimates a crowded panel, so the key can fall short of the totals
-    + (drawn < positive ? ` and ${spaNum(drawn)} of the ${spaNum(positive)} positive cells `
-       + `are drawn` : '')
-    + `. The grey cells are a sample of the rest of the section, not all of it. Both axes are `
-    + `microns on the deposit’s own grid, at one scale.`
-    + (refusal || !assigned ? '' : ` Cell types are marker calls, not the deposit’s own `
-       + `labels: ${assigned}, and the rest are drawn as background. Click a class to draw it `
-       + `alone.`)
-    + `</p>`;
+    // One fact per line. This was a single 90-word paragraph that restated the rank header and
+    // the ratio tile before it got to anything new: `section.why` is dropped whole because the
+    // header already prints the rank and the tile already prints the pair's own ratio.
+    + '<ul class="spul">'
+    + `<li>${spaNum(c.n_a)} ${spaEsc(d.gene_a)}+ cells, ${spaNum(c.n_b)} `
+      + `${spaEsc(d.gene_b)}+ cells, ${spaNum(c.n_both)} carry both</li>`
+    + `<li>${spaNum(sec.n_cells)} cells on tissue, median ${spaNum(sec.median_genes)} genes `
+      + `per cell</li>`
+    // the key counts what is DRAWN, and the producer decimates a crowded panel, so the key's
+    // single-gene rows leave the double-positives out and can fall short of the totals
+    + (drawn < positive
+       ? `<li>${spaNum(drawn)} of the ${spaNum(positive)} positive cells are drawn; grey is a `
+         + `sample of the rest of the section</li>`
+       : `<li>grey is a sample of the rest of the section, not all of it</li>`)
+    + `<li>axes in microns on the deposit’s own grid, both panels at one scale</li>`
+    + (refusal
+       ? `<li>no cell-type panel: ${spaEsc(refusal)}</li>`
+       : (!assigned ? ''
+          : `<li>cell types are marker calls, not the deposit’s own labels: ${assigned}. `
+            + `Click a class to draw it alone</li>`))
+    + '</ul>';
 
   el.querySelectorAll('canvas').forEach(
     cv => spaScatter(cv, d, cv.dataset.mode, only === undefined ? null : only));

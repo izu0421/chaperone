@@ -354,7 +354,7 @@ function asmStyle(){
     const c = at.reduce((q, a) => ({x: q.x + a.x, y: q.y + a.y, z: q.z + a.z}),
                         {x: 0, y: 0, z: 0});
     V.addLabel((sh.span ? sh.span[0] + '–' + sh.span[1] : t.from + '–' + t.to)
-               + ' · ' + ch,
+               + ', ' + ch,
       {position: {x: c.x / at.length, y: c.y / at.length, z: c.z / at.length},
        fontSize: 9, fontColor: '#1a1a1a', backgroundColor: ASM_C.tail,
        backgroundOpacity: 0.85, borderThickness: 0, inFront: true, alignment: 'center'});
@@ -363,7 +363,7 @@ function asmStyle(){
 
 function asmShort(what, ch){
   const s = String(what || ('chain ' + ch)).replace(/\s+/g, ' ').trim();
-  return (s.length > 36 ? s.slice(0, 35) + '…' : s) + ' · ' + ch;
+  return (s.length > 36 ? s.slice(0, 35) + '…' : s) + ', ' + ch;
 }
 
 function asmFocus(){
@@ -469,7 +469,7 @@ function asmNote(job, e){
 
   let h = '<div class="ahd"><b>the assembly, not the chain</b>';
   if (e.partner_state) h += `<span>${asmEsc(e.partner_state)}`
-    + (m.n_models ? ` · ${asmInt(m.n_models)} models` : '') + '</span>';
+    + (m.n_models ? `, ${asmInt(m.n_models)} models` : '') + '</span>';
   h += '</div>';
 
   // The numbers the result rests on, in the slot under the bar, so the panel is readable
@@ -510,7 +510,7 @@ function asmNote(job, e){
     rows += `<div class="arow"><i>built</i><div>Against the <b>${asmEsc(ref)}</b> dimer: `
       + `${asmQ((m[rk] || {}).in_assembly, 'Å')} with the receptor, `
       + `${asmQ((m[rk] || {}).alone, 'Å')} without it`
-      + (pairs.length ? ` · the reciprocal ${pairs.join(' and ')} bonds in `
+      + (pairs.length ? `. The reciprocal ${pairs.join(' and ')} bonds in `
           + `<b style="color:var(--ink)">${asmInt(ss.in_assembly_n_models_with_both)}</b> and `
           + `<b style="color:var(--ink)">${asmInt(ss.alone_n_models_with_both)}</b> models`
           : '')
@@ -518,7 +518,7 @@ function asmNote(job, e){
   }
   if (ov.null){
     rows += `<div class="arow"><i>null</i><div>${asmEsc(ov.null)}`
-      + (ov.draws ? ` · ${asmInt(ov.draws)} draws` : '') + '.</div></div>';
+      + (ov.draws ? `, ${asmInt(ov.draws)} draws` : '') + '.</div></div>';
   }
   // What is on screen: the chains, named, the live measurement on this one file, and then
   // how the file was put into this frame -- which is worth reporting once something is in
@@ -558,7 +558,7 @@ function asmFrameRows(e, st){
   const f = (st && st.frame) || e.frame;
   if (!f) return '';
   if (typeof f !== 'object' || Array.isArray(f))
-    return asmRow('frame', Array.isArray(f) ? f.map(asmEsc).join(' · ')
+    return asmRow('frame', Array.isArray(f) ? f.map(asmEsc).join(', ')
                                             : asmFixHref(f));
   const done = {reference: 1, files: 1, measured_from: 1};
   const bits = [];
@@ -595,7 +595,7 @@ function asmFrameRows(e, st){
     done.partner_placement = 1;
     const tails = (a, b) => (Array.isArray(a) && Array.isArray(b))
       ? asmChip('tail residues on the receptor', a.length + ' → ' + b.length,
-                'the 1:1 fold: ' + a.join(', ') + '  ·  the assembly: ' + b.join(', '))
+                'the 1:1 fold: ' + a.join(', ') + '; the assembly: ' + b.join(', '))
       : '';
     out += asmRow('expect', asmEsc(pp.reading || pp.what || '') + ' '
       + (pp.rmsd !== undefined ? asmChip('body against body', asmFmt(pp.rmsd, 1) + ' Å',
@@ -646,7 +646,7 @@ function asmLive(st){
       + `${asmEsc((st.chains || {})[ch] || 'chain ' + ch)} `
       + `<b>${asmEsc(ch)}</b> <u>${asmInt(r.res[ch])} aa</u>`
       + (t && t.resi ? ` <u style="color:${ASM_C.tail}">${sh.span ? sh.span[0] + '–'
-          + sh.span[1] : t.from + '–' + t.to} · ${asmInt(t.atoms)} atoms</u>` : '')
+          + sh.span[1] : t.from + '–' + t.to}, ${asmInt(t.atoms)} atoms</u>` : '')
       + '</span>';
   }).join('');
   let out = `<div class="arow"><i>chains</i><div>${names}`

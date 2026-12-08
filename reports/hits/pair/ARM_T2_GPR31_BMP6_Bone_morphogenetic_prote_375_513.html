@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GPR31 + BMP6 &middot; chaperone</title>
+<title>GPR31 + BMP6 | chaperone</title>
 <style>
 :root{
   --bg:#000; --surface:#000; --surface-2:#0c0c0c; --rule:#242428;
@@ -124,7 +124,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 <link rel="stylesheet" href="../../assets/assembly.css">
 
 <div class="mast"><div class="wrap">
-<h1>GPR31 + BMP6 <span class="tag t-protein-rejected">rejected</span></h1><p class="sub">One pair from the chaperone screen, with every axis of evidence on it: the modelled interface, the solved structures it can be read against, and an independent spatial measurement across 65 cell-level Visium HD sections. The two verdicts are reported separately because they disagree. <a href="../index.html" style="color:#8fc3f0">all hits</a> &middot; <a href="../../../" style="color:#8fc3f0">chaperone</a></p>
+<h1>GPR31 + BMP6 <span class="tag t-protein-rejected">rejected</span></h1><p class="sub">One pair from the chaperone screen, with every axis of evidence on it: the modelled interface, the solved structures it can be read against, and an independent spatial measurement across 65 cell-level Visium HD sections. The two verdicts are reported separately because they disagree. <a href="../index.html" style="color:#8fc3f0">all hits</a> / <a href="../../../" style="color:#8fc3f0">chaperone</a></p>
 <div class="key">
   <span><i style="background:var(--tm)"></i>transmembrane</span>
   <span><i style="background:var(--ext)"></i>extracellular</span>
@@ -132,18 +132,16 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
   <span><i style="background:var(--lig)"></i>partner</span>
   <span><i style="background:var(--prec)"></i>ligand of a solved structure</span>
   <span><i style="background:var(--fold)"></i>this partner, as it was solved</span>
-  <span>grey surface &middot; residues it contacts</span>
-  <span><i style="background:var(--cyt);clip-path:polygon(50% 100%,0 0,100% 0)"></i>arrow
-  &middot; points to cytoplasm</span>
+  <span>grey surface, residues it contacts</span>
+  <span><i style="background:var(--cyt);clip-path:polygon(50% 100%,0 0,100% 0)"></i>arrow points to cytoplasm</span>
 </div>
 </div></div>
 
 <div class="wrap"><div class="pnav"><a class="back" href="../index.html">&#8592; all 49 hits</a><a class="sib" href="TAILTEST_MRGPRF_VEGFC_112_215.html">&#8592; MRGPRF + VEGFC (216–227 deleted, control)</a><a class="sib" href="ARM_T2_MAS1L_CALCB_Calcitonin_gene_related_82_118.html">MAS1L + CALCB &#8594;</a></div><div class="pcol"><div><div class="stage"><div class="hd" id="hd"><b>&nbsp;</b></div><div class="vp empty" id="vp"></div><div class="ctrls"><button data-act="receptor" aria-pressed="true">our receptor</button><button data-act="partner" aria-pressed="true">our partner</button><button data-act="surface" aria-pressed="true">contact surface</button><button data-act="topology" aria-pressed="true">topology</button><button data-act="axis" aria-pressed="true">membrane axis</button><button data-act="precedent" aria-pressed="true">known ligand</button><button data-act="ligandfold" aria-pressed="true">solved partner</button><button data-act="assembly" aria-pressed="true">assembly</button><button data-act="spin" aria-pressed="false">spin</button></div><div class="facts" id="facts"></div><div class="precbar" id="precbar"></div><p class="note" id="precnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="foldbar"></div><p class="note" id="foldnote" style="padding:9px 14px 11px;margin:0"></p><div class="precbar" id="asmbar"></div><div class="asmnote" id="asmnote"></div><div class="spatbar" id="spatbar"></div><div class="spat" id="spat"></div></div><p class="note" id="groupnote"></p></div><div id="side"><p class="lede">Rejected: BMP6 at 21.36 Å loses to its own 2.57 Å decoy, with no contact in the extracellular half.</p>
-<div class="card"><h3>structural verdict &middot; rejected</h3><div><p class="mini">the arm found a reason not to believe it</p><p><b>Construct arm, retired.</b> As Bone morphogenetic protein 6 it reaches 21.36 Å, worse than the worst known true pair folded as its own mature product (9.79 Å) and worse than its own decoy at 2.57. The real molecule does worse than an arbitrary cut of the same size.</p></div></div>
-<div class="card"><h3>what the two axes say together</h3><div><p>The arm is retired. Folded as BMP6 at 139 residues the interface reaches 21.36 Å, worse than the 9.79 Å set by the worst known true pair folded as its own mature product and worse than an arbitrary cut of the same size at <b>2.57 Å</b>, and all 20 receptor contacts sit on the inner side (0 extracellular, 2 transmembrane, 18 cytoplasmic; t_mean -0.02, frac_extracellular_half 0.0). The partner fold itself reproduces well, with solved copies at TM 0.97, 0.95 and 0.94 and RMSD 0.71 to 0.95 Å. The pair is farther than its depth-matched null, ratio_depth 1.12 over 28 measured sections and 24 studies, 5 closer, which is descriptive and is not what retires the arm.</p><p class="tension">The verdict rests on the structure: the real molecule at 21.36 Å loses to its own decoy at 2.57 Å with 0 extracellular contacts, and the depth-matched ratio of 1.12 with 5 of 28 sections closer neither adds to that nor argues against it. The typed subset is the one place where the two genes separate, GPR31 enriched in myeloid at a_enr 2.10 and BMP6 in B/plasma at b_enr 3.12, while the modal link across 15 typed sections is still epithelial to epithelial at link_frac 0.14.</p></div></div></div></div><footer><div>AlphaFold3 top-ranked model, unmodified &middot; contacts within 4.5 &#8491;
-&middot; topology from UniProt &middot; enclosure by Shrake-Rupley &middot;
+<div class="card"><h3>structural verdict: rejected</h3><div><p class="mini">the arm found a reason not to believe it</p><p><b>Construct arm, retired.</b> As Bone morphogenetic protein 6 it reaches 21.36 Å, worse than the worst known true pair folded as its own mature product (9.79 Å) and worse than its own decoy at 2.57. The real molecule does worse than an arbitrary cut of the same size.</p></div></div>
+<div class="card"><h3>what the two axes say together</h3><div><p>The arm is retired. Folded as BMP6 at 139 residues the interface reaches 21.36 Å, worse than the 9.79 Å set by the worst known true pair folded as its own mature product and worse than an arbitrary cut of the same size at <b>2.57 Å</b>, and all 20 receptor contacts sit on the inner side (0 extracellular, 2 transmembrane, 18 cytoplasmic; t_mean -0.02, frac_extracellular_half 0.0). The partner fold itself reproduces well, with solved copies at TM 0.97, 0.95 and 0.94 and RMSD 0.71 to 0.95 Å. The pair is farther than its depth-matched null, ratio_depth 1.12 over 28 measured sections and 24 studies, 5 closer, which is descriptive and is not what retires the arm.</p><p class="tension">The verdict rests on the structure: the real molecule at 21.36 Å loses to its own decoy at 2.57 Å with 0 extracellular contacts, and the depth-matched ratio of 1.12 with 5 of 28 sections closer neither adds to that nor argues against it. The typed subset is the one place where the two genes separate, GPR31 enriched in myeloid at a_enr 2.10 and BMP6 in B/plasma at b_enr 3.12, while the modal link across 15 typed sections is still epithelial to epithelial at link_frac 0.14.</p></div></div></div></div><footer><div>AlphaFold3 top-ranked model, unmodified. Contacts within 4.5 &#8491;, topology from UniProt, enclosure by Shrake-Rupley.
 <code>scripts/79_build_pair_pages.py</code></div>
-<div style="margin-top:6px">drag to rotate &middot; scroll to zoom &middot; one structure
+<div style="margin-top:6px">drag to rotate, scroll to zoom, one structure
 loads at a time</div></footer>
 </div>
 
@@ -247,7 +245,7 @@ function labelComplex(idx){
     const short = shortName(name, 34);
     const col = complexBySubunit ? colourOfSubunit(atoms.length ? name : subunitName(null, use[0].resn))
       : FOLD_COLOURS[idx % FOLD_COLOURS.length];
-    V.addLabel(`${short} \u00b7 ${f.pdb} ${part.chain}`, {position: pos, fontSize: 10,
+    V.addLabel(`${short}, ${f.pdb} ${part.chain}`, {position: pos, fontSize: 10,
       fontColor: '#fff', backgroundColor: col, backgroundOpacity: 0.78,
       borderThickness: 0, inFront: true, alignment: 'center'});
   }
@@ -454,7 +452,7 @@ function complexLabel(atom, i){
   const part = f && (f.complex_parts || []).find(p => p.id === atom.chain);
   if (!part || atom.label) return;
   const what = atom.hetflag ? `${atom.resn} (bound in ${f.pdb})`
-    : `${part.what || 'chain ' + part.chain} \u00b7 ${f.pdb} chain ${part.chain}`;
+    : `${part.what || 'chain ' + part.chain}, ${f.pdb} chain ${part.chain}`;
   atom.label = V.addLabel(what, {position: atom, fontSize: 11,
     fontColor: '#fff', backgroundColor: '#1d1d22', backgroundOpacity: 0.85,
     borderThickness: 0, inFront: true});
@@ -598,7 +596,7 @@ function foldLine(rec, f, i){
     ? ` Only ${f.n_aligned} of our ${rec.n_residues} residues exist in it.` : '';
   const sw = `<i class="sw" style="display:inline-block;width:9px;height:9px;`
     + `border-radius:2px;margin-right:6px;background:${FOLD_COLOURS[i % FOLD_COLOURS.length]}"></i>`;
-  return sw + `<b style="color:var(--ink)">${f.pdb}</b> chain ${f.chain} &middot; `
+  return sw + `<b style="color:var(--ink)">${f.pdb}</b> chain ${f.chain}, `
     + `${f.same_protein ? 'this protein' : Math.round(f.identity * 100)
        + '% identical'}, `
     + (f.short ? '' : `TM <b style="color:var(--ink)">${f.tm}</b>, `)
@@ -636,7 +634,7 @@ function precNote(pr){
   const where = pr.overlaps
     ? `the partner sits where its ligand sits (${pr.atoms_in_ligand_space} atoms within 4 &#8491;)`
     : `the partner misses its ligand site by ${pr.min_dist} &#8491;`;
-  el.innerHTML = `<b style="color:var(--ink)">${pr.pdb}</b> &middot; `
+  el.innerHTML = `<b style="color:var(--ink)">${pr.pdb}</b>, `
     + `${pr.own ? 'this receptor' : pr.reference + ', ' + Math.round(pr.identity * 100)
        + '% identical'}`
     + `${pr.state ? ', ' + pr.state.toLowerCase() : ''}, superposed at ${pr.rmsd} &#8491;. `

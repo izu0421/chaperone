@@ -105,7 +105,7 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
 
 <div class="mast"><div class="wrap">
 <h1>Verification of protein–protein or protein–ligand interactions with the chaperone agent</h1>
-<p class="sub"><a href="../../" style="color:#8fc3f0">chaperone</a> &middot; <a href="https://www.yizhouyu.com/humanspatialatlas/" style="color:#8fc3f0">Human Spatial Atlas</a></p>
+<p class="sub"><a href="../../" style="color:#8fc3f0">chaperone</a> / <a href="https://www.yizhouyu.com/humanspatialatlas/" style="color:#8fc3f0">Human Spatial Atlas</a></p>
 <div class="key">
   <span><i style="background:var(--tm)"></i>transmembrane</span>
   <span><i style="background:var(--ext)"></i>extracellular</span>
@@ -113,9 +113,8 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
   <span><i style="background:var(--lig)"></i>partner</span>
   <span><i style="background:var(--prec)"></i>ligand of a solved structure</span>
   <span><i style="background:var(--fold)"></i>this partner, as it was solved</span>
-  <span>grey surface &middot; residues it contacts</span>
-  <span><i style="background:var(--cyt);clip-path:polygon(50% 100%,0 0,100% 0)"></i>arrow
-  &middot; points to cytoplasm</span>
+  <span>grey surface, residues it contacts</span>
+  <span><i style="background:var(--cyt);clip-path:polygon(50% 100%,0 0,100% 0)"></i>arrow points to cytoplasm</span>
 </div>
 </div></div>
 
@@ -153,10 +152,9 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:12p
   </div>
 </div>
 
-<footer><div>AlphaFold3 top-ranked model, unmodified &middot; contacts within 4.5 &#8491;
-&middot; topology from UniProt &middot; enclosure by Shrake-Rupley &middot;
+<footer><div>AlphaFold3 top-ranked model, unmodified. Contacts within 4.5 &#8491;, topology from UniProt, enclosure by Shrake-Rupley.
 <code>scripts/78_build_verdict_viewer.py</code></div>
-<div style="margin-top:6px">drag to rotate &middot; scroll to zoom &middot; one structure
+<div style="margin-top:6px">drag to rotate, scroll to zoom, one structure
 loads at a time</div></footer>
 </div>
 
@@ -259,7 +257,7 @@ function labelComplex(idx){
     const short = shortName(name, 34);
     const col = complexBySubunit ? colourOfSubunit(atoms.length ? name : subunitName(null, use[0].resn))
       : FOLD_COLOURS[idx % FOLD_COLOURS.length];
-    V.addLabel(`${short} \u00b7 ${f.pdb} ${part.chain}`, {position: pos, fontSize: 10,
+    V.addLabel(`${short}, ${f.pdb} ${part.chain}`, {position: pos, fontSize: 10,
       fontColor: '#fff', backgroundColor: col, backgroundOpacity: 0.78,
       borderThickness: 0, inFront: true, alignment: 'center'});
   }
@@ -466,7 +464,7 @@ function complexLabel(atom, i){
   const part = f && (f.complex_parts || []).find(p => p.id === atom.chain);
   if (!part || atom.label) return;
   const what = atom.hetflag ? `${atom.resn} (bound in ${f.pdb})`
-    : `${part.what || 'chain ' + part.chain} \u00b7 ${f.pdb} chain ${part.chain}`;
+    : `${part.what || 'chain ' + part.chain}, ${f.pdb} chain ${part.chain}`;
   atom.label = V.addLabel(what, {position: atom, fontSize: 11,
     fontColor: '#fff', backgroundColor: '#1d1d22', backgroundOpacity: 0.85,
     borderThickness: 0, inFront: true});
@@ -610,7 +608,7 @@ function foldLine(rec, f, i){
     ? ` Only ${f.n_aligned} of our ${rec.n_residues} residues exist in it.` : '';
   const sw = `<i class="sw" style="display:inline-block;width:9px;height:9px;`
     + `border-radius:2px;margin-right:6px;background:${FOLD_COLOURS[i % FOLD_COLOURS.length]}"></i>`;
-  return sw + `<b style="color:var(--ink)">${f.pdb}</b> chain ${f.chain} &middot; `
+  return sw + `<b style="color:var(--ink)">${f.pdb}</b> chain ${f.chain}, `
     + `${f.same_protein ? 'this protein' : Math.round(f.identity * 100)
        + '% identical'}, `
     + (f.short ? '' : `TM <b style="color:var(--ink)">${f.tm}</b>, `)
@@ -648,7 +646,7 @@ function precNote(pr){
   const where = pr.overlaps
     ? `the partner sits where its ligand sits (${pr.atoms_in_ligand_space} atoms within 4 &#8491;)`
     : `the partner misses its ligand site by ${pr.min_dist} &#8491;`;
-  el.innerHTML = `<b style="color:var(--ink)">${pr.pdb}</b> &middot; `
+  el.innerHTML = `<b style="color:var(--ink)">${pr.pdb}</b>, `
     + `${pr.own ? 'this receptor' : pr.reference + ', ' + Math.round(pr.identity * 100)
        + '% identical'}`
     + `${pr.state ? ', ' + pr.state.toLowerCase() : ''}, superposed at ${pr.rmsd} &#8491;. `

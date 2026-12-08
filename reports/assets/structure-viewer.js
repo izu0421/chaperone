@@ -126,7 +126,7 @@
         var b = pane.querySelector(".badge");
         if (!b) { b = document.createElement("div"); b.className = "badge"; vp.appendChild(b); }
         b.innerHTML = "<b>" + badge + "</b>" +
-          (pane.getAttribute("data-sub") ? " <span>· " + pane.getAttribute("data-sub") + "</span>" : "");
+          (pane.getAttribute("data-sub") ? " <span>" + pane.getAttribute("data-sub") + "</span>" : "");
       }
 
       var src = pane.getAttribute("data-src");
@@ -158,7 +158,7 @@
           if (a.__lab) return;
           var who = labels[a.chain] || ("chain " + a.chain);
           var extra = (hi && a.chain === hi.chain && hi.resi && hi.resi.indexOf(a.resi) >= 0)
-            ? " · " + (hi.label || "highlighted") : "";
+            ? ", " + (hi.label || "highlighted") : "";
           a.__lab = v.addLabel(who + " " + AA(a.resn) + a.resi + extra, {
             position: a, fontSize: 12, font: "Arial",
             backgroundColor: css("--ink"), backgroundOpacity: 0.92,
