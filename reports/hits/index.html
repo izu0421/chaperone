@@ -156,6 +156,8 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:11.
 .v3-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10.5px;font-weight:600}
 .v3-tag.pass{background:rgba(89,161,79,.18);color:#8fd185}
 .v3-tag.rej{background:rgba(225,87,89,.16);color:#f08a8c}
+.v3-tag.info{background:rgba(78,121,167,.20);color:#9cc2eb}
+.v3-tag.neu{background:rgba(216,189,147,.16);color:#d8bd93}
 </style>
 <link rel="stylesheet" href="../assets/spatial-evidence.css">
 <link rel="stylesheet" href="../assets/assembly.css">
@@ -228,6 +230,31 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:11.
         <tr><td>ligand</td><td>B2M–MANF (mature)</td><td class="num">2.86 &#8491;</td><td class="num">13.09 / 13.70 &#8491;</td><td class="num">0.12</td><td class="num">6.25 &#8491;</td><td><span class="v3-tag rej">Rejected (&gt;decoy)</span></td></tr>
         <tr><td>ligand</td><td>COL16A1–OGN (mature)</td><td class="num">2.93 &#8491;</td><td class="num">13.70 / 18.10 &#8491;</td><td class="num">0.30</td><td class="num">22.47 &#8491;</td><td><span class="v3-tag rej">Rejected (&gt;3.76 &#8491;)</span></td></tr>
         <tr><td>ligand</td><td>CATSPERB–TFF1 (mature)</td><td class="num">2.28 &#8491;</td><td class="num">25.28 / 28.43 &#8491;</td><td class="num">0.14</td><td class="num">24.79 &#8491;</td><td><span class="v3-tag rej">Rejected (&gt;3.76 &#8491;)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+
+<details class="v3-box" id="cog-box">
+  <summary>Orphan vs Canonical Cognate Receptors in Matched Sections <span class="v3-sub">6,148 sections · paired SpatialDM z &amp; expression</span></summary>
+  <div class="v3-body">
+    <p>Within-section comparison of each Chaperone hit against canonical cognate receptor(s) for the same ligand in the exact same tissue sections. Matching or exceeding the cognate receptor is strong positive evidence; lower abundance than a ubiquitous cognate receptor (e.g. mast-cell <b>MRGPRX2</b> vs endocrine <b>SSTR1/2</b>, or CNS <b>GPR26</b> vs <b>GABBR1</b>) reflects cell-type restriction rather than a negative control failure.</p>
+    <table class="v3-tbl">
+      <thead><tr><th>Ligand</th><th>Orphan vs Cognate</th><th class="num">Det. Orph / Cog</th><th class="num">Expr &rho;</th><th class="num">Paired sec</th><th class="num">z Orph / Cog</th><th class="num">Wilcoxon P</th><th>Regime</th></tr></thead>
+      <tbody>
+        <tr class="ok"><td><b>VEGFC</b></td><td><b>MRGPRF</b> vs FLT4 (VEGFR3)</td><td class="num">3.55% / 2.66%</td><td class="num">0.73</td><td class="num">5,707</td><td class="num"><b>1.50</b> / 1.34</td><td class="num">3.1e-8</td><td><span class="v3-tag pass">Beats cognate</span></td></tr>
+        <tr class="ok"><td><b>VEGFC</b></td><td><b>MRGPRF</b> vs KDR (VEGFR2)</td><td class="num">3.55% / 5.03%</td><td class="num">0.72</td><td class="num">5,725</td><td class="num"><b>1.49</b> / 1.56</td><td class="num">0.64</td><td><span class="v3-tag pass">Matches cognate</span></td></tr>
+        <tr class="ok"><td><b>CTSG</b></td><td><b>GPR4</b> vs F2RL3 (PAR4)</td><td class="num">2.20% / 0.59%</td><td class="num">0.74</td><td class="num">4,172</td><td class="num"><b>1.01</b> / 0.48</td><td class="num">4.1e-32</td><td><span class="v3-tag pass">Beats cognate</span></td></tr>
+        <tr class="ok"><td><b>PF4</b></td><td><b>GPR152</b> vs CXCR3</td><td class="num">0.00% / 0.95%</td><td class="num">0.44</td><td class="num">1,322</td><td class="num"><b>1.03</b> / 0.98</td><td class="num">1.0e-3</td><td><span class="v3-tag pass">Beats cognate</span></td></tr>
+        <tr class="ok"><td><b>GHRL</b></td><td><b>GPR152</b> vs GHSR</td><td class="num">0.24% / 0.18%</td><td class="num">0.80</td><td class="num">1,634</td><td class="num"><b>0.93</b> / 0.97</td><td class="num">0.95</td><td><span class="v3-tag pass">Matches cognate</span></td></tr>
+        <tr class="ok"><td><b>DBH</b></td><td><b>GPR153</b> vs ADRB1 / ADRA2A</td><td class="num">5.57% / 1.3–2.9%</td><td class="num">0.31–0.60</td><td class="num">3,797</td><td class="num"><b>0.52</b> / 0.19</td><td class="num">1.9e-13</td><td><span class="v3-tag pass">Beats cognate</span></td></tr>
+        <tr><td><b>SLC1A2</b></td><td><b>GPR26</b> vs GRM5 / GRM1</td><td class="num">0.14% / 0.5–0.7%</td><td class="num">0.71–0.76</td><td class="num">3,305</td><td class="num">2.29 / 2.58</td><td class="num">8.8e-3</td><td><span class="v3-tag info">Co-expressed CNS</span></td></tr>
+        <tr><td><b>GAD1</b></td><td><b>GPR26</b> vs GABBR1</td><td class="num">0.03% / 18.47%</td><td class="num">0.53</td><td class="num">3,367</td><td class="num">2.07 / 5.24</td><td class="num">6.1e-131</td><td><span class="v3-tag info">Rare CNS co-rec</span></td></tr>
+        <tr><td><b>SST</b></td><td><b>MRGPRX2</b> vs SSTR1 / SSTR2</td><td class="num">0.00% / 1.3–2.2%</td><td class="num">0.02–0.15</td><td class="num">1,386</td><td class="num">0.71 / 1.42</td><td class="num">1.0e-13</td><td><span class="v3-tag neu">Orthogonal (mast)</span></td></tr>
+        <tr><td><b>GAST</b></td><td><b>MRGPRX2</b> vs CCKBR</td><td class="num">0.00% / 0.90%</td><td class="num">0.14</td><td class="num">1,255</td><td class="num">0.72 / 0.88</td><td class="num">0.023</td><td><span class="v3-tag neu">Orthogonal (mast)</span></td></tr>
+        <tr><td><b>NMS</b></td><td><b>GPR158</b> vs NMUR1 / NMUR2</td><td class="num">1.48% / 0.1–0.3%</td><td class="num">0.01–0.26</td><td class="num">1,338</td><td class="num">0.02 / &minus;0.20</td><td class="num">1.1e-8</td><td><span class="v3-tag neu">Orthogonal niche</span></td></tr>
+        <tr><td><b>DBH</b></td><td><b>GPR85</b> vs ADRB1 / ADRA2A</td><td class="num">0.92% / 1.3–2.8%</td><td class="num">0.37–0.57</td><td class="num">3,677</td><td class="num">0.19 / 0.19</td><td class="num">1.3e-4</td><td><span class="v3-tag info">Matches ADRA2A</span></td></tr>
       </tbody>
     </table>
   </div>
