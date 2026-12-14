@@ -138,6 +138,24 @@ h1{margin:0;font-size:20px;letter-spacing:-.01em;font-weight:600}
 
 footer{color:var(--mut);font-size:11.5px;padding:24px 0 42px}
 code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:11.5px}
+
+.v3-box{margin-top:16px;border:1px solid var(--rule);background:var(--surface-2)}
+.v3-box summary{list-style:none;cursor:pointer;padding:10px 14px;font-size:12px;color:var(--ink);font-weight:600;display:flex;align-items:center;gap:8px;user-select:none}
+.v3-box summary::-webkit-details-marker{display:none}
+.v3-box summary::before{content:'▸';font-size:10px;color:var(--mut)}
+.v3-box[open] summary::before{content:'▾'}
+.v3-box .v3-sub{font-weight:400;color:var(--mut);margin-left:auto;font-size:11.5px}
+.v3-body{padding:0 14px 14px;font-size:12px;color:var(--mut);line-height:1.5}
+.v3-body p{margin:0 0 10px;max-width:92ch}
+.v3-body b{color:var(--ink);font-weight:600}
+.v3-tbl{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+.v3-tbl th,.v3-tbl td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:left}
+.v3-tbl th{color:var(--mut);font-weight:600;font-size:11px}
+.v3-tbl td.num,.v3-tbl th.num{text-align:right}
+.v3-tbl tr.ok td{color:var(--ink)}
+.v3-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10.5px;font-weight:600}
+.v3-tag.pass{background:rgba(89,161,79,.18);color:#8fd185}
+.v3-tag.rej{background:rgba(225,87,89,.16);color:#f08a8c}
 </style>
 <link rel="stylesheet" href="../assets/spatial-evidence.css">
 <link rel="stylesheet" href="../assets/assembly.css">
@@ -193,6 +211,27 @@ code{background:var(--surface-2);padding:1px 5px;border-radius:3px;font-size:11.
     <div class="groupbar" id="groupnote"></div>
   </div>
 </div>
+
+
+<details class="v3-box">
+  <summary>Expanded Atlas Replication &amp; Orphan-Ligand Screen (orphan_v3 · Dec 2026) <span class="v3-sub">1,916 folded · 0/7 new confirmed · MRGPRF–VEGF-C #1</span></summary>
+  <div class="v3-body">
+    <p>Re-screening the expanded atlas (joint SpatialDM + cell-resolution distance, <i>P</i> &le; 0.05 on both) across <b>102,776</b> orphan-receptor pairs and <b>26,103</b> orphan-ligand pairs (33 orphan secreted ligands) yielded <b>1,927</b> nominations (<b>1,916</b> folded: 920 existing + 996 new). Twenty-three cleared the 3.76 &#8491; single-seed omicMSA gate; extracellular topology vetoed 11 cytoplasmic/intracellular artefacts and flagged 4 mixed poses, leaving <b>MRGPRF–VEGF-C</b> plus 7 unconfirmed candidates. Re-folding all 7 with <b>full standard AlphaFold3 MSAs across 3 seeds</b> (15 models each) + swapped-partner decoys rejected all 7 above 3.76 &#8491;.</p>
+    <table class="v3-tbl">
+      <thead><tr><th>Arm</th><th>Pair</th><th class="num">1-seed omicMSA</th><th class="num">Std-AF3 3-seed min / med</th><th class="num">ipTM med</th><th class="num">Decoy min</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr class="ok"><td>receptor</td><td><b>MRGPRF–VEGF-C</b> (mature)</td><td class="num">2.46 &#8491;</td><td class="num"><b>1.95 &#8491;</b> (3-seed confirm)</td><td class="num">0.63</td><td class="num">12.34 &#8491;</td><td><span class="v3-tag pass">Replicated #1</span></td></tr>
+        <tr><td>receptor</td><td>GPR34–CSF1R (ectodomain)</td><td class="num">3.14 &#8491;</td><td class="num">6.00 / 6.51 &#8491;</td><td class="num">0.32</td><td class="num">12.15 &#8491;</td><td><span class="v3-tag rej">Rejected (&gt;3.76 &#8491;)</span></td></tr>
+        <tr><td>receptor</td><td>GPR25–CD226 (ectodomain)</td><td class="num">3.11 &#8491;</td><td class="num">6.16 / 6.87 &#8491;</td><td class="num">0.26</td><td class="num">6.65 &#8491;</td><td><span class="v3-tag rej">Rejected (&gt;3.76 &#8491;)</span></td></tr>
+        <tr><td>ligand</td><td>IFNGR2–TFF1 (mature)</td><td class="num">1.91 &#8491;</td><td class="num">10.55 / 11.98 &#8491;</td><td class="num">0.20</td><td class="num">7.61 &#8491;</td><td><span class="v3-tag rej">Rejected (&gt;decoy)</span></td></tr>
+        <tr><td>receptor</td><td>MRGPRD–GLRA1 (ectodomain)</td><td class="num">2.90 &#8491;</td><td class="num">12.12 / 13.67 &#8491;</td><td class="num">0.21</td><td class="num">9.28 &#8491;</td><td><span class="v3-tag rej">Rejected (&gt;decoy)</span></td></tr>
+        <tr><td>ligand</td><td>B2M–MANF (mature)</td><td class="num">2.86 &#8491;</td><td class="num">13.09 / 13.70 &#8491;</td><td class="num">0.12</td><td class="num">6.25 &#8491;</td><td><span class="v3-tag rej">Rejected (&gt;decoy)</span></td></tr>
+        <tr><td>ligand</td><td>COL16A1–OGN (mature)</td><td class="num">2.93 &#8491;</td><td class="num">13.70 / 18.10 &#8491;</td><td class="num">0.30</td><td class="num">22.47 &#8491;</td><td><span class="v3-tag rej">Rejected (&gt;3.76 &#8491;)</span></td></tr>
+        <tr><td>ligand</td><td>CATSPERB–TFF1 (mature)</td><td class="num">2.28 &#8491;</td><td class="num">25.28 / 28.43 &#8491;</td><td class="num">0.14</td><td class="num">24.79 &#8491;</td><td><span class="v3-tag rej">Rejected (&gt;3.76 &#8491;)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
 
 <footer>AlphaFold3 top-ranked models · contacts &le; 4.5 &#8491; · UniProt topology · drag to rotate, scroll to zoom</footer>
 </div>
